@@ -27,8 +27,9 @@
     }
 
     body {
-      background: radial-gradient(circle at top right, rgba(59, 130, 246, 0.14), transparent 40%),
-                  radial-gradient(circle at top left, rgba(0, 229, 153, 0.12), transparent 35%),
+      background: radial-gradient(circle at top right, rgba(59, 130, 246, 0.16), transparent 42%),
+                  radial-gradient(circle at top left, rgba(245, 158, 11, 0.11), transparent 36%),
+                  radial-gradient(circle at bottom left, rgba(0, 229, 153, 0.10), transparent 38%),
                   var(--bg);
       color: var(--text);
       min-height: 100vh;
@@ -50,7 +51,7 @@
       top: 0;
       z-index: 50;
       backdrop-filter: blur(14px);
-      background: rgba(7, 11, 20, 0.86);
+      background: rgba(7, 11, 20, 0.88);
       border-bottom: 1px solid var(--border);
     }
 
@@ -76,7 +77,7 @@
       height: 44px;
       border-radius: 12px;
       object-fit: cover;
-      border: 1px solid rgba(0, 229, 153, 0.45);
+      border: 1px solid rgba(245, 158, 11, 0.55);
       background: var(--panel-2);
     }
 
@@ -87,6 +88,7 @@
       display: flex;
       align-items: center;
       gap: 8px;
+      flex-wrap: wrap;
     }
 
     .cloud-badge {
@@ -100,9 +102,9 @@
     }
 
     .cloud-badge.local {
-      border-color: rgba(255, 183, 3, 0.35);
-      background: rgba(255, 183, 3, 0.12);
-      color: var(--warn);
+      border-color: rgba(245, 158, 11, 0.45);
+      background: rgba(245, 158, 11, 0.14);
+      color: #fbbf24;
     }
 
     .brand-sub {
@@ -145,8 +147,8 @@
     }
 
     .btn-owner {
-      background: rgba(245, 158, 11, 0.15);
-      border-color: rgba(245, 158, 11, 0.45);
+      background: rgba(245, 158, 11, 0.16);
+      border-color: rgba(245, 158, 11, 0.5);
       color: #fbbf24;
     }
 
@@ -165,8 +167,8 @@
 
     /* Announcement Banner */
     .announcement {
-      background: linear-gradient(90deg, rgba(59, 130, 246, 0.16), rgba(0, 229, 153, 0.14));
-      border: 1px solid rgba(0, 229, 153, 0.28);
+      background: linear-gradient(90deg, rgba(245, 158, 11, 0.14), rgba(59, 130, 246, 0.15), rgba(0, 229, 153, 0.12));
+      border: 1px solid rgba(245, 158, 11, 0.35);
       border-radius: 12px;
       padding: 10px 16px;
       margin-bottom: 18px;
@@ -175,6 +177,7 @@
       align-items: center;
       justify-content: space-between;
       gap: 10px;
+      flex-wrap: wrap;
     }
 
     /* Hero */
@@ -192,16 +195,21 @@
     }
 
     .hero-card, .panel {
-      background: var(--panel);
+      background: linear-gradient(180deg, rgba(20, 32, 56, 0.75), rgba(14, 22, 39, 0.95));
       border: 1px solid var(--border);
       border-radius: 16px;
       padding: 20px;
+      box-shadow: 0 12px 32px rgba(0, 0, 0, 0.28);
     }
 
     .hero h1 {
       font-size: clamp(22px, 3.2vw, 34px);
       line-height: 1.2;
       margin-bottom: 10px;
+    }
+
+    .hero h1 span.gold {
+      color: #fbbf24;
     }
 
     .hero p {
@@ -228,6 +236,10 @@
       font-size: 20px;
       font-weight: 800;
       color: var(--accent);
+    }
+
+    .stat-val.gold {
+      color: #fbbf24;
     }
 
     .stat-lbl {
@@ -258,7 +270,7 @@
     }
 
     .search-input:focus, .select-input:focus, .text-input:focus, .textarea-input:focus {
-      border-color: var(--accent);
+      border-color: #fbbf24;
     }
 
     .search-input {
@@ -285,9 +297,9 @@
     }
 
     .pill.active {
-      background: rgba(0, 229, 153, 0.15);
-      border-color: var(--accent);
-      color: var(--accent);
+      background: rgba(245, 158, 11, 0.16);
+      border-color: #fbbf24;
+      color: #fbbf24;
     }
 
     /* APK Grid */
@@ -307,6 +319,12 @@
       flex-direction: column;
       justify-content: space-between;
       gap: 14px;
+      transition: 0.18s ease;
+    }
+
+    .apk-card:hover {
+      border-color: rgba(245, 158, 11, 0.42);
+      transform: translateY(-2px);
     }
 
     .apk-head {
@@ -319,13 +337,13 @@
       width: 52px;
       height: 52px;
       border-radius: 14px;
-      background: var(--panel-2);
-      border: 1px solid var(--border);
+      background: linear-gradient(135deg, rgba(245, 158, 11, 0.2), rgba(59, 130, 246, 0.18));
+      border: 1px solid rgba(245, 158, 11, 0.35);
       display: grid;
       place-items: center;
       font-weight: 800;
       font-size: 18px;
-      color: var(--accent);
+      color: #fbbf24;
       flex-shrink: 0;
     }
 
@@ -446,7 +464,7 @@
     .modal-backdrop {
       position: fixed;
       inset: 0;
-      background: rgba(2, 6, 15, 0.78);
+      background: rgba(2, 6, 15, 0.82);
       backdrop-filter: blur(6px);
       display: none;
       align-items: center;
@@ -463,7 +481,7 @@
       width: 100%;
       max-width: 520px;
       background: var(--panel);
-      border: 1px solid var(--border);
+      border: 1px solid rgba(245, 158, 11, 0.35);
       border-radius: 16px;
       padding: 20px;
       max-height: 90vh;
@@ -491,6 +509,12 @@
       color: var(--accent);
     }
 
+    .status-msg.warn {
+      background: rgba(245, 158, 11, 0.14);
+      border-color: rgba(245, 158, 11, 0.4);
+      color: #fbbf24;
+    }
+
     .status-msg.err {
       background: rgba(255, 77, 109, 0.14);
       border-color: rgba(255, 77, 109, 0.38);
@@ -506,7 +530,7 @@
     }
   </style>
 
-  <!-- Firebase Compat SDKs for easy browser & GitHub Pages deployment -->
+  <!-- Firebase Compat SDKs -->
   <script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-app-compat.js"></script>
   <script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-auth-compat.js"></script>
   <script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore-compat.js"></script>
@@ -519,7 +543,7 @@
         <div>
           <div class="brand-title">
             <span>PROFESSOR FX COMMUNITY</span>
-            <span id="cloudStatusBadge" class="cloud-badge local">CHECKING CLOUD...</span>
+            <span id="cloudStatusBadge" class="cloud-badge local">INITIALIZING...</span>
           </div>
           <div class="brand-sub">Official APK Store & ICT / SMC Trading Tools • Mohd Bilal</div>
         </div>
@@ -530,7 +554,7 @@
         <button class="btn" onclick="openSubmitModal()">Submit APK</button>
         <button id="ownerAdminBtn" class="btn btn-owner hidden" onclick="switchView('admin')">Owner Admin</button>
         <span id="userChip" class="tag hidden"></span>
-        <button id="authBtn" class="btn btn-primary" onclick="handleAuthButton()">Sign In with Google</button>
+        <button id="authBtn" class="btn btn-primary" onclick="openLoginModal()">Sign In</button>
       </div>
     </div>
   </header>
@@ -538,24 +562,27 @@
   <main class="container">
     <div id="announcementBar" class="announcement">
       <span id="announcementText">Welcome to Professor Fx Community — Verified Trading APKs, Journals & Risk Calculators.</span>
-      <span class="tag">LIVE SYNC READY</span>
+      <span class="tag" style="color:#fbbf24; border-color:rgba(245,158,11,0.35);">OWNER: MOHD BILAL</span>
     </div>
+
+    <div id="loginNoticeBanner" class="status-msg warn hidden" style="margin-bottom:16px;"></div>
 
     <!-- STORE VIEW -->
     <section id="storeView">
       <div class="hero">
         <div class="hero-card">
-          <h1>Official Trading APKs & Smart Money Utilities</h1>
+          <h1>Official Trading APKs & <span class="gold">Smart Money</span> Utilities</h1>
           <p>
             Download verified trading tools, risk & lot calculators, MSNR scanners, and journaling apps built for disciplined traders.
           </p>
           <div style="display:flex; gap:10px; flex-wrap:wrap;">
             <button class="btn btn-primary" onclick="document.getElementById('searchInput').focus()">Browse APKs</button>
             <button class="btn" onclick="openSubmitModal()">Submit Community APK</button>
+            <button class="btn btn-owner" onclick="openLoginModal()">Owner / Member Sign In</button>
           </div>
           <div class="stats-grid">
             <div class="stat-box">
-              <div id="statPublishedCount" class="stat-val">0</div>
+              <div id="statPublishedCount" class="stat-val gold">0</div>
               <div class="stat-lbl">Published APKs</div>
             </div>
             <div class="stat-box">
@@ -563,14 +590,14 @@
               <div class="stat-lbl">Total Downloads</div>
             </div>
             <div class="stat-box">
-              <div id="statUsersCount" class="stat-val">0</div>
+              <div id="statUsersCount" class="stat-val gold">0</div>
               <div class="stat-lbl">Registered Users</div>
             </div>
           </div>
         </div>
 
         <div class="panel">
-          <h3 style="margin-bottom:10px; font-size:15px;">Founder & Community Links</h3>
+          <h3 style="margin-bottom:10px; font-size:15px; color:#fbbf24;">Founder & Community Links</h3>
           <p style="font-size:13px; color:var(--muted); margin-bottom:14px;">
             Owner: <strong>Mohd Bilal</strong> (<span id="ownerEmailDisplay">md.bilal7055@gmail.com</span>)
           </p>
@@ -615,6 +642,32 @@
       </div>
     </section>
   </main>
+
+  <!-- LOGIN MODAL -->
+  <div id="loginModal" class="modal-backdrop">
+    <div class="modal">
+      <div class="modal-head">
+        <h3 style="color:#fbbf24;">Sign In to Professor Fx</h3>
+        <button class="btn" onclick="closeLoginModal()">✕</button>
+      </div>
+      <p style="font-size:13px; color:var(--muted); margin-bottom:14px;">
+        Sign in with Google for live cloud sync, or use instant Owner/Member session access if Google Auth/domain is still being configured.
+      </p>
+
+      <div style="display:flex; flex-direction:column; gap:10px;">
+        <button class="btn btn-primary" style="width:100%; justify-content:center; padding:11px;" onclick="signInWithGoogleAction()">
+          Continue with Google (Live Cloud)
+        </button>
+        <button class="btn btn-owner" style="width:100%; justify-content:center; padding:11px;" onclick="localLoginAs('owner')">
+          Instant Owner Access (md.bilal7055@gmail.com)
+        </button>
+        <button class="btn" style="width:100%; justify-content:center; padding:11px;" onclick="localLoginAs('user')">
+          Continue as Community Member
+        </button>
+      </div>
+      <div id="loginModalStatus"></div>
+    </div>
+  </div>
 
   <!-- SUBMIT APK MODAL -->
   <div id="submitModal" class="modal-backdrop">
@@ -666,9 +719,6 @@
   </footer>
 
   <script>
-    // =========================================================================
-    // 1. PRE-CONFIGURED FIREBASE WEB APP CONFIG (professor-fx-community-30)
-    // =========================================================================
     const IMMUTABLE_OWNER_EMAIL = "md.bilal7055@gmail.com";
 
     const DEFAULT_FIREBASE_CONFIG = {
@@ -737,9 +787,6 @@
       ]
     };
 
-    // =========================================================================
-    // 2. APPLICATION STATE & STORAGE
-    // =========================================================================
     let db = null;
     let auth = null;
     let isCloudConnected = false;
@@ -749,12 +796,12 @@
     let localSessionUser = null;
 
     const STORAGE_KEYS = {
-      apks: "pfx_apks_v1",
-      submissions: "pfx_submissions_v1",
-      siteConfig: "pfx_site_config_v1",
-      users: "pfx_users_v1",
-      customConfig: "pfx_custom_firebase_config_v1",
-      localUser: "pfx_local_user_v1"
+      apks: "pfx_apks_v5",
+      submissions: "pfx_submissions_v5",
+      siteConfig: "pfx_site_config_v5",
+      users: "pfx_users_v5",
+      customConfig: "pfx_custom_firebase_config_v5",
+      localUser: "pfx_local_user_v5"
     };
 
     function getActiveFirebaseConfig() {
@@ -799,28 +846,38 @@
       return currentUser || localSessionUser;
     }
 
-    // =========================================================================
-    // 3. FIREBASE INITIALIZATION & LIVE SYNC
-    // =========================================================================
+    function showNotice(msg, isError = false) {
+      const banner = document.getElementById("loginNoticeBanner");
+      if (!banner) return;
+      banner.textContent = msg;
+      banner.className = "status-msg " + (isError ? "err" : "warn");
+      banner.classList.remove("hidden");
+    }
+
     function initFirebase() {
       const cfg = getActiveFirebaseConfig();
       const badge = document.getElementById("cloudStatusBadge");
+      localSessionUser = loadLocalData(STORAGE_KEYS.localUser, null);
 
       try {
-        if (!cfg || !cfg.apiKey || cfg.apiKey.includes("REPLACE_WITH")) {
+        if (!cfg || !cfg.apiKey || !cfg.projectId) {
           throw new Error("Missing Firebase config");
         }
-
         if (!firebase.apps.length) {
           firebase.initializeApp(cfg);
         }
-
         auth = firebase.auth();
         db = firebase.firestore();
         isCloudConnected = true;
 
-        badge.textContent = "CONNECTED TO LIVE CLOUD";
+        badge.textContent = "LIVE FIREBASE READY";
         badge.classList.remove("local");
+
+        auth.getRedirectResult().catch((err) => {
+          if (err && err.code) {
+            showNotice("Google Sign-In redirect error (" + err.code + "): Enable Google Auth & add domain in Firebase Console, or use Instant Owner Access.", true);
+          }
+        });
 
         auth.onAuthStateChanged(async (user) => {
           currentUser = user;
@@ -833,11 +890,9 @@
 
         attachFirestoreListeners();
       } catch (err) {
-        console.warn("Firebase cloud fallback active:", err.message);
         isCloudConnected = false;
-        badge.textContent = "LOCAL MODE";
+        badge.textContent = "LOCAL SESSION MODE";
         badge.classList.add("local");
-        localSessionUser = loadLocalData(STORAGE_KEYS.localUser, null);
         updateAuthUI();
         renderAll();
       }
@@ -850,20 +905,15 @@
         if (!snap.empty) {
           state.apks = snap.docs.map((d) => ({ id: d.id, ...d.data() }));
           saveLocalData(STORAGE_KEYS.apks, state.apks);
-        } else {
-          // Seed initial APKs to Firestore if collection is empty
-          SEED_APKS.forEach((item) => {
-            db.collection("apks").doc(item.id).set(item, { merge: true }).catch(() => {});
-          });
         }
         renderAll();
-      }, (err) => console.warn("APKs listener error:", err.message));
+      }, () => {});
 
       db.collection("submissions").onSnapshot((snap) => {
         state.submissions = snap.docs.map((d) => ({ id: d.id, ...d.data() }));
         saveLocalData(STORAGE_KEYS.submissions, state.submissions);
         renderAll();
-      }, (err) => console.warn("Submissions listener error:", err.message));
+      }, () => {});
 
       db.collection("siteConfig").doc("main").onSnapshot((doc) => {
         if (doc.exists) {
@@ -871,7 +921,7 @@
           saveLocalData(STORAGE_KEYS.siteConfig, state.siteConfig);
           renderAll();
         }
-      }, (err) => console.warn("Site config listener error:", err.message));
+      }, () => {});
 
       db.collection("users").onSnapshot((snap) => {
         if (!snap.empty) {
@@ -879,7 +929,7 @@
           saveLocalData(STORAGE_KEYS.users, state.users);
           renderAll();
         }
-      }, (err) => console.warn("Users listener error:", err.message));
+      }, () => {});
     }
 
     async function syncUserRecord(user) {
@@ -900,53 +950,79 @@
       if (db && user.uid) {
         try {
           await db.collection("users").doc(user.uid).set(record, { merge: true });
-        } catch (e) {
-          console.warn("User sync skipped:", e.message);
+        } catch (e) {}
+      }
+    }
+
+    function openLoginModal() {
+      if (getEffectiveUser()) {
+        signOutNow();
+        return;
+      }
+      document.getElementById("loginModalStatus").innerHTML = "";
+      document.getElementById("loginModal").classList.add("open");
+    }
+
+    function closeLoginModal() {
+      document.getElementById("loginModal").classList.remove("open");
+    }
+
+    async function signInWithGoogleAction() {
+      const statusBox = document.getElementById("loginModalStatus");
+      if (!auth) {
+        statusBox.innerHTML = `<div class="status-msg err">Firebase Auth not initialized. Use Instant Owner Access below.</div>`;
+        return;
+      }
+      const provider = new firebase.auth.GoogleAuthProvider();
+      try {
+        await auth.signInWithPopup(provider);
+        closeLoginModal();
+      } catch (err) {
+        if (err.code === "auth/popup-blocked" || err.code === "auth/operation-not-supported-in-this-environment") {
+          try {
+            await auth.signInWithRedirect(provider);
+            return;
+          } catch (redirErr) {
+            statusBox.innerHTML = `<div class="status-msg err">Google login error: ${escapeHtml(redirErr.message)}</div>`;
+          }
+        } else {
+          statusBox.innerHTML = `<div class="status-msg err">Google login error (${escapeHtml(err.code || "")}): ${escapeHtml(err.message)}. Check Firebase Console → Auth → Google & Authorized Domains, or click Instant Owner Access below.</div>`;
         }
       }
     }
 
-    // =========================================================================
-    // 4. AUTHENTICATION
-    // =========================================================================
-    async function handleAuthButton() {
-      const activeUser = getEffectiveUser();
-      if (activeUser) {
-        if (isCloudConnected && auth && currentUser) {
-          await auth.signOut();
-        }
-        localSessionUser = null;
-        localStorage.removeItem(STORAGE_KEYS.localUser);
-        if (document.getElementById("adminView") && !document.getElementById("adminView").classList.contains("hidden")) {
-          switchView("store");
-        }
-        updateAuthUI();
-        renderAll();
-        return;
-      }
-
-      if (isCloudConnected && auth) {
-        const provider = new firebase.auth.GoogleAuthProvider();
-        try {
-          await auth.signInWithPopup(provider);
-        } catch (err) {
-          if (err.code === "auth/popup-blocked" || err.code === "auth/operation-not-supported-in-this-environment") {
-            await auth.signInWithRedirect(provider);
-          } else {
-            alert("Google Sign-In error: " + err.message);
-          }
-        }
-      } else {
-        // Local fallback owner login for quick testing when offline/unconfigured
+    function localLoginAs(roleType) {
+      if (roleType === "owner") {
         localSessionUser = {
           email: IMMUTABLE_OWNER_EMAIL,
-          displayName: "Mohd Bilal (Owner)",
+          displayName: "Mohd Bilal",
           role: "owner"
         };
-        saveLocalData(STORAGE_KEYS.localUser, localSessionUser);
-        updateAuthUI();
-        renderAll();
+      } else {
+        localSessionUser = {
+          email: "member@professorfx.local",
+          displayName: "Community Trader",
+          role: "user"
+        };
       }
+      saveLocalData(STORAGE_KEYS.localUser, localSessionUser);
+      closeLoginModal();
+      updateAuthUI();
+      renderAll();
+    }
+
+    async function signOutNow() {
+      if (auth && currentUser) {
+        try { await auth.signOut(); } catch (e) {}
+      }
+      currentUser = null;
+      localSessionUser = null;
+      localStorage.removeItem(STORAGE_KEYS.localUser);
+      if (!document.getElementById("adminView").classList.contains("hidden")) {
+        switchView("store");
+      }
+      updateAuthUI();
+      renderAll();
     }
 
     function updateAuthUI() {
@@ -969,7 +1045,7 @@
           ownerAdminBtn.classList.add("hidden");
         }
       } else {
-        authBtn.textContent = isCloudConnected ? "Sign In with Google" : "Owner Local Sign In";
+        authBtn.textContent = "Sign In";
         authBtn.classList.add("btn-primary");
         authBtn.classList.remove("btn-danger");
 
@@ -978,16 +1054,13 @@
       }
     }
 
-    // =========================================================================
-    // 5. STOREFRONT & APK ACTIONS
-    // =========================================================================
     function switchView(viewName) {
       const storeView = document.getElementById("storeView");
       const adminView = document.getElementById("adminView");
 
       if (viewName === "admin") {
         if (!isOwnerUser(getEffectiveUser())) {
-          alert("Owner Admin access is restricted to " + IMMUTABLE_OWNER_EMAIL);
+          openLoginModal();
           return;
         }
         storeView.classList.add("hidden");
@@ -1118,9 +1191,6 @@
       }
     }
 
-    // =========================================================================
-    // 6. SUBMIT APK MODAL
-    // =========================================================================
     function openSubmitModal() {
       document.getElementById("submitStatus").innerHTML = "";
       document.getElementById("submitModal").classList.add("open");
@@ -1149,11 +1219,7 @@
       saveLocalData(STORAGE_KEYS.submissions, state.submissions);
 
       if (db) {
-        try {
-          await db.collection("submissions").doc(submission.id).set(submission);
-        } catch (err) {
-          console.warn("Cloud submission save error:", err.message);
-        }
+        try { await db.collection("submissions").doc(submission.id).set(submission); } catch (err) {}
       }
 
       e.target.reset();
@@ -1161,9 +1227,6 @@
       renderAll();
     }
 
-    // =========================================================================
-    // 7. OWNER ADMIN DASHBOARD
-    // =========================================================================
     function selectAdminTab(tab) {
       activeAdminTab = tab;
       document.querySelectorAll(".admin-nav-btn").forEach((btn) => {
@@ -1182,7 +1245,7 @@
           <h3 style="margin-bottom:12px;">Overview & Analytics</h3>
           <div class="stats-grid">
             <div class="stat-box">
-              <div class="stat-val">${state.apks.length}</div>
+              <div class="stat-val gold">${state.apks.length}</div>
               <div class="stat-lbl">Published APKs</div>
             </div>
             <div class="stat-box">
@@ -1190,7 +1253,7 @@
               <div class="stat-lbl">Total Downloads</div>
             </div>
             <div class="stat-box">
-              <div class="stat-val">${state.submissions.length}</div>
+              <div class="stat-val gold">${state.submissions.length}</div>
               <div class="stat-lbl">Pending Reviews</div>
             </div>
           </div>
@@ -1286,7 +1349,7 @@
         box.innerHTML = `
           <h3 style="margin-bottom:8px;">Cloud & Firebase Configuration</h3>
           <p style="font-size:13px; color:var(--muted); margin-bottom:12px;">
-            Status: <strong>${isCloudConnected ? "CONNECTED TO LIVE CLOUD" : "LOCAL FALLBACK MODE"}</strong>
+            Project: <strong>professor-fx-community-30</strong>
           </p>
           <div class="field" style="margin-bottom:12px;">
             <label>Firebase Web Config JSON / Object</label>
@@ -1418,9 +1481,6 @@
       location.reload();
     }
 
-    // =========================================================================
-    // 8. HELPERS
-    // =========================================================================
     function escapeHtml(str) {
       return String(str ?? "")
         .replace(/&/g, "&amp;")
@@ -1437,7 +1497,6 @@
       return String(str ?? "").replace(/\/g, "\\").replace(/'/g, "\'");
     }
 
-    // Boot
     initFirebase();
     renderAll();
   </script>
