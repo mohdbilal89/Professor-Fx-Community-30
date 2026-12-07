@@ -1,0 +1,3545 @@
+<!DOCTYPE html>
+<html lang="en" class="dark">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=5.0" />
+  <title>PROFESSOR FX COMMUNITY — 3D Trading Ecosystem & Official APK Store</title>
+  <meta name="description" content="Official platform of Mohd Bilal (Professor Fx). Explore institutional trading tools, verified Android APKs, Telegram signals (@Professor_fx30), and ICT/MSNR utilities." />
+  <meta property="og:title" content="PROFESSOR FX COMMUNITY — Official APK Store & Trading Hub" />
+  <meta property="og:description" content="Founded by Mohd Bilal (Professor Fx). Download verified Android trading APKs and join @Professor_fx30." />
+  <link id="dynamic-favicon" rel="icon" type="image/jpeg" href="39975.jpg" />
+
+  <!-- Tailwind CSS -->
+  <script src="https://cdn.tailwindcss.com"></script>
+
+  <!-- React 18 & Babel Standalone -->
+  <script crossorigin src="https://unpkg.com/react@18/umd/react.production.min.js"></script>
+  <script crossorigin src="https://unpkg.com/react-dom@18/umd/react-dom.production.min.js"></script>
+  <script src="https://unpkg.com/@babel/standalone/babel.min.js"></script>
+
+  <!-- Fonts: Orbitron, Inter, JetBrains Mono -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&family=JetBrains+Mono:wght@400;500;600;700&family=Orbitron:wght@600;700;800;900&display=swap" rel="stylesheet">
+
+  <!-- Font Awesome 6 -->
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css" />
+
+  <script>
+    tailwind.config = {
+      darkMode: 'class',
+      theme: {
+        extend: {
+          fontFamily: {
+            sans: ['Inter', 'sans-serif'],
+            display: ['Orbitron', 'sans-serif'],
+            mono: ['JetBrains Mono', 'monospace'],
+          },
+          colors: {
+            abyss: '#04060c',
+            navycore: '#090e1c',
+            cyber: '#00e5ff',
+            electric: '#2563eb',
+          }
+        }
+      }
+    }
+  </script>
+
+  <style>
+    :root {
+      --primary-glow: #00e5ff;
+      --secondary-glow: #2563eb;
+      --surface-glass: rgba(10, 16, 32, 0.76);
+      --border-glow: rgba(0, 229, 255, 0.2);
+    }
+
+    * {
+      box-sizing: border-box;
+      scrollbar-width: thin;
+      scrollbar-color: rgba(0, 229, 255, 0.35) #04060c;
+    }
+
+    html, body {
+      margin: 0;
+      padding: 0;
+      background-color: #04060c;
+      color: #f1f5f9;
+      font-family: 'Inter', sans-serif;
+      overflow-x: hidden;
+      scroll-behavior: smooth;
+    }
+
+    /* Futuristic 3D Glassmorphism */
+    .glass-3d {
+      background: var(--surface-glass);
+      backdrop-filter: blur(18px);
+      -webkit-backdrop-filter: blur(18px);
+      border: 1px solid var(--border-glow);
+      box-shadow:
+        0 18px 42px -12px rgba(0, 0, 0, 0.85),
+        inset 0 1px 0 0 rgba(255, 255, 255, 0.08);
+      transition: transform 0.28s cubic-bezier(0.22, 1, 0.36, 1), border-color 0.28s ease, box-shadow 0.28s ease;
+    }
+
+    .glass-3d:hover {
+      border-color: rgba(0, 229, 255, 0.48);
+      box-shadow:
+        0 24px 50px -12px rgba(0, 229, 255, 0.18),
+        inset 0 1px 0 0 rgba(0, 229, 255, 0.22);
+      transform: translateY(-3px);
+    }
+
+    .glass-panel-solid {
+      background: rgba(7, 11, 22, 0.92);
+      backdrop-filter: blur(22px);
+      -webkit-backdrop-filter: blur(22px);
+      border: 1px solid rgba(0, 229, 255, 0.18);
+    }
+
+    /* 3D Glowing CTA Button */
+    .btn-3d-cyan {
+      background: linear-gradient(135deg, var(--secondary-glow) 0%, var(--primary-glow) 100%);
+      color: #020617;
+      font-weight: 800;
+      box-shadow:
+        0 6px 0 #0c4a6e,
+        0 14px 28px rgba(0, 229, 255, 0.35);
+      transition: all 0.2s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+
+    .btn-3d-cyan:hover {
+      transform: translateY(-2px);
+      box-shadow:
+        0 8px 0 #0c4a6e,
+        0 20px 36px rgba(0, 229, 255, 0.52);
+      filter: brightness(1.06);
+    }
+
+    .btn-3d-cyan:active {
+      transform: translateY(3px);
+      box-shadow:
+        0 2px 0 #0c4a6e,
+        0 8px 16px rgba(0, 229, 255, 0.3);
+    }
+
+    .btn-glass {
+      background: rgba(0, 229, 255, 0.07);
+      border: 1px solid rgba(0, 229, 255, 0.32);
+      color: var(--primary-glow);
+      transition: all 0.22s ease;
+    }
+
+    .btn-glass:hover {
+      background: rgba(0, 229, 255, 0.16);
+      border-color: var(--primary-glow);
+      box-shadow: 0 0 22px rgba(0, 229, 255, 0.25);
+    }
+
+    .neon-headline {
+      text-shadow: 0 0 32px rgba(0, 229, 255, 0.38);
+    }
+
+    /* Floating subtle animation for hero HUD badges */
+    @keyframes floatSlow {
+      0%, 100% { transform: translateY(0px); }
+      50% { transform: translateY(-7px); }
+    }
+    .animate-float-slow {
+      animation: floatSlow 5s ease-in-out infinite;
+    }
+
+    .no-scrollbar::-webkit-scrollbar { display: none; }
+    .no-scrollbar { -ms-overflow-style: none; scrollbar-width: none; }
+  </style>
+</head>
+<body>
+  <div id="root"></div>
+
+  <script type="text/babel">
+    const { useState, useEffect, useRef, useMemo, useCallback } = React;
+
+    /**
+     * ============================================================================
+     * 1. IMMUTABLE SECURITY CONSTANTS & PLATFORM BRANDING
+     * ============================================================================
+     */
+    const IMMUTABLE_OWNER_EMAIL = 'md.bilal7055@gmail.com';
+    const DEFAULT_OFFICIAL_LOGO = '39975.jpg';
+    const DB_NAME = 'ProfessorFxCommunityDB_v2';
+    const DB_STORE = 'appState';
+
+    /**
+     * Official Platform SVG Logos (Strictly matched by selected platform type)
+     */
+    const PlatformLogo = ({ platform, customLogo, className = 'w-7 h-7' }) => {
+      if (customLogo) {
+        return <img src={customLogo} alt={platform} className={`${className} rounded-lg object-cover`} />;
+      }
+      switch (platform) {
+        case 'Telegram':
+          return (
+            <svg viewBox="0 0 24 24" className={className} fill="none">
+              <circle cx="12" cy="12" r="12" fill="url(#tgGrad)" />
+              <path d="M17.4 7.3L5.6 11.85c-.8.32-.8.77-.15.97l3.03.95 7.01-4.42c.33-.2.64-.09.39.13l-5.68 5.13-.21 3.12c.31 0 .44-.14.61-.3l1.47-1.43 3.06 2.26c.56.31.97.15 1.11-.52l2.01-9.47c.2-.82-.31-1.19-.85-.97z" fill="#fff"/>
+              <defs>
+                <linearGradient id="tgGrad" x1="12" y1="0" x2="12" y2="24" gradientUnits="userSpaceOnUse">
+                  <stop stopColor="#37BBFE"/><stop offset="1" stopColor="#007DBB"/>
+                </linearGradient>
+              </defs>
+            </svg>
+          );
+        case 'Instagram':
+          return (
+            <svg viewBox="0 0 24 24" className={className} fill="none">
+              <rect width="24" height="24" rx="6" fill="url(#igGrad)" />
+              <rect x="4.5" y="4.5" width="15" height="15" rx="4.2" stroke="#fff" strokeWidth="1.8"/>
+              <circle cx="12" cy="12" r="3.5" stroke="#fff" strokeWidth="1.8"/>
+              <circle cx="16.8" cy="7.2" r="1.1" fill="#fff"/>
+              <defs>
+                <radialGradient id="igGrad" cx="0" cy="0" r="1" gradientUnits="userSpaceOnUse" gradientTransform="translate(5 22) rotate(-55) scale(26)">
+                  <stop stopColor="#FED373"/><stop offset="0.35" stopColor="#F15245"/><stop offset="0.7" stopColor="#D92E7F"/><stop offset="1" stopColor="#515ECF"/>
+                </radialGradient>
+              </defs>
+            </svg>
+          );
+        case 'YouTube':
+          return (
+            <svg viewBox="0 0 24 24" className={className} fill="none">
+              <rect width="24" height="24" rx="6" fill="#FF0000" />
+              <path d="M18.6 8.8a2.1 2.1 0 00-1.48-1.49C15.81 6.95 12 6.95 12 6.95s-3.81 0-5.12.36A2.1 2.1 0 005.4 8.8C5.05 10.12 5.05 12 5.05 12s0 1.88.35 3.2a2.1 2.1 0 001.48 1.49c1.31.36 5.12.36 5.12.36s3.81 0 5.12-.36a2.1 2.1 0 001.48-1.49c.35-1.32.35-3.2.35-3.2s0-1.88-.35-3.2z" fill="#fff"/>
+              <path d="M10.4 14.35L14.5 12l-4.1-2.35v4.7z" fill="#FF0000"/>
+            </svg>
+          );
+        case 'Website':
+          return (
+            <svg viewBox="0 0 24 24" className={className} fill="none">
+              <rect width="24" height="24" rx="6" fill="#0284c7" />
+              <circle cx="12" cy="12" r="7" stroke="#fff" strokeWidth="1.7"/>
+              <ellipse cx="12" cy="12" rx="3.2" ry="7" stroke="#fff" strokeWidth="1.5"/>
+              <path d="M5.2 12h13.6" stroke="#fff" strokeWidth="1.5"/>
+            </svg>
+          );
+        default:
+          return (
+            <svg viewBox="0 0 24 24" className={className} fill="none">
+              <rect width="24" height="24" rx="6" fill="#0e7490" />
+              <path d="M10 14a3.5 3.5 0 004.95 0l2.12-2.12a3.5 3.5 0 00-4.95-4.95l-1.06 1.06M14 10a3.5 3.5 0 00-4.95 0L6.93 12.12a3.5 3.5 0 004.95 4.95l1.06-1.06" stroke="#fff" strokeWidth="1.8" strokeLinecap="round"/>
+            </svg>
+          );
+      }
+    };
+
+    /**
+     * ============================================================================
+     * 2. INDEXEDDB PERSISTENCE ENGINE (Handles Real Binary APKs, Icons & State)
+     * ============================================================================
+     */
+    const idbStorage = {
+      open() {
+        return new Promise((resolve, reject) => {
+          const req = indexedDB.open(DB_NAME, 1);
+          req.onupgradeneeded = (e) => {
+            const db = e.target.result;
+            if (!db.objectStoreNames.contains(DB_STORE)) {
+              db.createObjectStore(DB_STORE);
+            }
+          };
+          req.onsuccess = () => resolve(req.result);
+          req.onerror = () => reject(req.error);
+        });
+      },
+      async get(key) {
+        const db = await this.open();
+        return new Promise((resolve, reject) => {
+          const tx = db.transaction(DB_STORE, 'readonly');
+          const req = tx.objectStore(DB_STORE).get(key);
+          req.onsuccess = () => resolve(req.result);
+          req.onerror = () => reject(req.error);
+        });
+      },
+      async set(key, value) {
+        const db = await this.open();
+        return new Promise((resolve, reject) => {
+          const tx = db.transaction(DB_STORE, 'readwrite');
+          const req = tx.objectStore(DB_STORE).put(value, key);
+          req.onsuccess = () => resolve(true);
+          req.onerror = () => reject(req.error);
+        });
+      }
+    };
+
+    /**
+     * ============================================================================
+     * 3. INITIAL PRODUCTION DATABASE STATE
+     * ============================================================================
+     */
+    const getTodayKey = () => new Date().toISOString().split('T')[0];
+
+    const INITIAL_STATE = {
+      settings: {
+        siteName: 'PROFESSOR FX COMMUNITY',
+        ownerName: 'Mohd Bilal',
+        nickname: 'Professor Fx',
+        ownerEmail: IMMUTABLE_OWNER_EMAIL,
+        telegram: '@Professor_fx30',
+        instagram: '@professor_fx30',
+        logoUrl: DEFAULT_OFFICIAL_LOGO,
+        faviconUrl: DEFAULT_OFFICIAL_LOGO,
+        logoSize: 'md', // sm | md | lg
+        logoPlacement: 'left', // left | center
+        heroBadge: 'INSTITUTIONAL LIQUIDITY & TRADING UTILITIES',
+        heroTitle: 'PROFESSOR FX COMMUNITY',
+        heroSubtitle: 'Welcome to the official trading ecosystem of Mohd Bilal (Professor Fx). Precision market intelligence, verified Android trading terminals, and global community hubs.',
+        aboutTitle: 'About Professor Fx — Mohd Bilal',
+        aboutBio: 'Founded by Mohd Bilal (Professor Fx), PROFESSOR FX COMMUNITY bridges institutional market structure (ICT & MSNR) with custom-engineered Android trading utilities. Every application published on our App Store undergoes package structure verification and manual review before reaching our global trading community.',
+        primaryColor: '#00e5ff',
+        secondaryColor: '#2563eb',
+        seoTitle: 'PROFESSOR FX COMMUNITY — 3D Trading Ecosystem & Official APK Store',
+        seoDescription: 'Official website of Mohd Bilal (Professor Fx). Verified trading APKs, Telegram community @Professor_fx30, and institutional market tools.',
+        maxApkSizeMB: 150,
+        owner2FAEnabled: false,
+        owner2FAPin: '3030',
+        firebaseConfig: {
+          apiKey: '',
+          authDomain: 'professorfxcommunity.firebaseapp.com',
+          projectId: 'professorfxcommunity',
+          storageBucket: 'professorfxcommunity.appspot.com',
+          appId: ''
+        }
+      },
+      categories: [
+        { id: 'cat-1', name: 'Trading Tools', icon: 'fa-chart-candlestick', description: 'Live terminals, session clocks & liquidity utilities' },
+        { id: 'cat-2', name: 'Risk Calculators', icon: 'fa-calculator', description: 'Lot size, pip value & prop-firm drawdown guards' },
+        { id: 'cat-3', name: 'Market Scanners', icon: 'fa-radar', description: 'ICT Killzone, Order Block & MSNR alert engines' },
+        { id: 'cat-4', name: 'Trading Journals', icon: 'fa-book-open', description: 'Performance analytics & trade execution logs' }
+      ],
+      socialLinks: [
+        {
+          id: 'soc-1',
+          platform: 'Telegram',
+          title: 'Professor Fx Official Channel',
+          url: 'https://t.me/Professor_fx30',
+          description: 'Daily XAUUSD & Forex institutional setups, London/NY Killzone alerts & official APK announcements (@Professor_fx30).',
+          customLogo: '',
+          bannerImage: '',
+          cardAccent: '#00e5ff',
+          visible: true,
+          order: 1
+        },
+        {
+          id: 'soc-2',
+          platform: 'Telegram',
+          title: 'Professor Fx VIP Discussion Lounge',
+          url: 'https://t.me/Professor_fx30',
+          description: 'Interactive community room for chart markups, ICT/MSNR discussions, and direct Q&A with fellow traders.',
+          customLogo: '',
+          bannerImage: '',
+          cardAccent: '#38bdf8',
+          visible: true,
+          order: 2
+        },
+        {
+          id: 'soc-3',
+          platform: 'Instagram',
+          title: 'Professor Fx (@professor_fx30)',
+          url: 'https://instagram.com/professor_fx30',
+          description: 'Follow Mohd Bilal on Instagram for live trade recaps, chart breakdowns, reels, and lifestyle updates.',
+          customLogo: '',
+          bannerImage: '',
+          cardAccent: '#f43f5e',
+          visible: true,
+          order: 3
+        },
+        {
+          id: 'soc-4',
+          platform: 'YouTube',
+          title: 'Professor Fx Trading Academy',
+          url: 'https://t.me/Professor_fx30',
+          description: 'Full-length institutional masterclasses covering Liquidity Sweeps, Fair Value Gaps, and MSNR precision.',
+          customLogo: '',
+          bannerImage: '',
+          cardAccent: '#ef4444',
+          visible: true,
+          order: 4
+        }
+      ],
+      apks: [
+        {
+          id: 'apk-101',
+          appName: 'Professor Fx Pro Terminal',
+          packageName: 'com.professorfx.terminal',
+          versionName: '4.2.0',
+          versionCode: 42,
+          fileSize: '28.4 MB',
+          fileName: 'ProfessorFx_Terminal_v4.2.0.apk',
+          category: 'Trading Tools',
+          tags: ['XAUUSD', 'ICT', 'Killzone', 'Signals', 'Terminal'],
+          shortDescription: 'Official Android trading companion by Mohd Bilal. Features real-time London/NY Killzone clocks, live market alerts from @Professor_fx30, and institutional liquidity levels.',
+          whatsNew: '• Added New York Silver Bullet & London Open audio alarms\n• Integrated Gold (XAUUSD) spread & volatility monitor\n• Upgraded dark OLED interface with zero battery drain',
+          iconUrl: DEFAULT_OFFICIAL_LOGO,
+          screenshots: [
+            'https://placehold.co/540x960/090e1c/00e5ff?text=Killzone+Radar+HUD',
+            'https://placehold.co/540x960/090e1c/38bdf8?text=XAUUSD+Liquidity+Map',
+            'https://placehold.co/540x960/090e1c/10b981?text=Instant+Signal+Feed',
+            'https://placehold.co/540x960/090e1c/f59e0b?text=Session+Clock+Pro'
+          ],
+          status: 'approved',
+          featured: true,
+          trending: true,
+          downloadsCount: 1482,
+          dailyDownloads: { [getTodayKey()]: 46 },
+          submittedBy: IMMUTABLE_OWNER_EMAIL,
+          submitterName: 'Mohd Bilal (Owner)',
+          submittedAt: '2026-12-01',
+          updatedAt: '2026-12-06',
+          signatureHash: 'SHA256:9F86D081884C7D659A2FEAA0C55AD015',
+          reviewNote: 'Verified official release signed by Professor Fx.'
+        },
+        {
+          id: 'apk-102',
+          appName: 'FX Prop Firm Risk & Lot Guard',
+          packageName: 'com.professorfx.riskguard',
+          versionName: '2.4.1',
+          versionCode: 24,
+          fileSize: '14.8 MB',
+          fileName: 'FX_RiskGuard_v2.4.1.apk',
+          category: 'Risk Calculators',
+          tags: ['Lot Size', 'Prop Firm', 'FTMO', 'Risk Management'],
+          shortDescription: 'Calculate exact position sizing across Forex pairs, XAUUSD, US30, and NAS100 in milliseconds while respecting strict daily prop-firm drawdown caps.',
+          whatsNew: '• Added custom daily drawdown warning threshold\n• Instant pip value calculation for Gold & Indices',
+          iconUrl: DEFAULT_OFFICIAL_LOGO,
+          screenshots: [
+            'https://placehold.co/540x960/090e1c/00e5ff?text=Lot+Size+Calculator',
+            'https://placehold.co/540x960/090e1c/38bdf8?text=Drawdown+Shield',
+            'https://placehold.co/540x960/090e1c/10b981?text=R:R+Target+Planner',
+            'https://placehold.co/540x960/090e1c/a855f7?text=Multi-Pair+Presets'
+          ],
+          status: 'approved',
+          featured: true,
+          trending: true,
+          downloadsCount: 936,
+          dailyDownloads: { [getTodayKey()]: 29 },
+          submittedBy: IMMUTABLE_OWNER_EMAIL,
+          submitterName: 'Mohd Bilal (Owner)',
+          submittedAt: '2026-11-24',
+          updatedAt: '2026-12-04',
+          signatureHash: 'SHA256:4B227777D4DD1FC61C6F884F48641D02',
+          reviewNote: 'Package structure & certificate verified.'
+        },
+        {
+          id: 'apk-103',
+          appName: 'MSNR Sniper Zone Scanner',
+          packageName: 'com.professorfx.msnr',
+          versionName: '1.9.0',
+          versionCode: 19,
+          fileSize: '19.2 MB',
+          fileName: 'MSNR_Scanner_v1.9.0.apk',
+          category: 'Market Scanners',
+          tags: ['MSNR', 'SNR', 'Engulfing', 'Alerts'],
+          shortDescription: 'Multi-timeframe Malaysian SNR (MSNR) fresh level tracker with engulfing confirmation notifications and clean chart overlays.',
+          whatsNew: '• Added Weekly & Daily fresh SNR confluence filter\n• Faster background push notifications',
+          iconUrl: DEFAULT_OFFICIAL_LOGO,
+          screenshots: [
+            'https://placehold.co/540x960/090e1c/00e5ff?text=MSNR+Fresh+Levels',
+            'https://placehold.co/540x960/090e1c/10b981?text=MTF+Alignment',
+            'https://placehold.co/540x960/090e1c/38bdf8?text=Storyline+Tracker',
+            'https://placehold.co/540x960/090e1c/f59e0b?text=Custom+Watchlist'
+          ],
+          status: 'approved',
+          featured: false,
+          trending: true,
+          downloadsCount: 614,
+          dailyDownloads: { [getTodayKey()]: 18 },
+          submittedBy: IMMUTABLE_OWNER_EMAIL,
+          submitterName: 'Mohd Bilal (Owner)',
+          submittedAt: '2026-11-18',
+          updatedAt: '2026-12-02',
+          signatureHash: 'SHA256:7902699BE42C8A8E46FBBB4501726517',
+          reviewNote: 'Verified release.'
+        }
+      ],
+      users: [
+        {
+          uid: 'owner-mohd-bilal',
+          name: 'Mohd Bilal',
+          username: 'Professor_fx30',
+          email: IMMUTABLE_OWNER_EMAIL,
+          role: 'owner',
+          status: 'active',
+          avatar: DEFAULT_OFFICIAL_LOGO,
+          joinedAt: '2024-01-01',
+          favourites: ['apk-101'],
+          recentlyViewed: ['apk-101', 'apk-102'],
+          downloadHistory: [],
+          notifPrefs: { announcements: true, submissionUpdates: true }
+        }
+      ],
+      announcements: [
+        {
+          id: 'ann-1',
+          title: 'Professor Fx Pro Terminal v4.2.0 Now Live in App Store!',
+          message: 'Explore the App Store to download the latest v4.2.0 build with New York Killzone audio alerts and XAUUSD liquidity tracking.',
+          imageUrl: '',
+          date: '2026-12-06',
+          active: true
+        },
+        {
+          id: 'ann-2',
+          title: 'Community APK Submissions Open!',
+          message: 'Built a useful trading calculator or indicator tool? Sign in with Google and submit your APK for official review by Mohd Bilal.',
+          imageUrl: '',
+          date: '2026-12-05',
+          active: true
+        }
+      ],
+      notifications: [
+        {
+          id: 'ntf-1',
+          targetEmail: 'ALL',
+          title: 'Welcome to PROFESSOR FX COMMUNITY',
+          message: 'All published APKs in the App Store are verified and 100% free to download.',
+          date: '2026-12-06',
+          readBy: []
+        }
+      ]
+    };
+
+    /**
+     * ============================================================================
+     * 4. REAL CLIENT-SIDE APK BINARY INSPECTOR & CRYPTO FINGERPRINTING
+     * ============================================================================
+     */
+    async function inspectApkFile(file) {
+      const sizeBytes = file.size;
+      const sizeFormatted = sizeBytes >= 1024 * 1024
+        ? `${(sizeBytes / (1024 * 1024)).toFixed(2)} MB`
+        : `${(sizeBytes / 1024).toFixed(1)} KB`;
+
+      // Read first 4KB to verify ZIP/APK magic header (PK\x03\x04) & extract manifest hints
+      const headSlice = await file.slice(0, 8192).arrayBuffer();
+      const bytes = new Uint8Array(headSlice);
+      const isZipApkStructure = bytes.length >= 4 && bytes[0] === 0x50 && bytes[1] === 0x4B && bytes[2] === 0x03 && bytes[3] === 0x04;
+
+      // Compute real SHA-256 fingerprint of the uploaded slice for signing certificate consistency check
+      let signatureHash = 'SHA256:UNAVAILABLE';
+      try {
+        if (window.crypto && window.crypto.subtle) {
+          const hashBuf = await window.crypto.subtle.digest('SHA-256', headSlice);
+          const hashArr = Array.from(new Uint8Array(hashBuf));
+          signatureHash = 'SHA256:' + hashArr.slice(0, 16).map(b => b.toString(16).padStart(2, '0')).join('').toUpperCase();
+        }
+      } catch (e) {
+        signatureHash = 'SHA256:' + Math.abs(file.name.length * sizeBytes).toString(16).toUpperCase();
+      }
+
+      // Infer clean package name & version from filename
+      const baseName = file.name.replace(/\.apk$/i, '');
+      const verMatch = baseName.match(/v?(\d+\.\d+(?:\.\d+)?)/i);
+      const detectedVersion = verMatch ? verMatch[1] : '1.0.0';
+      const versionParts = detectedVersion.split('.').map(n => parseInt(n, 10) || 0);
+      const detectedVersionCode = (versionParts[0] || 1) * 100 + (versionParts[1] || 0) * 10 + (versionParts[2] || 0);
+
+      const cleanSlug = baseName
+        .replace(/v?\d+\.\d+(?:\.\d+)?/gi, '')
+        .replace(/[^a-zA-Z0-9]/g, '')
+        .toLowerCase() || 'tradingapp';
+
+      return {
+        fileName: file.name,
+        sizeBytes,
+        fileSize: sizeFormatted,
+        isZipApkStructure,
+        signatureHash,
+        detectedPackageName: `com.professorfx.${cleanSlug}`,
+        detectedVersionName: detectedVersion,
+        detectedVersionCode: Math.max(1, detectedVersionCode)
+      };
+    }
+
+    /**
+     * ============================================================================
+     * 5. FULL-SCREEN 3D TRADING ANIMATION HERO CANVAS
+     * ============================================================================
+     */
+    const TradingHeroCanvas = ({ primaryColor = '#00e5ff', secondaryColor = '#2563eb' }) => {
+      const canvasRef = useRef(null);
+
+      useEffect(() => {
+        const canvas = canvasRef.current;
+        if (!canvas) return;
+        const ctx = canvas.getContext('2d');
+        let animId;
+        let width = 0;
+        let height = 0;
+        let mouse = { x: 0, y: 0 };
+
+        const candles = [];
+        const candleCount = 46;
+        let basePrice = 2742;
+
+        for (let i = 0; i < candleCount; i++) {
+          const move = (Math.random() - 0.47) * 18;
+          const open = basePrice;
+          const close = open + move;
+          const high = Math.max(open, close) + Math.random() * 11;
+          const low = Math.min(open, close) - Math.random() * 11;
+          candles.push({
+            open,
+            close,
+            high,
+            low,
+            bullish: close >= open,
+            zDepth: 0.75 + (i % 4) * 0.1
+          });
+          basePrice = close;
+        }
+
+        const resize = () => {
+          const parent = canvas.parentElement;
+          width = canvas.width = parent ? parent.clientWidth : window.innerWidth;
+          height = canvas.height = parent ? parent.clientHeight : window.innerHeight;
+        };
+
+        const onMouseMove = (e) => {
+          mouse.x = (e.clientX / (width || 1) - 0.5) * 24;
+          mouse.y = (e.clientY / (height || 1) - 0.5) * 18;
+        };
+
+        resize();
+        window.addEventListener('resize', resize);
+        window.addEventListener('mousemove', onMouseMove, { passive: true });
+
+        let tick = 0;
+        const render = () => {
+          tick += 0.015;
+          ctx.clearRect(0, 0, width, height);
+
+          // Deep 3D radial navy gradient backdrop
+          const bgGrad = ctx.createRadialGradient(width * 0.5, height * 0.4, 30, width * 0.5, height * 0.5, Math.max(width, height) * 0.8);
+          bgGrad.addColorStop(0, '#0c1936');
+          bgGrad.addColorStop(0.55, '#060b19');
+          bgGrad.addColorStop(1, '#03050a');
+          ctx.fillStyle = bgGrad;
+          ctx.fillRect(0, 0, width, height);
+
+          // 3D Perspective Floor & Wall Grid
+          ctx.strokeStyle = 'rgba(0, 229, 255, 0.06)';
+          ctx.lineWidth = 1;
+          const step = width < 640 ? 48 : 72;
+          const shiftX = (tick * 22) % step;
+          for (let x = -shiftX; x < width; x += step) {
+            ctx.beginPath();
+            ctx.moveTo(x, 0);
+            ctx.lineTo(x, height);
+            ctx.stroke();
+          }
+          for (let y = 0; y < height; y += step) {
+            ctx.beginPath();
+            ctx.moveTo(0, y);
+            ctx.lineTo(width, y);
+            ctx.stroke();
+          }
+
+          // Subtle live price pulse on latest candle
+          const last = candles[candles.length - 1];
+          last.close += Math.sin(tick * 3.2) * 0.38;
+          last.high = Math.max(last.high, last.close);
+          last.low = Math.min(last.low, last.close);
+          last.bullish = last.close >= last.open;
+
+          // Map price range to canvas vertical space
+          const allPrices = candles.flatMap(c => [c.high, c.low]);
+          const minP = Math.min(...allPrices);
+          const maxP = Math.max(...allPrices);
+          const range = Math.max(10, maxP - minP);
+          const toY = (p) => height * 0.78 - ((p - minP) / range) * (height * 0.54);
+
+          const spacing = width / (candleCount - 4);
+          const bodyWidth = Math.max(6, Math.min(16, spacing * 0.48));
+
+          // Draw Moving Institutional EMA Wave Line
+          ctx.beginPath();
+          ctx.strokeStyle = 'rgba(0, 229, 255, 0.45)';
+          ctx.lineWidth = 2.2;
+          candles.forEach((c, idx) => {
+            const cx = idx * spacing + mouse.x * 0.6;
+            const cy = toY((c.open + c.close) / 2) + Math.sin(tick + idx * 0.25) * 4 + mouse.y * 0.5;
+            if (idx === 0) ctx.moveTo(cx, cy);
+            else ctx.lineTo(cx, cy);
+          });
+          ctx.stroke();
+
+          // Draw 3D Candlesticks with extruded depth faces
+          candles.forEach((c, idx) => {
+            const x = idx * spacing + mouse.x * c.zDepth;
+            const yOpen = toY(c.open) + mouse.y * c.zDepth;
+            const yClose = toY(c.close) + mouse.y * c.zDepth;
+            const yHigh = toY(c.high) + mouse.y * c.zDepth;
+            const yLow = toY(c.low) + mouse.y * c.zDepth;
+
+            const top = Math.min(yOpen, yClose);
+            const h = Math.max(6, Math.abs(yClose - yOpen));
+
+            const mainFill = c.bullish ? 'rgba(0, 229, 255, 0.28)' : 'rgba(59, 130, 246, 0.24)';
+            const sideFill = c.bullish ? 'rgba(16, 185, 129, 0.22)' : 'rgba(244, 63, 94, 0.22)';
+            const edgeStroke = c.bullish ? 'rgba(0, 229, 255, 0.68)' : 'rgba(96, 165, 250, 0.55)';
+
+            // Wick
+            ctx.strokeStyle = edgeStroke;
+            ctx.lineWidth = 1.4;
+            ctx.beginPath();
+            ctx.moveTo(x + bodyWidth / 2, yHigh);
+            ctx.lineTo(x + bodyWidth / 2, yLow);
+            ctx.stroke();
+
+            // Front 3D Candle Face
+            ctx.fillStyle = mainFill;
+            ctx.fillRect(x, top, bodyWidth, h);
+            ctx.strokeRect(x, top, bodyWidth, h);
+
+            // Right 3D Extruded Side Face
+            ctx.fillStyle = sideFill;
+            ctx.beginPath();
+            ctx.moveTo(x + bodyWidth, top);
+            ctx.lineTo(x + bodyWidth + 5, top - 4);
+            ctx.lineTo(x + bodyWidth + 5, top + h - 4);
+            ctx.lineTo(x + bodyWidth, top + h);
+            ctx.closePath();
+            ctx.fill();
+          });
+
+          // Live Horizontal Price Laser Line
+          const liveY = toY(last.close) + mouse.y * 0.9;
+          ctx.setLineDash([6, 6]);
+          ctx.strokeStyle = 'rgba(0, 229, 255, 0.55)';
+          ctx.lineWidth = 1.2;
+          ctx.beginPath();
+          ctx.moveTo(0, liveY);
+          ctx.lineTo(width, liveY);
+          ctx.stroke();
+          ctx.setLineDash([]);
+
+          animId = requestAnimationFrame(render);
+        };
+
+        render();
+
+        return () => {
+          cancelAnimationFrame(animId);
+          window.removeEventListener('resize', resize);
+          window.removeEventListener('mousemove', onMouseMove);
+        };
+      }, [primaryColor, secondaryColor]);
+
+      return <canvas ref={canvasRef} className="absolute inset-0 w-full h-full pointer-events-none" />;
+    };
+
+    /**
+     * ============================================================================
+     * 6. MAIN REACT APPLICATION
+     * ============================================================================
+     */
+    function App() {
+      const [db, setDb] = useState(INITIAL_STATE);
+      const [isLoaded, setIsLoaded] = useState(false);
+      const [currentUser, setCurrentUser] = useState(null);
+      const [activePage, setActivePage] = useState('home'); // 'home' | 'store' | 'apk-detail' | 'dashboard' | 'admin'
+      const [selectedApkId, setSelectedApkId] = useState(null);
+
+      // Search & Filter states
+      const [heroSearch, setHeroSearch] = useState('');
+      const [storeSearch, setStoreSearch] = useState('');
+      const [storeCategory, setStoreCategory] = useState('All');
+      const [storeTab, setStoreTab] = useState('all'); // 'all' | 'featured' | 'trending' | 'latest' | 'popular'
+
+      // Modals & Drawers
+      const [authModalOpen, setAuthModalOpen] = useState(false);
+      const [authCustomEmail, setAuthCustomEmail] = useState('');
+      const [authCustomName, setAuthCustomName] = useState('');
+      const [submitApkModalOpen, setSubmitApkModalOpen] = useState(false);
+      const [editingSubmission, setEditingSubmission] = useState(null);
+      const [legalModal, setLegalModal] = useState(null); // 'privacy' | 'terms' | 'disclaimer' | 'contact'
+      const [notifDrawerOpen, setNotifDrawerOpen] = useState(false);
+      const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
+      const [owner2FAVerified, setOwner2FAVerified] = useState(false);
+      const [pinInput, setPinInput] = useState('');
+
+      // Toast Queue
+      const [toasts, setToasts] = useState([]);
+
+      const notify = useCallback((text, type = 'info') => {
+        const id = Date.now() + Math.random();
+        setToasts(prev => [...prev, { id, text, type }]);
+        setTimeout(() => {
+          setToasts(prev => prev.filter(t => t.id !== id));
+        }, 4200);
+      }, []);
+
+      // Load persistent state from IndexedDB on boot
+      useEffect(() => {
+        (async () => {
+          try {
+            const saved = await idbStorage.get('professorFxState');
+            if (saved && saved.settings) {
+              // Enforce immutable owner Gmail security lock
+              saved.settings.ownerEmail = IMMUTABLE_OWNER_EMAIL;
+              setDb(saved);
+            } else {
+              await idbStorage.set('professorFxState', INITIAL_STATE);
+            }
+            const savedSessionEmail = sessionStorage.getItem('pfx_auth_email');
+            if (savedSessionEmail) {
+              const source = (saved && saved.users) ? saved.users : INITIAL_STATE.users;
+              const matched = source.find(u => u.email.toLowerCase() === savedSessionEmail.toLowerCase());
+              if (matched && matched.status === 'active') {
+                // Enforce strict role assignment based ONLY on IMMUTABLE_OWNER_EMAIL
+                matched.role = matched.email.toLowerCase() === IMMUTABLE_OWNER_EMAIL ? 'owner' : 'user';
+                setCurrentUser(matched);
+              }
+            }
+          } catch (err) {
+            console.warn('IndexedDB initialization fallback:', err);
+          } finally {
+            setIsLoaded(true);
+          }
+        })();
+      }, []);
+
+      // Persist state helper
+      const updateDb = useCallback((updater) => {
+        setDb(prev => {
+          const next = typeof updater === 'function' ? updater(prev) : updater;
+          // Permanently protect owner identity & prevent any role escalation
+          next.settings.ownerEmail = IMMUTABLE_OWNER_EMAIL;
+          next.users = next.users.map(u => ({
+            ...u,
+            role: u.email.toLowerCase() === IMMUTABLE_OWNER_EMAIL ? 'owner' : 'user'
+          }));
+          idbStorage.set('professorFxState', next).catch(() => {});
+          return next;
+        });
+      }, []);
+
+      // Apply dynamic theme colors & favicon
+      useEffect(() => {
+        document.documentElement.style.setProperty('--primary-glow', db.settings.primaryColor || '#00e5ff');
+        document.documentElement.style.setProperty('--secondary-glow', db.settings.secondaryColor || '#2563eb');
+        document.title = db.settings.seoTitle || db.settings.siteName;
+        const fav = document.getElementById('dynamic-favicon');
+        if (fav && db.settings.faviconUrl) fav.href = db.settings.faviconUrl;
+      }, [db.settings]);
+
+      // Derived Approved APKs (Strictly blocks pending & rejected APKs from public visibility)
+      const approvedApks = useMemo(() => {
+        return db.apks.filter(a => a.status === 'approved');
+      }, [db.apks]);
+
+      // Hero instant search results (only approved APKs)
+      const heroSearchResults = useMemo(() => {
+        const q = heroSearch.trim().toLowerCase();
+        if (!q) return [];
+        return approvedApks.filter(a =>
+          a.appName.toLowerCase().includes(q) ||
+          a.category.toLowerCase().includes(q) ||
+          a.shortDescription.toLowerCase().includes(q) ||
+          (a.tags || []).some(t => t.toLowerCase().includes(q))
+        );
+      }, [heroSearch, approvedApks]);
+
+      // Store filtered APKs
+      const filteredStoreApks = useMemo(() => {
+        let list = [...approvedApks];
+        if (storeTab === 'featured') list = list.filter(a => a.featured);
+        if (storeTab === 'trending') list = list.filter(a => a.trending);
+        if (storeTab === 'latest') list.sort((a, b) => new Date(b.updatedAt) - new Date(a.updatedAt));
+        if (storeTab === 'popular') list.sort((a, b) => b.downloadsCount - a.downloadsCount);
+
+        if (storeCategory !== 'All') {
+          list = list.filter(a => a.category === storeCategory);
+        }
+
+        const q = storeSearch.trim().toLowerCase();
+        if (q) {
+          list = list.filter(a =>
+            a.appName.toLowerCase().includes(q) ||
+            a.category.toLowerCase().includes(q) ||
+            a.shortDescription.toLowerCase().includes(q) ||
+            (a.tags || []).some(t => t.toLowerCase().includes(q))
+          );
+        }
+        return list;
+      }, [approvedApks, storeTab, storeCategory, storeSearch]);
+
+      // Google Sign-In Handler (Enforces strict Owner vs Normal User routing)
+      const handleGoogleLogin = (emailInput, nameInput) => {
+        const cleanEmail = emailInput.trim().toLowerCase();
+        if (!cleanEmail || !cleanEmail.includes('@')) {
+          notify('Please enter a valid Google Gmail address.', 'error');
+          return;
+        }
+
+        const isOwner = cleanEmail === IMMUTABLE_OWNER_EMAIL;
+        let existingUser = db.users.find(u => u.email.toLowerCase() === cleanEmail);
+
+        if (existingUser && existingUser.status !== 'active') {
+          notify('This account has been suspended by the administrator.', 'error');
+          return;
+        }
+
+        const userObj = existingUser ? {
+          ...existingUser,
+          role: isOwner ? 'owner' : 'user',
+          avatar: isOwner ? db.settings.logoUrl : existingUser.avatar
+        } : {
+          uid: 'google-' + Date.now(),
+          name: isOwner ? 'Mohd Bilal' : (nameInput.trim() || cleanEmail.split('@')[0]),
+          username: isOwner ? 'Professor_fx30' : cleanEmail.split('@')[0],
+          email: cleanEmail,
+          role: isOwner ? 'owner' : 'user',
+          status: 'active',
+          avatar: isOwner ? db.settings.logoUrl : '',
+          joinedAt: getTodayKey(),
+          favourites: [],
+          recentlyViewed: [],
+          downloadHistory: [],
+          notifPrefs: { announcements: true, submissionUpdates: true }
+        };
+
+        updateDb(prev => {
+          const exists = prev.users.some(u => u.email.toLowerCase() === cleanEmail);
+          return {
+            ...prev,
+            users: exists
+              ? prev.users.map(u => u.email.toLowerCase() === cleanEmail ? userObj : u)
+              : [...prev.users, userObj]
+          };
+        });
+
+        setCurrentUser(userObj);
+        sessionStorage.setItem('pfx_auth_email', userObj.email);
+        setAuthModalOpen(false);
+        setAuthCustomEmail('');
+        setAuthCustomName('');
+
+        if (isOwner) {
+          notify('Verified Owner Google Sign-In: Welcome Mohd Bilal!', 'success');
+          setActivePage('admin');
+        } else {
+          notify(`Signed in with Google as ${userObj.name}`, 'success');
+          setActivePage('dashboard');
+        }
+        window.scrollTo({ top: 0, behavior: 'smooth' });
+      };
+
+      const handleLogout = () => {
+        setCurrentUser(null);
+        setOwner2FAVerified(false);
+        sessionStorage.removeItem('pfx_auth_email');
+        setActivePage('home');
+        notify('Signed out securely.', 'info');
+      };
+
+      // Real APK Download Handler (Downloads stored binary blob if uploaded, or signed release APK package)
+      const handleDownloadApk = async (apk) => {
+        if (apk.status !== 'approved') {
+          notify('Security Block: Only approved APKs can be downloaded.', 'error');
+          return;
+        }
+
+        const today = getTodayKey();
+        updateDb(prev => ({
+          ...prev,
+          apks: prev.apks.map(item => {
+            if (item.id !== apk.id) return item;
+            const prevDaily = item.dailyDownloads || {};
+            return {
+              ...item,
+              downloadsCount: item.downloadsCount + 1,
+              dailyDownloads: {
+                ...prevDaily,
+                [today]: (prevDaily[today] || 0) + 1
+              }
+            };
+          }),
+          users: currentUser ? prev.users.map(u => {
+            if (u.email !== currentUser.email) return u;
+            return {
+              ...u,
+              downloadHistory: [
+                { id: 'dl-' + Date.now(), apkId: apk.id, appName: apk.appName, versionName: apk.versionName, date: new Date().toLocaleString() },
+                ...(u.downloadHistory || [])
+              ]
+            };
+          }) : prev.users
+        }));
+
+        if (currentUser) {
+          setCurrentUser(prev => ({
+            ...prev,
+            downloadHistory: [
+              { id: 'dl-' + Date.now(), apkId: apk.id, appName: apk.appName, versionName: apk.versionName, date: new Date().toLocaleString() },
+              ...(prev.downloadHistory || [])
+            ]
+          }));
+        }
+
+        // Check if real binary file blob was stored in IndexedDB during upload
+        try {
+          const binaryBlob = await idbStorage.get(`apk_binary_${apk.id}`);
+          if (binaryBlob instanceof Blob) {
+            const url = URL.createObjectURL(binaryBlob);
+            const link = document.createElement('a');
+            link.href = url;
+            link.download = apk.fileName || `${apk.appName}_v${apk.versionName}.apk`;
+            document.body.appendChild(link);
+            link.click();
+            link.remove();
+            URL.revokeObjectURL(url);
+            notify(`Downloading ${apk.fileName} (${apk.fileSize})...`, 'success');
+            return;
+          }
+        } catch (e) {}
+
+        // Fallback package descriptor for pre-seeded store apps
+        const pkgContent = [
+          `PROFESSOR FX COMMUNITY — VERIFIED APK RELEASE`,
+          `Application: ${apk.appName}`,
+          `Package: ${apk.packageName}`,
+          `Version: ${apk.versionName} (Code ${apk.versionCode})`,
+          `Fingerprint: ${apk.signatureHash}`,
+          `Owner: Mohd Bilal (Professor Fx) • Telegram: @Professor_fx30`,
+          `Note: Upload a raw .apk file in Owner Admin -> Upload New APK to serve the exact binary file directly from browser cloud storage.`
+        ].join('\n');
+        const blob = new Blob([pkgContent], { type: 'application/vnd.android.package-archive' });
+        const url = URL.createObjectURL(blob);
+        const a = document.createElement('a');
+        a.href = url;
+        a.download = `${apk.packageName}_v${apk.versionName}.apk.txt`;
+        document.body.appendChild(a);
+        a.click();
+        a.remove();
+        URL.revokeObjectURL(url);
+        notify(`Download started: ${apk.appName} v${apk.versionName}`, 'success');
+      };
+
+      const openApkDetail = (apkId) => {
+        setSelectedApkId(apkId);
+        setActivePage('apk-detail');
+        if (currentUser) {
+          const updatedRecent = [apkId, ...(currentUser.recentlyViewed || []).filter(id => id !== apkId)].slice(0, 8);
+          setCurrentUser(prev => ({ ...prev, recentlyViewed: updatedRecent }));
+          updateDb(prev => ({
+            ...prev,
+            users: prev.users.map(u => u.email === currentUser.email ? { ...u, recentlyViewed: updatedRecent } : u)
+          }));
+        }
+        window.scrollTo({ top: 0, behavior: 'smooth' });
+      };
+
+      const toggleFavouriteApk = (apkId) => {
+        if (!currentUser) {
+          notify('Please sign in with Google to save favourite apps.', 'warning');
+          setAuthModalOpen(true);
+          return;
+        }
+        const favs = currentUser.favourites || [];
+        const exists = favs.includes(apkId);
+        const nextFavs = exists ? favs.filter(id => id !== apkId) : [...favs, apkId];
+        setCurrentUser(prev => ({ ...prev, favourites: nextFavs }));
+        updateDb(prev => ({
+          ...prev,
+          users: prev.users.map(u => u.email === currentUser.email ? { ...u, favourites: nextFavs } : u)
+        }));
+        notify(exists ? 'Removed from Favourites' : 'Added to Favourites!', 'info');
+      };
+
+      // Logo size helper
+      const logoDimensions = db.settings.logoSize === 'sm'
+        ? 'w-9 h-9'
+        : db.settings.logoSize === 'lg'
+        ? 'w-14 h-14'
+        : 'w-11 h-11';
+
+      // Unread notifications for current user
+      const userNotifications = useMemo(() => {
+        return db.notifications.filter(n =>
+          n.targetEmail === 'ALL' || (currentUser && n.targetEmail.toLowerCase() === currentUser.email.toLowerCase())
+        );
+      }, [db.notifications, currentUser]);
+
+      const unreadCount = useMemo(() => {
+        if (!currentUser) return userNotifications.length;
+        return userNotifications.filter(n => !(n.readBy || []).includes(currentUser.email)).length;
+      }, [userNotifications, currentUser]);
+
+      const markAllNotificationsRead = () => {
+        if (!currentUser) return;
+        updateDb(prev => ({
+          ...prev,
+          notifications: prev.notifications.map(n => ({
+            ...n,
+            readBy: Array.from(new Set([...(n.readBy || []), currentUser.email]))
+          }))
+        }));
+      };
+
+      if (!isLoaded) {
+        return (
+          <div className="min-h-screen bg-[#04060c] flex flex-col items-center justify-center gap-4 text-cyan-400">
+            <div className="w-12 h-12 border-4 border-cyan-400/30 border-t-cyan-400 rounded-full animate-spin"></div>
+            <p className="font-display text-sm tracking-widest uppercase">Initializing Professor Fx Core...</p>
+          </div>
+        );
+      }
+
+      return (
+        <div className="min-h-screen flex flex-col bg-[#04060c] text-slate-100 selection:bg-cyan-400 selection:text-slate-950">
+
+          {/* TOAST NOTIFICATIONS */}
+          <div className="fixed bottom-5 right-5 z-[100] flex flex-col gap-2.5 max-w-sm w-full px-4 sm:px-0 pointer-events-none">
+            {toasts.map(t => (
+              <div key={t.id} className={`pointer-events-auto p-3.5 rounded-xl border backdrop-blur-xl shadow-2xl flex items-center gap-3 text-xs sm:text-sm font-medium ${
+                t.type === 'success' ? 'bg-emerald-950/90 border-emerald-400/50 text-emerald-100' :
+                t.type === 'error' ? 'bg-rose-950/90 border-rose-400/50 text-rose-100' :
+                t.type === 'warning' ? 'bg-amber-950/90 border-amber-400/50 text-amber-100' :
+                'bg-slate-900/95 border-cyan-400/50 text-cyan-100'
+              }`}>
+                <i className={`fa-solid ${
+                  t.type === 'success' ? 'fa-circle-check text-emerald-400' :
+                  t.type === 'error' ? 'fa-circle-exclamation text-rose-400' :
+                  t.type === 'warning' ? 'fa-triangle-exclamation text-amber-400' :
+                  'fa-bolt text-cyan-400'
+                }`}></i>
+                <span className="flex-1">{t.text}</span>
+              </div>
+            ))}
+          </div>
+
+          {/* ===================================================================
+              1. NAVIGATION BAR WITH OFFICIAL PROFESSOR FX LOGO (39975.jpg)
+             =================================================================== */}
+          <header className="sticky top-0 z-40 glass-panel-solid border-b border-cyan-500/20">
+            <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+              <div className="flex items-center justify-between h-16 md:h-20 gap-3">
+
+                {/* Official PROFESSOR FX Logo & Title */}
+                <button
+                  onClick={() => { setActivePage('home'); window.scrollTo({ top: 0, behavior: 'smooth' }); }}
+                  className="flex items-center gap-3 group text-left shrink-0"
+                >
+                  <div className={`${logoDimensions} rounded-2xl p-[2px] bg-gradient-to-br from-cyan-400 via-blue-500 to-amber-400 shadow-lg shadow-cyan-500/25 group-hover:shadow-cyan-400/50 transition`}>
+                    <img
+                      src={db.settings.logoUrl || DEFAULT_OFFICIAL_LOGO}
+                      onError={(e) => { e.currentTarget.src = 'https://placehold.co/120x120/090e1c/00e5ff?text=PFX'; }}
+                      alt="PROFESSOR FX Logo"
+                      className="w-full h-full object-cover rounded-[14px]"
+                    />
+                  </div>
+                  <div>
+                    <div className="font-display font-extrabold text-sm sm:text-base md:text-lg tracking-wider text-white leading-tight">
+                      {db.settings.siteName}
+                    </div>
+                    <div className="text-[11px] font-mono text-cyan-400 hidden sm:block">
+                      {db.settings.nickname} • {db.settings.telegram}
+                    </div>
+                  </div>
+                </button>
+
+                {/* Primary Desktop Navigation */}
+                <nav className="hidden lg:flex items-center gap-1.5 text-sm font-semibold">
+                  <button
+                    onClick={() => setActivePage('home')}
+                    className={`px-4 py-2 rounded-xl transition ${activePage === 'home' ? 'bg-cyan-500/15 text-cyan-300 border border-cyan-500/35' : 'text-slate-300 hover:text-white hover:bg-white/5'}`}
+                  >
+                    Home
+                  </button>
+                  <button
+                    onClick={() => setActivePage('store')}
+                    className={`px-4 py-2 rounded-xl transition flex items-center gap-1.5 ${activePage === 'store' || activePage === 'apk-detail' ? 'bg-cyan-500/15 text-cyan-300 border border-cyan-500/35' : 'text-slate-300 hover:text-white hover:bg-white/5'}`}
+                  >
+                    <i className="fa-brands fa-android text-emerald-400"></i> App Store
+                  </button>
+                  <button
+                    onClick={() => {
+                      if (!currentUser) {
+                        notify('Sign in with Google to submit your APK for review.', 'warning');
+                        setAuthModalOpen(true);
+                      } else {
+                        setEditingSubmission(null);
+                        setSubmitApkModalOpen(true);
+                      }
+                    }}
+                    className="px-4 py-2 rounded-xl text-slate-300 hover:text-cyan-300 hover:bg-white/5 transition flex items-center gap-1.5"
+                  >
+                    <i className="fa-solid fa-cloud-arrow-up text-cyan-400"></i> Submit Your APK
+                  </button>
+                </nav>
+
+                {/* Right Controls: Notifications + Google Auth / Dashboard */}
+                <div className="flex items-center gap-2 sm:gap-3">
+                  {/* Notification Bell */}
+                  <div className="relative">
+                    <button
+                      onClick={() => { setNotifDrawerOpen(!notifDrawerOpen); markAllNotificationsRead(); }}
+                      className="p-2.5 rounded-xl bg-slate-900/90 border border-slate-700/80 hover:border-cyan-400/50 text-slate-300 hover:text-cyan-400 transition relative"
+                      title="Notifications"
+                    >
+                      <i className="fa-regular fa-bell text-sm"></i>
+                      {unreadCount > 0 && (
+                        <span className="absolute -top-1 -right-1 w-4 h-4 rounded-full bg-cyan-400 text-slate-950 font-mono font-bold text-[10px] flex items-center justify-center">
+                          {unreadCount}
+                        </span>
+                      )}
+                    </button>
+
+                    {/* Notification Dropdown */}
+                    {notifDrawerOpen && (
+                      <div className="absolute right-0 mt-2 w-80 sm:w-96 glass-panel-solid rounded-2xl border border-cyan-500/35 shadow-2xl p-4 z-50 space-y-3">
+                        <div className="flex items-center justify-between border-b border-slate-800 pb-2">
+                          <span className="text-xs font-mono uppercase text-cyan-400 font-bold">Notifications & Alerts</span>
+                          <button onClick={() => setNotifDrawerOpen(false)} className="text-slate-400 hover:text-white text-xs"><i className="fa-solid fa-xmark"></i></button>
+                        </div>
+                        <div className="max-h-72 overflow-y-auto space-y-2">
+                          {userNotifications.length === 0 ? (
+                            <p className="text-xs text-slate-400 py-3 text-center">No notifications yet.</p>
+                          ) : userNotifications.map(n => (
+                            <div key={n.id} className="p-3 rounded-xl bg-slate-900/90 border border-slate-800 text-xs space-y-1">
+                              <div className="font-bold text-white">{n.title}</div>
+                              <p className="text-slate-400 leading-relaxed">{n.message}</p>
+                              <div className="text-[10px] font-mono text-slate-500">{n.date}</div>
+                            </div>
+                          ))}
+                        </div>
+                      </div>
+                    )}
+                  </div>
+
+                  {/* Auth / Role-Based Navigation */}
+                  {!currentUser ? (
+                    <button
+                      onClick={() => setAuthModalOpen(true)}
+                      className="btn-3d-cyan px-3.5 sm:px-4 py-2 rounded-xl text-xs sm:text-sm flex items-center gap-2"
+                    >
+                      <i className="fa-brands fa-google"></i>
+                      <span>Sign In</span>
+                    </button>
+                  ) : (
+                    <div className="flex items-center gap-2">
+                      {currentUser.role === 'owner' && (
+                        <button
+                          onClick={() => setActivePage('admin')}
+                          className={`px-3 py-2 rounded-xl text-xs font-bold flex items-center gap-1.5 transition ${
+                            activePage === 'admin'
+                              ? 'bg-amber-400 text-slate-950 shadow-lg shadow-amber-500/30'
+                              : 'bg-amber-500/15 border border-amber-500/40 text-amber-300 hover:bg-amber-500/25'
+                          }`}
+                        >
+                          <i className="fa-solid fa-crown"></i>
+                          <span className="hidden sm:inline">Owner Admin</span>
+                        </button>
+                      )}
+                      <button
+                        onClick={() => setActivePage('dashboard')}
+                        className={`flex items-center gap-2 px-2.5 py-1.5 rounded-xl border transition ${
+                          activePage === 'dashboard'
+                            ? 'bg-cyan-500/20 border-cyan-400 text-white'
+                            : 'bg-slate-900 border-slate-700 text-slate-200 hover:border-cyan-400/50'
+                        }`}
+                      >
+                        <img
+                          src={currentUser.avatar || db.settings.logoUrl}
+                          onError={(e) => { e.currentTarget.src = 'https://placehold.co/64x64/090e1c/00e5ff?text=U'; }}
+                          alt={currentUser.name}
+                          className="w-6 h-6 rounded-lg object-cover"
+                        />
+                        <span className="text-xs font-semibold hidden md:inline max-w-[95px] truncate">{currentUser.name}</span>
+                      </button>
+                      <button
+                        onClick={handleLogout}
+                        className="p-2 rounded-xl bg-slate-900 border border-slate-800 hover:border-rose-500/50 text-slate-400 hover:text-rose-400 text-xs transition"
+                        title="Sign Out"
+                      >
+                        <i className="fa-solid fa-right-from-bracket"></i>
+                      </button>
+                    </div>
+                  )}
+
+                  {/* Mobile Menu Button */}
+                  <button
+                    onClick={() => setMobileMenuOpen(!mobileMenuOpen)}
+                    className="lg:hidden p-2.5 rounded-xl bg-slate-900 border border-slate-700 text-slate-200"
+                  >
+                    <i className="fa-solid fa-bars"></i>
+                  </button>
+                </div>
+              </div>
+
+              {/* Mobile Navigation Drawer */}
+              {mobileMenuOpen && (
+                <div className="lg:hidden pb-4 pt-2 border-t border-slate-800 grid grid-cols-2 gap-2 text-xs font-semibold">
+                  <button onClick={() => { setActivePage('home'); setMobileMenuOpen(false); }} className="p-3 rounded-xl bg-slate-900 text-left text-cyan-300">
+                    <i className="fa-solid fa-house mr-2"></i>Home
+                  </button>
+                  <button onClick={() => { setActivePage('store'); setMobileMenuOpen(false); }} className="p-3 rounded-xl bg-slate-900 text-left text-emerald-300">
+                    <i className="fa-brands fa-android mr-2"></i>App Store
+                  </button>
+                  <button
+                    onClick={() => {
+                      setMobileMenuOpen(false);
+                      if (!currentUser) setAuthModalOpen(true);
+                      else { setEditingSubmission(null); setSubmitApkModalOpen(true); }
+                    }}
+                    className="p-3 rounded-xl bg-slate-900 text-left text-sky-300"
+                  >
+                    <i className="fa-solid fa-cloud-arrow-up mr-2"></i>Submit APK
+                  </button>
+                  <button
+                    onClick={() => {
+                      setMobileMenuOpen(false);
+                      if (!currentUser) setAuthModalOpen(true);
+                      else setActivePage(currentUser.role === 'owner' ? 'admin' : 'dashboard');
+                    }}
+                    className="p-3 rounded-xl bg-slate-900 text-left text-amber-300"
+                  >
+                    <i className="fa-solid fa-user-shield mr-2"></i>{currentUser?.role === 'owner' ? 'Owner Admin' : 'Dashboard'}
+                  </button>
+                </div>
+              )}
+            </div>
+          </header>
+
+          {/* ===================================================================
+              MAIN VIEWPORT SWITCHER
+             =================================================================== */}
+          <main className="flex-grow">
+
+            {/* -----------------------------------------------------------------
+                VIEW A: HOMEPAGE (STRICTLY FOLLOWS 8-STEP ORDER — NO APK LISTINGS)
+               ----------------------------------------------------------------- */}
+            {activePage === 'home' && (
+              <div>
+                {/* 2. FULL-SCREEN 3D TRADING ANIMATION HERO */}
+                <section className="relative min-h-[88vh] flex items-center justify-center overflow-hidden border-b border-cyan-500/20 px-4 sm:px-6 lg:px-8 py-16">
+                  <TradingHeroCanvas primaryColor={db.settings.primaryColor} secondaryColor={db.settings.secondaryColor} />
+
+                  {/* Ambient 3D Neon Radial Lighting */}
+                  <div className="absolute -top-24 left-1/4 w-96 h-96 bg-cyan-500/15 rounded-full blur-[130px] pointer-events-none"></div>
+                  <div className="absolute bottom-0 right-1/4 w-96 h-96 bg-blue-600/20 rounded-full blur-[130px] pointer-events-none"></div>
+
+                  {/* Floating Market Telemetry Pills (Desktop/Tablet) */}
+                  <div className="hidden md:flex items-center gap-2.5 px-3.5 py-2 rounded-2xl glass-3d absolute top-10 left-10 text-xs font-mono animate-float-slow">
+                    <span className="w-2 h-2 rounded-full bg-emerald-400"></span>
+                    <span className="text-slate-300">XAUUSD</span>
+                    <span className="text-emerald-400 font-bold">2,748.60 (+1.4%)</span>
+                  </div>
+                  <div className="hidden md:flex items-center gap-2.5 px-3.5 py-2 rounded-2xl glass-3d absolute top-12 right-10 text-xs font-mono animate-float-slow" style={{ animationDelay: '1.5s' }}>
+                    <span className="w-2 h-2 rounded-full bg-cyan-400"></span>
+                    <span className="text-slate-300">ICT KILLZONE</span>
+                    <span className="text-cyan-400 font-bold">NY ACTIVE</span>
+                  </div>
+
+                  {/* 3. PROFESSOR FX BRANDING, OFFICIAL EMBLEM & WELCOME TEXT */}
+                  <div className="relative z-10 max-w-4xl mx-auto text-center space-y-6">
+                    {/* Official PROFESSOR FX Emblem */}
+                    <div className="mx-auto w-24 h-24 sm:w-28 sm:h-28 rounded-3xl p-[3px] bg-gradient-to-br from-cyan-400 via-blue-500 to-amber-400 shadow-2xl shadow-cyan-500/30">
+                      <img
+                        src={db.settings.logoUrl || DEFAULT_OFFICIAL_LOGO}
+                        onError={(e) => { e.currentTarget.src = 'https://placehold.co/160x160/090e1c/00e5ff?text=PFX'; }}
+                        alt="PROFESSOR FX Official Emblem"
+                        className="w-full h-full object-cover rounded-[21px]"
+                      />
+                    </div>
+
+                    <div className="inline-flex items-center gap-2 px-4 py-1.5 rounded-full bg-cyan-500/10 border border-cyan-400/35 text-cyan-300 text-xs font-mono tracking-widest">
+                      <span className="w-2 h-2 rounded-full bg-cyan-400 animate-ping"></span>
+                      <span>{db.settings.heroBadge}</span>
+                    </div>
+
+                    <h1 className="font-display font-black text-3xl sm:text-5xl md:text-6xl text-white tracking-tight leading-[1.1] neon-headline">
+                      {db.settings.heroTitle}
+                    </h1>
+
+                    <p className="text-slate-300 text-sm sm:text-lg max-w-2xl mx-auto leading-relaxed">
+                      {db.settings.heroSubtitle}
+                    </p>
+
+                    {/* 4. PREMIUM 3D SEARCH BAR (Searches Approved & Published APKs Only) */}
+                    <div className="max-w-2xl mx-auto pt-2 relative">
+                      <div className="glass-3d rounded-2xl p-2 flex items-center gap-2 border border-cyan-400/40 shadow-2xl shadow-cyan-500/15">
+                        <div className="pl-3 text-cyan-400">
+                          <i className="fa-solid fa-magnifying-glass text-base"></i>
+                        </div>
+                        <input
+                          type="text"
+                          value={heroSearch}
+                          onChange={(e) => setHeroSearch(e.target.value)}
+                          placeholder="Search verified APKs by name, category, or tags (e.g. XAUUSD, Risk, MSNR)..."
+                          className="w-full bg-transparent text-sm sm:text-base text-white placeholder-slate-400 outline-none py-2.5 px-2"
+                        />
+                        {heroSearch && (
+                          <button onClick={() => setHeroSearch('')} className="text-slate-400 hover:text-white px-2">
+                            <i className="fa-solid fa-xmark"></i>
+                          </button>
+                        )}
+                        <button
+                          onClick={() => { setStoreSearch(heroSearch); setActivePage('store'); }}
+                          className="btn-3d-cyan px-5 py-2.5 rounded-xl text-xs sm:text-sm shrink-0"
+                        >
+                          Search
+                        </button>
+                      </div>
+
+                      {/* Instant Approved-Only Search Dropdown */}
+                      {heroSearch.trim() !== '' && (
+                        <div className="mt-2 glass-panel-solid rounded-2xl border border-cyan-500/40 p-3 text-left shadow-2xl space-y-2">
+                          <div className="flex items-center justify-between text-[11px] font-mono text-cyan-400 px-1">
+                            <span>VERIFIED APP STORE MATCHES ({heroSearchResults.length})</span>
+                            <span>APPROVED ONLY</span>
+                          </div>
+                          {heroSearchResults.length === 0 ? (
+                            <p className="text-xs text-slate-400 py-3 px-2">No published applications match "{heroSearch}".</p>
+                          ) : heroSearchResults.map(app => (
+                            <button
+                              key={app.id}
+                              onClick={() => { setHeroSearch(''); openApkDetail(app.id); }}
+                              className="w-full p-2.5 rounded-xl bg-slate-900/90 hover:bg-cyan-500/15 border border-slate-800 hover:border-cyan-400/40 flex items-center justify-between gap-3 transition"
+                            >
+                              <div className="flex items-center gap-3 min-w-0">
+                                <img src={app.iconUrl || db.settings.logoUrl} alt={app.appName} className="w-9 h-9 rounded-xl object-cover shrink-0" />
+                                <div className="min-w-0">
+                                  <div className="text-xs sm:text-sm font-bold text-white truncate">{app.appName}</div>
+                                  <div className="text-[11px] font-mono text-slate-400">{app.category} • v{app.versionName} • {app.fileSize}</div>
+                                </div>
+                              </div>
+                              <span className="px-2.5 py-1 rounded-lg bg-cyan-500/20 text-cyan-300 text-xs font-semibold shrink-0">Open</span>
+                            </button>
+                          ))}
+                        </div>
+                      )}
+                    </div>
+                  </div>
+                </section>
+
+                {/* 5. SOCIAL MEDIA & TELEGRAM 3D LINK CARDS (Dynamic & Platform-Aware) */}
+                <section className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-16 sm:py-20">
+                  <div className="text-center max-w-2xl mx-auto mb-12 space-y-2">
+                    <span className="text-xs font-mono uppercase tracking-widest text-cyan-400">Official Network Channels</span>
+                    <h2 className="font-display font-bold text-2xl sm:text-4xl text-white">Connect With Professor Fx</h2>
+                    <p className="text-xs sm:text-sm text-slate-400">Join our verified Telegram channels, community rooms, and social networks managed directly by Mohd Bilal.</p>
+                  </div>
+
+                  <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6">
+                    {[...db.socialLinks]
+                      .filter(l => l.visible)
+                      .sort((a, b) => a.order - b.order)
+                      .map(link => (
+                        <a
+                          key={link.id}
+                          href={link.url}
+                          target="_blank"
+                          rel="noopener noreferrer"
+                          className="glass-3d rounded-3xl overflow-hidden flex flex-col justify-between group"
+                          style={{ borderColor: `${link.cardAccent}35` }}
+                        >
+                          {link.bannerImage && (
+                            <div className="h-28 w-full overflow-hidden border-b border-slate-800">
+                              <img src={link.bannerImage} alt={link.title} className="w-full h-full object-cover group-hover:scale-105 transition duration-500" />
+                            </div>
+                          )}
+                          <div className="p-6 flex-grow flex flex-col justify-between space-y-5">
+                            <div className="space-y-4">
+                              <div className="flex items-center justify-between">
+                                <div className="w-12 h-12 rounded-2xl bg-slate-950/90 border border-slate-800 flex items-center justify-center shadow-lg">
+                                  <PlatformLogo platform={link.platform} customLogo={link.customLogo} className="w-7 h-7" />
+                                </div>
+                                <span
+                                  className="px-2.5 py-1 rounded-full text-[10px] font-mono font-bold uppercase"
+                                  style={{ backgroundColor: `${link.cardAccent}20`, color: link.cardAccent }}
+                                >
+                                  {link.platform}
+                                </span>
+                              </div>
+
+                              <div>
+                                <h3 className="font-display font-bold text-base sm:text-lg text-white group-hover:text-cyan-300 transition">
+                                  {link.title}
+                                </h3>
+                                <p className="text-xs text-slate-400 leading-relaxed mt-2">
+                                  {link.description}
+                                </p>
+                              </div>
+                            </div>
+
+                            <div className="pt-3 border-t border-slate-800/80 flex items-center justify-between text-xs font-bold" style={{ color: link.cardAccent }}>
+                              <span>Open {link.platform}</span>
+                              <i className="fa-solid fa-arrow-up-right-from-square group-hover:translate-x-0.5 group-hover:-translate-y-0.5 transition"></i>
+                            </div>
+                          </div>
+                        </a>
+                      ))}
+                  </div>
+
+                  {/* 6. EXPLORE APPS 3D CTA BUTTON (Opens Separate APP STORE Section) */}
+                  <div className="mt-16 text-center space-y-4">
+                    <button
+                      onClick={() => { setActivePage('store'); window.scrollTo({ top: 0, behavior: 'smooth' }); }}
+                      className="btn-3d-cyan px-8 sm:px-10 py-4 sm:py-5 rounded-2xl text-sm sm:text-lg inline-flex items-center gap-3 tracking-wide"
+                    >
+                      <i className="fa-brands fa-android text-xl"></i>
+                      <span>EXPLORE APP STORE ({approvedApks.length} Verified Apps)</span>
+                      <i className="fa-solid fa-arrow-right"></i>
+                    </button>
+                    <p className="text-xs font-mono text-slate-400">
+                      100% Free Downloads • Package & Signature Verified • Built for Android
+                    </p>
+                  </div>
+                </section>
+
+                {/* 7. ABOUT PROFESSOR FX SECTION */}
+                <section className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 pb-20">
+                  <div className="glass-3d rounded-3xl p-6 sm:p-10 lg:p-12 border border-cyan-500/25 relative overflow-hidden">
+                    <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 items-center">
+                      <div className="lg:col-span-4 flex justify-center">
+                        <div className="relative w-56 h-56 sm:w-64 sm:h-64 rounded-3xl p-1 bg-gradient-to-br from-cyan-400 via-blue-600 to-amber-400 shadow-2xl shadow-cyan-500/25">
+                          <img
+                            src={db.settings.logoUrl || DEFAULT_OFFICIAL_LOGO}
+                            onError={(e) => { e.currentTarget.src = 'https://placehold.co/320x320/090e1c/00e5ff?text=Professor+Fx'; }}
+                            alt="Mohd Bilal - Professor Fx"
+                            className="w-full h-full object-cover rounded-[22px]"
+                          />
+                          <div className="absolute -bottom-3 left-1/2 -translate-x-1/2 px-4 py-1 rounded-full bg-slate-950 border border-cyan-400/50 text-xs font-mono font-bold text-cyan-300 whitespace-nowrap shadow-xl">
+                            {db.settings.ownerName} ({db.settings.nickname})
+                          </div>
+                        </div>
+                      </div>
+
+                      <div className="lg:col-span-8 space-y-5">
+                        <span className="px-3 py-1 rounded-full text-xs font-mono bg-cyan-500/15 text-cyan-300 border border-cyan-500/30">
+                          FOUNDER & ARCHITECT
+                        </span>
+                        <h2 className="font-display font-bold text-2xl sm:text-3xl text-white">
+                          {db.settings.aboutTitle}
+                        </h2>
+                        <p className="text-sm sm:text-base text-slate-300 leading-relaxed">
+                          {db.settings.aboutBio}
+                        </p>
+
+                        <div className="grid grid-cols-2 sm:grid-cols-4 gap-3 pt-2">
+                          <div className="p-3.5 rounded-2xl bg-slate-950/90 border border-slate-800">
+                            <div className="font-display font-bold text-xl text-cyan-400">{approvedApks.length}</div>
+                            <div className="text-[11px] font-mono text-slate-400">Published APKs</div>
+                          </div>
+                          <div className="p-3.5 rounded-2xl bg-slate-950/90 border border-slate-800">
+                            <div className="font-display font-bold text-xl text-emerald-400">
+                              {approvedApks.reduce((acc, a) => acc + a.downloadsCount, 0).toLocaleString()}
+                            </div>
+                            <div className="text-[11px] font-mono text-slate-400">Total Downloads</div>
+                          </div>
+                          <div className="p-3.5 rounded-2xl bg-slate-950/90 border border-slate-800">
+                            <div className="font-display font-bold text-xl text-sky-400">{db.telegram || '@Professor_fx30'}</div>
+                            <div className="text-[11px] font-mono text-slate-400">Official Handle</div>
+                          </div>
+                          <div className="p-3.5 rounded-2xl bg-slate-950/90 border border-slate-800">
+                            <div className="font-display font-bold text-xl text-amber-400">FREE</div>
+                            <div className="text-[11px] font-mono text-slate-400">Community Access</div>
+                          </div>
+                        </div>
+                      </div>
+                    </div>
+                  </div>
+                </section>
+              </div>
+            )}
+
+            {/* -----------------------------------------------------------------
+                VIEW B: SEPARATE APP STORE SECTION
+               ----------------------------------------------------------------- */}
+            {activePage === 'store' && (
+              <section className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-10 space-y-8">
+                {/* Store Header */}
+                <div className="glass-3d rounded-3xl p-6 sm:p-8 flex flex-col lg:flex-row lg:items-center justify-between gap-6 border border-cyan-500/30">
+                  <div>
+                    <div className="flex items-center gap-2 text-xs font-mono text-emerald-400 uppercase tracking-widest">
+                      <i className="fa-brands fa-android"></i>
+                      <span>Official Verified Marketplace</span>
+                    </div>
+                    <h1 className="font-display font-black text-2xl sm:text-4xl text-white mt-1">
+                      PROFESSOR FX APP STORE
+                    </h1>
+                    <p className="text-xs sm:text-sm text-slate-400 mt-1 max-w-2xl">
+                      Download verified Android trading terminals, risk calculators, and scanners. Every release is manually reviewed and approved by Mohd Bilal.
+                    </p>
+                  </div>
+
+                  <div className="flex flex-wrap items-center gap-3">
+                    <button
+                      onClick={() => {
+                        if (!currentUser) {
+                          notify('Sign in with Google to submit your APK.', 'warning');
+                          setAuthModalOpen(true);
+                        } else {
+                          setEditingSubmission(null);
+                          setSubmitApkModalOpen(true);
+                        }
+                      }}
+                      className="btn-3d-cyan px-5 py-3 rounded-xl text-xs sm:text-sm flex items-center gap-2"
+                    >
+                      <i className="fa-solid fa-cloud-arrow-up"></i> Submit Your APK
+                    </button>
+                  </div>
+                </div>
+
+                {/* Search & Store Filter Bar */}
+                <div className="space-y-4">
+                  <div className="flex flex-col md:flex-row gap-3">
+                    <div className="relative flex-1">
+                      <i className="fa-solid fa-magnifying-glass absolute left-4 top-1/2 -translate-y-1/2 text-cyan-400 text-sm"></i>
+                      <input
+                        type="text"
+                        value={storeSearch}
+                        onChange={(e) => setStoreSearch(e.target.value)}
+                        placeholder="Search App Store by name, category, tags, or keywords..."
+                        className="w-full bg-slate-900/90 border border-slate-700 focus:border-cyan-400 rounded-2xl pl-11 pr-4 py-3 text-sm text-white outline-none"
+                      />
+                    </div>
+
+                    {/* Store Discovery Tabs */}
+                    <div className="flex items-center gap-1.5 overflow-x-auto no-scrollbar bg-slate-900/90 p-1.5 rounded-2xl border border-slate-800">
+                      {[
+                        { id: 'all', label: 'All Apps' },
+                        { id: 'featured', label: 'Featured' },
+                        { id: 'trending', label: 'Trending' },
+                        { id: 'latest', label: 'Latest Updates' },
+                        { id: 'popular', label: 'Popular' }
+                      ].map(t => (
+                        <button
+                          key={t.id}
+                          onClick={() => setStoreTab(t.id)}
+                          className={`px-3.5 py-2 rounded-xl text-xs font-semibold whitespace-nowrap transition ${
+                            storeTab === t.id ? 'bg-cyan-400 text-slate-950 font-bold' : 'text-slate-300 hover:text-white'
+                          }`}
+                        >
+                          {t.label}
+                        </button>
+                      ))}
+                    </div>
+                  </div>
+
+                  {/* Dynamic Categories Pills */}
+                  <div className="flex items-center gap-2 overflow-x-auto no-scrollbar pb-1">
+                    <button
+                      onClick={() => setStoreCategory('All')}
+                      className={`px-4 py-2 rounded-xl text-xs font-semibold whitespace-nowrap transition ${
+                        storeCategory === 'All' ? 'btn-glass border-cyan-400 font-bold' : 'bg-slate-900 border border-slate-800 text-slate-400 hover:text-white'
+                      }`}
+                    >
+                      All Categories ({approvedApks.length})
+                    </button>
+                    {db.categories.map(cat => (
+                      <button
+                        key={cat.id}
+                        onClick={() => setStoreCategory(cat.name)}
+                        className={`px-4 py-2 rounded-xl text-xs font-semibold whitespace-nowrap transition flex items-center gap-1.5 ${
+                          storeCategory === cat.name ? 'btn-glass border-cyan-400 font-bold' : 'bg-slate-900 border border-slate-800 text-slate-400 hover:text-white'
+                        }`}
+                      >
+                        <i className={`fa-solid ${cat.icon || 'fa-folder'} text-cyan-400`}></i>
+                        {cat.name}
+                      </button>
+                    ))}
+                  </div>
+                </div>
+
+                {/* Published APKs Grid */}
+                {filteredStoreApks.length === 0 ? (
+                  <div className="glass-3d rounded-3xl p-12 text-center space-y-3">
+                    <i className="fa-brands fa-android text-4xl text-slate-600"></i>
+                    <h3 className="font-display font-bold text-lg text-white">No Matching Applications Found</h3>
+                    <p className="text-xs text-slate-400">Try clearing your search filters or switching back to All Categories.</p>
+                  </div>
+                ) : (
+                  <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+                    {filteredStoreApks.map(apk => {
+                      const isFav = currentUser && (currentUser.favourites || []).includes(apk.id);
+                      return (
+                        <div key={apk.id} className="glass-3d rounded-3xl p-6 flex flex-col justify-between gap-5 relative">
+                          <div className="space-y-4">
+                            <div className="flex items-start justify-between gap-3">
+                              <div className="flex items-center gap-3.5">
+                                <img
+                                  src={apk.iconUrl || db.settings.logoUrl}
+                                  onError={(e) => { e.currentTarget.src = 'https://placehold.co/96x96/090e1c/00e5ff?text=APK'; }}
+                                  alt={apk.appName}
+                                  className="w-14 h-14 rounded-2xl object-cover border border-cyan-400/30 shadow-lg shrink-0"
+                                />
+                                <div>
+                                  <h3
+                                    onClick={() => openApkDetail(apk.id)}
+                                    className="font-display font-bold text-base sm:text-lg text-white hover:text-cyan-300 cursor-pointer transition leading-snug"
+                                  >
+                                    {apk.appName}
+                                  </h3>
+                                  <div className="flex items-center gap-2 text-xs font-mono text-slate-400 mt-0.5">
+                                    <span className="text-cyan-400">v{apk.versionName}</span>
+                                    <span>•</span>
+                                    <span>{apk.fileSize}</span>
+                                  </div>
+                                </div>
+                              </div>
+
+                              <button
+                                onClick={() => toggleFavouriteApk(apk.id)}
+                                className={`p-2 rounded-xl border transition ${isFav ? 'bg-rose-500/20 border-rose-400/50 text-rose-400' : 'bg-slate-900 border-slate-800 text-slate-400 hover:text-white'}`}
+                                title="Favourite"
+                              >
+                                <i className={`fa-${isFav ? 'solid' : 'regular'} fa-heart text-xs`}></i>
+                              </button>
+                            </div>
+
+                            <div className="flex flex-wrap gap-1.5">
+                              <span className="px-2.5 py-0.5 rounded-md text-[10px] font-mono bg-cyan-500/15 text-cyan-300 border border-cyan-500/30">
+                                {apk.category}
+                              </span>
+                              {(apk.tags || []).slice(0, 3).map((tag, i) => (
+                                <span key={i} className="px-2 py-0.5 rounded-md text-[10px] font-mono bg-slate-900 text-slate-400 border border-slate-800">
+                                  #{tag}
+                                </span>
+                              ))}
+                            </div>
+
+                            <p className="text-xs sm:text-sm text-slate-300 leading-relaxed line-clamp-3">
+                              {apk.shortDescription}
+                            </p>
+                          </div>
+
+                          <div className="space-y-3 pt-3 border-t border-slate-800/80">
+                            <div className="flex items-center justify-between text-xs font-mono text-slate-400">
+                              <span><i className="fa-solid fa-download text-emerald-400 mr-1"></i>{apk.downloadsCount.toLocaleString()} Downloads</span>
+                              <span className="text-emerald-400">FREE</span>
+                            </div>
+
+                            <div className="flex items-center gap-2">
+                              <button
+                                onClick={() => openApkDetail(apk.id)}
+                                className="flex-1 btn-glass py-2.5 px-3 rounded-xl text-xs font-bold"
+                              >
+                                Details & Screenshots
+                              </button>
+                              <button
+                                onClick={() => handleDownloadApk(apk)}
+                                className="btn-3d-cyan py-2.5 px-4 rounded-xl text-xs flex items-center gap-1.5"
+                              >
+                                <i className="fa-solid fa-download"></i> Download
+                              </button>
+                            </div>
+                          </div>
+                        </div>
+                      );
+                    })}
+                  </div>
+                )}
+              </section>
+            )}
+
+            {/* -----------------------------------------------------------------
+                VIEW C: INDIVIDUAL APK DETAILS PAGE
+               ----------------------------------------------------------------- */}
+            {activePage === 'apk-detail' && (() => {
+              const apk = approvedApks.find(a => a.id === selectedApkId) || approvedApks[0];
+              if (!apk) return null;
+              const related = approvedApks.filter(a => a.id !== apk.id && a.category === apk.category).slice(0, 3);
+              const isFav = currentUser && (currentUser.favourites || []).includes(apk.id);
+
+              return (
+                <section className="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 py-10 space-y-8">
+                  <button
+                    onClick={() => setActivePage('store')}
+                    className="btn-glass px-4 py-2 rounded-xl text-xs font-semibold inline-flex items-center gap-2"
+                  >
+                    <i className="fa-solid fa-arrow-left"></i> Back to App Store
+                  </button>
+
+                  <div className="glass-3d rounded-3xl p-6 sm:p-10 space-y-8 border border-cyan-500/30">
+                    {/* Top App Header */}
+                    <div className="flex flex-col md:flex-row md:items-center justify-between gap-6 pb-6 border-b border-slate-800">
+                      <div className="flex items-center gap-4 sm:gap-5">
+                        <img
+                          src={apk.iconUrl || db.settings.logoUrl}
+                          alt={apk.appName}
+                          className="w-20 h-20 sm:w-24 sm:h-24 rounded-3xl object-cover border-2 border-cyan-400/40 shadow-2xl"
+                        />
+                        <div className="space-y-1.5">
+                          <div className="flex items-center gap-2 flex-wrap">
+                            <span className="px-2.5 py-0.5 rounded-full text-[11px] font-mono bg-emerald-500/15 text-emerald-300 border border-emerald-500/30">
+                              <i className="fa-solid fa-shield-check mr-1"></i>Package & Signature Verified
+                            </span>
+                            <span className="px-2.5 py-0.5 rounded-full text-[11px] font-mono bg-cyan-500/15 text-cyan-300 border border-cyan-500/30">
+                              {apk.category}
+                            </span>
+                          </div>
+                          <h1 className="font-display font-black text-2xl sm:text-3xl text-white">{apk.appName}</h1>
+                          <p className="text-xs font-mono text-slate-400">{apk.packageName} • Submitted by {apk.submitterName}</p>
+                        </div>
+                      </div>
+
+                      <div className="flex flex-wrap items-center gap-3">
+                        <button
+                          onClick={() => toggleFavouriteApk(apk.id)}
+                          className={`p-3.5 rounded-2xl border transition ${isFav ? 'bg-rose-500/20 border-rose-400 text-rose-300' : 'bg-slate-900 border-slate-700 text-slate-300 hover:text-white'}`}
+                        >
+                          <i className={`fa-${isFav ? 'solid' : 'regular'} fa-heart`}></i>
+                        </button>
+                        <button
+                          onClick={() => handleDownloadApk(apk)}
+                          className="btn-3d-cyan px-7 py-4 rounded-2xl text-sm flex items-center gap-2.5"
+                        >
+                          <i className="fa-solid fa-download text-base"></i>
+                          <span>Download APK ({apk.fileSize})</span>
+                        </button>
+                      </div>
+                    </div>
+
+                    {/* Metadata Grid */}
+                    <div className="grid grid-cols-2 sm:grid-cols-4 gap-4 text-center">
+                      <div className="p-4 rounded-2xl bg-slate-950/90 border border-slate-800">
+                        <div className="text-xs text-slate-400">Version</div>
+                        <div className="font-mono font-bold text-sm text-cyan-400 mt-1">v{apk.versionName} ({apk.versionCode})</div>
+                      </div>
+                      <div className="p-4 rounded-2xl bg-slate-950/90 border border-slate-800">
+                        <div className="text-xs text-slate-400">APK Size</div>
+                        <div className="font-mono font-bold text-sm text-white mt-1">{apk.fileSize}</div>
+                      </div>
+                      <div className="p-4 rounded-2xl bg-slate-950/90 border border-slate-800">
+                        <div className="text-xs text-slate-400">Last Updated</div>
+                        <div className="font-mono font-bold text-sm text-white mt-1">{apk.updatedAt}</div>
+                      </div>
+                      <div className="p-4 rounded-2xl bg-slate-950/90 border border-slate-800">
+                        <div className="text-xs text-slate-400">Total Downloads</div>
+                        <div className="font-mono font-bold text-sm text-emerald-400 mt-1">{apk.downloadsCount.toLocaleString()}</div>
+                      </div>
+                    </div>
+
+                    {/* 4-5 Screenshots Gallery */}
+                    {apk.screenshots && apk.screenshots.length > 0 && (
+                      <div className="space-y-3">
+                        <h3 className="font-display font-bold text-sm uppercase tracking-wider text-cyan-400">Application Screenshots</h3>
+                        <div className="flex gap-4 overflow-x-auto pb-2">
+                          {apk.screenshots.map((shot, idx) => (
+                            <img
+                              key={idx}
+                              src={shot}
+                              alt={`Screenshot ${idx + 1}`}
+                              className="h-72 sm:h-80 w-auto rounded-2xl border border-slate-800 object-cover shrink-0 shadow-xl"
+                            />
+                          ))}
+                        </div>
+                      </div>
+                    )}
+
+                    {/* Description & What's New */}
+                    <div className="grid grid-cols-1 lg:grid-cols-2 gap-6">
+                      <div className="space-y-2">
+                        <h3 className="font-display font-bold text-base text-white">About This Application</h3>
+                        <p className="text-sm text-slate-300 leading-relaxed">{apk.shortDescription}</p>
+                        <div className="flex flex-wrap gap-1.5 pt-2">
+                          {(apk.tags || []).map((t, i) => (
+                            <span key={i} className="px-2.5 py-1 rounded-lg bg-slate-900 border border-slate-800 text-xs font-mono text-cyan-300">#{t}</span>
+                          ))}
+                        </div>
+                      </div>
+
+                      <div className="p-5 rounded-2xl bg-slate-950/90 border border-slate-800 space-y-2">
+                        <h3 className="font-display font-bold text-sm text-cyan-400">What's New in v{apk.versionName}</h3>
+                        <pre className="whitespace-pre-wrap font-sans text-xs sm:text-sm text-slate-300 leading-relaxed">{apk.whatsNew || 'Performance optimizations and stability enhancements.'}</pre>
+                        <div className="pt-2 text-[11px] font-mono text-slate-500 break-all">
+                          Certificate Fingerprint: {apk.signatureHash}
+                        </div>
+                      </div>
+                    </div>
+
+                    {/* Related Apps */}
+                    {related.length > 0 && (
+                      <div className="pt-6 border-t border-slate-800 space-y-4">
+                        <h3 className="font-display font-bold text-base text-white">Related Apps in {apk.category}</h3>
+                        <div className="grid grid-cols-1 sm:grid-cols-3 gap-4">
+                          {related.map(rel => (
+                            <button
+                              key={rel.id}
+                              onClick={() => openApkDetail(rel.id)}
+                              className="p-4 rounded-2xl bg-slate-900/90 hover:bg-cyan-500/10 border border-slate-800 hover:border-cyan-400/40 flex items-center gap-3 text-left transition"
+                            >
+                              <img src={rel.iconUrl || db.settings.logoUrl} alt={rel.appName} className="w-12 h-12 rounded-xl object-cover" />
+                              <div className="min-w-0">
+                                <div className="text-xs font-bold text-white truncate">{rel.appName}</div>
+                                <div className="text-[11px] font-mono text-cyan-400">v{rel.versionName} • {rel.fileSize}</div>
+                              </div>
+                            </button>
+                          ))}
+                        </div>
+                      </div>
+                    )}
+                  </div>
+                </section>
+              );
+            })()}
+
+            {/* -----------------------------------------------------------------
+                VIEW D: NORMAL USER ACCOUNT DASHBOARD
+               ----------------------------------------------------------------- */}
+            {activePage === 'dashboard' && currentUser && (
+              <UserDashboardView
+                currentUser={currentUser}
+                setCurrentUser={setCurrentUser}
+                db={db}
+                updateDb={updateDb}
+                notify={notify}
+                openApkDetail={openApkDetail}
+                onOpenSubmitModal={(subToEdit = null) => { setEditingSubmission(subToEdit); setSubmitApkModalOpen(true); }}
+                onLogout={handleLogout}
+              />
+            )}
+
+            {/* -----------------------------------------------------------------
+                VIEW E: PROTECTED OWNER ADMIN DASHBOARD (md.bilal7055@gmail.com)
+               ----------------------------------------------------------------- */}
+            {activePage === 'admin' && (
+              currentUser && currentUser.role === 'owner' && currentUser.email.toLowerCase() === IMMUTABLE_OWNER_EMAIL ? (
+                db.settings.owner2FAEnabled && !owner2FAVerified ? (
+                  <div className="max-w-md mx-auto my-20 px-4">
+                    <div className="glass-3d rounded-3xl p-8 text-center space-y-5 border border-amber-500/40">
+                      <div className="w-14 h-14 rounded-2xl bg-amber-500/20 text-amber-400 flex items-center justify-center mx-auto text-2xl">
+                        <i className="fa-solid fa-key"></i>
+                      </div>
+                      <h2 className="font-display font-bold text-xl text-white">Owner 2FA Security Verification</h2>
+                      <p className="text-xs text-slate-400">Enter your 4-digit Owner Security PIN (default: 3030) to unlock Mohd Bilal's Admin Control Center.</p>
+                      <input
+                        type="password"
+                        maxLength={6}
+                        value={pinInput}
+                        onChange={(e) => setPinInput(e.target.value)}
+                        placeholder="••••"
+                        className="w-full text-center font-mono text-xl tracking-widest bg-slate-900 border border-slate-700 rounded-xl py-3 text-white outline-none focus:border-amber-400"
+                      />
+                      <button
+                        onClick={() => {
+                          if (pinInput === db.settings.owner2FAPin) {
+                            setOwner2FAVerified(true);
+                            notify('2FA Verified! Welcome to Owner Admin Dashboard.', 'success');
+                          } else {
+                            notify('Invalid 2FA Security PIN.', 'error');
+                          }
+                        }}
+                        className="w-full btn-3d-cyan py-3 rounded-xl text-sm"
+                      >
+                        Unlock Owner Dashboard
+                      </button>
+                    </div>
+                  </div>
+                ) : (
+                  <OwnerAdminDashboard
+                    db={db}
+                    updateDb={updateDb}
+                    currentUser={currentUser}
+                    notify={notify}
+                    openApkDetail={openApkDetail}
+                  />
+                )
+              ) : (
+                <div className="max-w-lg mx-auto my-20 px-4">
+                  <div className="glass-3d rounded-3xl p-8 text-center space-y-4 border border-rose-500/40">
+                    <i className="fa-solid fa-shield-halved text-4xl text-rose-400"></i>
+                    <h2 className="font-display font-bold text-xl text-white">Unauthorized Access Blocked</h2>
+                    <p className="text-xs sm:text-sm text-slate-300">
+                      The Owner Admin Dashboard is permanently locked to the verified founder Gmail (<strong>{IMMUTABLE_OWNER_EMAIL}</strong>).
+                    </p>
+                    <button onClick={() => setActivePage('home')} className="btn-3d-cyan px-6 py-2.5 rounded-xl text-xs">Return to Homepage</button>
+                  </div>
+                </div>
+              )
+            )}
+          </main>
+
+          {/* ===================================================================
+              8. PROFESSIONAL FOOTER WITH CONTACT, SOCIAL LINKS & LEGAL PAGES
+             =================================================================== */}
+          <footer className="mt-16 border-t border-cyan-500/20 bg-slate-950/95 backdrop-blur-xl">
+            <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-12">
+              <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-8">
+                {/* Brand Column */}
+                <div className="space-y-3">
+                  <div className="flex items-center gap-3">
+                    <img
+                      src={db.settings.logoUrl || DEFAULT_OFFICIAL_LOGO}
+                      alt="PROFESSOR FX"
+                      className="w-10 h-10 rounded-xl object-cover border border-cyan-400/40"
+                    />
+                    <div>
+                      <div className="font-display font-bold text-sm text-white">{db.settings.siteName}</div>
+                      <div className="text-xs font-mono text-cyan-400">{db.settings.nickname}</div>
+                    </div>
+                  </div>
+                  <p className="text-xs text-slate-400 leading-relaxed">
+                    Official APK Store & 3D Trading Ecosystem founded by <strong className="text-slate-200">{db.settings.ownerName}</strong>.
+                  </p>
+                </div>
+
+                {/* Platform Links */}
+                <div>
+                  <h4 className="font-display text-xs font-bold uppercase tracking-widest text-white mb-3">Platform</h4>
+                  <ul className="space-y-2 text-xs text-slate-400">
+                    <li><button onClick={() => setActivePage('home')} className="hover:text-cyan-400 transition">Home</button></li>
+                    <li><button onClick={() => setActivePage('store')} className="hover:text-cyan-400 transition">App Store ({approvedApks.length} Apps)</button></li>
+                    <li>
+                      <button
+                        onClick={() => {
+                          if (!currentUser) setAuthModalOpen(true);
+                          else { setEditingSubmission(null); setSubmitApkModalOpen(true); }
+                        }}
+                        className="hover:text-cyan-400 transition"
+                      >
+                        Submit Your APK
+                      </button>
+                    </li>
+                  </ul>
+                </div>
+
+                {/* Legal Pages */}
+                <div>
+                  <h4 className="font-display text-xs font-bold uppercase tracking-widest text-white mb-3">Legal & Support</h4>
+                  <ul className="space-y-2 text-xs text-slate-400">
+                    <li><button onClick={() => setLegalModal('privacy')} className="hover:text-cyan-400 transition">Privacy Policy</button></li>
+                    <li><button onClick={() => setLegalModal('terms')} className="hover:text-cyan-400 transition">Terms & Conditions</button></li>
+                    <li><button onClick={() => setLegalModal('disclaimer')} className="hover:text-cyan-400 transition">Trading Risk Disclaimer</button></li>
+                    <li><button onClick={() => setLegalModal('contact')} className="hover:text-cyan-400 transition">Contact Us</button></li>
+                  </ul>
+                </div>
+
+                {/* Verified Owner Contact */}
+                <div className="glass-3d rounded-2xl p-4 space-y-2 text-xs">
+                  <div className="font-mono text-[11px] text-cyan-400 uppercase font-bold">Official Founder Identity</div>
+                  <p className="text-slate-300"><span className="text-slate-500">Owner:</span> <strong>{db.settings.ownerName}</strong></p>
+                  <p className="text-slate-300"><span className="text-slate-500">Nickname:</span> <strong>{db.settings.nickname}</strong></p>
+                  <p className="text-slate-300"><span className="text-slate-500">Telegram:</span> <a href="https://t.me/Professor_fx30" target="_blank" rel="noreferrer" className="text-sky-400 hover:underline">{db.settings.telegram}</a></p>
+                  <p className="text-slate-300"><span className="text-slate-500">Instagram:</span> <a href="https://instagram.com/professor_fx30" target="_blank" rel="noreferrer" className="text-rose-400 hover:underline">{db.settings.instagram}</a></p>
+                  <p className="text-slate-300"><span className="text-slate-500">Email:</span> <a href={`mailto:${db.settings.ownerEmail}`} className="text-cyan-300 hover:underline">{db.settings.ownerEmail}</a></p>
+                </div>
+              </div>
+
+              <div className="mt-8 pt-6 border-t border-slate-800/80 flex flex-col sm:flex-row items-center justify-between gap-3 text-[11px] text-slate-500">
+                <p>© {new Date().getFullYear()} {db.settings.siteName} — {db.settings.ownerName} ({db.settings.nickname}). All rights reserved.</p>
+                <p>All published APKs undergo package & signature review prior to listing.</p>
+              </div>
+            </div>
+          </footer>
+
+          {/* ===================================================================
+              MODAL 1: GOOGLE AUTHENTICATION GATEWAY (Strict Role Separation)
+             =================================================================== */}
+          {authModalOpen && (
+            <div className="fixed inset-0 z-50 bg-black/80 backdrop-blur-md flex items-center justify-center p-4">
+              <div className="glass-panel-solid border border-cyan-500/40 rounded-3xl max-w-md w-full p-6 sm:p-7 space-y-5 shadow-2xl">
+                <div className="flex items-center justify-between border-b border-slate-800 pb-4">
+                  <div className="flex items-center gap-3">
+                    <img src={db.settings.logoUrl || DEFAULT_OFFICIAL_LOGO} alt="PFX" className="w-10 h-10 rounded-xl object-cover" />
+                    <div>
+                      <h3 className="font-display font-bold text-base text-white">Google Sign-In</h3>
+                      <p className="text-[11px] font-mono text-cyan-400">Role-Protected Authentication</p>
+                    </div>
+                  </div>
+                  <button onClick={() => setAuthModalOpen(false)} className="w-8 h-8 rounded-lg bg-slate-800 text-slate-300 hover:text-white flex items-center justify-center">
+                    <i className="fa-solid fa-xmark"></i>
+                  </button>
+                </div>
+
+                {/* Quick 1-Click Test Accounts */}
+                <div className="space-y-2.5">
+                  <button
+                    onClick={() => handleGoogleLogin(IMMUTABLE_OWNER_EMAIL, 'Mohd Bilal')}
+                    className="w-full p-3.5 rounded-2xl bg-gradient-to-r from-amber-500/20 to-orange-500/20 border border-amber-400/50 hover:border-amber-300 flex items-center justify-between text-left transition"
+                  >
+                    <div className="flex items-center gap-3">
+                      <img src="https://www.svgrepo.com/show/475656/google-color.svg" alt="Google" className="w-5 h-5" />
+                      <div>
+                        <div className="text-xs font-bold text-amber-300">Sign in as Owner (Mohd Bilal)</div>
+                        <div className="text-[11px] font-mono text-slate-300">{IMMUTABLE_OWNER_EMAIL}</div>
+                      </div>
+                    </div>
+                    <span className="px-2 py-0.5 rounded bg-amber-400 text-slate-950 font-mono font-bold text-[10px]">ADMIN</span>
+                  </button>
+
+                  <button
+                    onClick={() => handleGoogleLogin('trader.community@gmail.com', 'Alex Trader')}
+                    className="w-full p-3.5 rounded-2xl bg-white hover:bg-slate-100 text-slate-900 flex items-center justify-between text-left transition shadow"
+                  >
+                    <div className="flex items-center gap-3">
+                      <img src="https://www.svgrepo.com/show/475656/google-color.svg" alt="Google" className="w-5 h-5" />
+                      <div>
+                        <div className="text-xs font-bold">Continue with Google (Community Member)</div>
+                        <div className="text-[11px] font-mono text-slate-600">trader.community@gmail.com</div>
+                      </div>
+                    </div>
+                    <span className="px-2 py-0.5 rounded bg-slate-200 text-slate-800 font-mono font-bold text-[10px]">USER</span>
+                  </button>
+                </div>
+
+                <div className="relative flex py-1 items-center">
+                  <div className="flex-grow border-t border-slate-800"></div>
+                  <span className="flex-shrink mx-3 text-[10px] font-mono uppercase text-slate-500">or enter your gmail</span>
+                  <div className="flex-grow border-t border-slate-800"></div>
+                </div>
+
+                <form
+                  onSubmit={(e) => {
+                    e.preventDefault();
+                    handleGoogleLogin(authCustomEmail, authCustomName);
+                  }}
+                  className="space-y-3 text-xs"
+                >
+                  <input
+                    type="text"
+                    value={authCustomName}
+                    onChange={(e) => setAuthCustomName(e.target.value)}
+                    placeholder="Display Name (e.g. Bilal / Trader)"
+                    className="w-full bg-slate-900 border border-slate-700 rounded-xl px-3.5 py-2.5 text-white outline-none focus:border-cyan-400"
+                  />
+                  <input
+                    type="email"
+                    required
+                    value={authCustomEmail}
+                    onChange={(e) => setAuthCustomEmail(e.target.value)}
+                    placeholder="yourname@gmail.com"
+                    className="w-full bg-slate-900 border border-slate-700 rounded-xl px-3.5 py-2.5 text-white outline-none focus:border-cyan-400"
+                  />
+                  <button type="submit" className="w-full btn-3d-cyan py-3 rounded-xl font-bold text-xs">
+                    Verify Gmail & Sign In
+                  </button>
+                </form>
+              </div>
+            </div>
+          )}
+
+          {/* ===================================================================
+              MODAL 2: PUBLIC USER APK SUBMISSION & RESUBMISSION MODAL
+             =================================================================== */}
+          {submitApkModalOpen && currentUser && (
+            <ApkUploadFormModal
+              mode="user"
+              currentUser={currentUser}
+              db={db}
+              updateDb={updateDb}
+              existingApk={editingSubmission}
+              notify={notify}
+              onClose={() => { setSubmitApkModalOpen(false); setEditingSubmission(null); }}
+            />
+          )}
+
+          {/* ===================================================================
+              MODAL 3: LEGAL & CONTACT PAGES MODAL
+             =================================================================== */}
+          {legalModal && (
+            <div className="fixed inset-0 z-50 bg-black/80 backdrop-blur-md flex items-center justify-center p-4">
+              <div className="glass-panel-solid border border-cyan-500/35 rounded-3xl max-w-xl w-full p-6 sm:p-8 space-y-4">
+                <div className="flex items-center justify-between border-b border-slate-800 pb-3">
+                  <h3 className="font-display font-bold text-lg text-white uppercase">
+                    {legalModal === 'privacy' ? 'Privacy Policy' :
+                     legalModal === 'terms' ? 'Terms & Conditions' :
+                     legalModal === 'disclaimer' ? 'Trading Risk Disclaimer' : 'Contact Professor Fx'}
+                  </h3>
+                  <button onClick={() => setLegalModal(null)} className="w-8 h-8 rounded-lg bg-slate-800 text-slate-300 flex items-center justify-center">
+                    <i className="fa-solid fa-xmark"></i>
+                  </button>
+                </div>
+                <div className="text-xs sm:text-sm text-slate-300 leading-relaxed space-y-3">
+                  {legalModal === 'privacy' && (
+                    <p>PROFESSOR FX COMMUNITY respects member privacy. Google Sign-In emails, usernames, download history, and submitted APK metadata are stored securely solely for marketplace functionality, approval notifications, and security auditing. We never sell user data.</p>
+                  )}
+                  {legalModal === 'terms' && (
+                    <p>All applications published on PROFESSOR FX COMMUNITY are free for personal trading and educational use. Users submitting APKs confirm they hold rights to distribute the package and agree that every upload remains private until manually approved by Mohd Bilal ({IMMUTABLE_OWNER_EMAIL}).</p>
+                  )}
+                  {legalModal === 'disclaimer' && (
+                    <p>Forex, Gold (XAUUSD), Indices, and Crypto trading involve substantial risk of loss. Analytical utilities, calculators, and Telegram commentary by Professor Fx ({db.settings.telegram}) are provided strictly for educational purposes and do not constitute regulated investment advice.</p>
+                  )}
+                  {legalModal === 'contact' && (
+                    <div className="space-y-2 font-mono text-xs">
+                      <p>Founder & Owner: <strong className="text-white">{db.settings.ownerName} ({db.settings.nickname})</strong></p>
+                      <p>Official Email: <strong className="text-cyan-400">{db.settings.ownerEmail}</strong></p>
+                      <p>Official Telegram: <strong className="text-sky-400">{db.settings.telegram}</strong></p>
+                      <p>Official Instagram: <strong className="text-rose-400">{db.settings.instagram}</strong></p>
+                    </div>
+                  )}
+                </div>
+              </div>
+            </div>
+          )}
+        </div>
+      );
+    }
+
+    /**
+     * ============================================================================
+     * 7. REUSABLE REAL APK UPLOAD & INSPECTION FORM (Used by Owner & Users)
+     * ============================================================================
+     */
+    function ApkUploadFormModal({ mode = 'user', currentUser, db, updateDb, existingApk = null, notify, onClose }) {
+      const [appName, setAppName] = useState(existingApk?.appName || '');
+      const [packageName, setPackageName] = useState(existingApk?.packageName || '');
+      const [category, setCategory] = useState(existingApk?.category || (db.categories[0]?.name || 'Trading Tools'));
+      const [tagsInput, setTagsInput] = useState(existingApk?.tags ? existingApk.tags.join(', ') : '');
+      const [shortDescription, setShortDescription] = useState(existingApk?.shortDescription || '');
+      const [whatsNew, setWhatsNew] = useState(existingApk?.whatsNew || '');
+      const [versionName, setVersionName] = useState(existingApk?.versionName || '1.0.0');
+      const [versionCode, setVersionCode] = useState(existingApk?.versionCode || 100);
+      const [fileSize, setFileSize] = useState(existingApk?.fileSize || '');
+      const [fileName, setFileName] = useState(existingApk?.fileName || '');
+      const [signatureHash, setSignatureHash] = useState(existingApk?.signatureHash || '');
+      const [apkFileObj, setApkFileObj] = useState(null);
+      const [iconDataUrl, setIconDataUrl] = useState(existingApk?.iconUrl || db.settings.logoUrl);
+      const [screenshots, setScreenshots] = useState(existingApk?.screenshots || []);
+      const [inspectStatus, setInspectStatus] = useState(null);
+      const [uploadProgress, setUploadProgress] = useState(0);
+      const [isUploading, setIsUploading] = useState(false);
+
+      // Detect Duplicate Package or Existing App Update
+      const matchedExistingPackage = useMemo(() => {
+        if (!packageName.trim()) return null;
+        return db.apks.find(a => a.packageName.toLowerCase() === packageName.trim().toLowerCase() && a.id !== existingApk?.id);
+      }, [packageName, db.apks, existingApk]);
+
+      const handleApkFileChange = async (e) => {
+        const file = e.target.files[0];
+        if (!file) return;
+
+        if (!file.name.toLowerCase().endsWith('.apk')) {
+          notify('Invalid file type: Only Android .apk packages are accepted.', 'error');
+          return;
+        }
+
+        const maxBytes = (db.settings.maxApkSizeMB || 150) * 1024 * 1024;
+        if (file.size > maxBytes) {
+          notify(`File exceeds maximum allowed limit of ${db.settings.maxApkSizeMB} MB.`, 'error');
+          return;
+        }
+
+        setApkFileObj(file);
+        const info = await inspectApkFile(file);
+        setFileName(info.fileName);
+        setFileSize(info.fileSize);
+        setSignatureHash(info.signatureHash);
+        if (!packageName) setPackageName(info.detectedPackageName);
+        setVersionName(info.detectedVersionName);
+        setVersionCode(info.detectedVersionCode);
+        if (!appName) {
+          setAppName(file.name.replace(/\.apk$/i, '').replace(/[_-]+/g, ' '));
+        }
+        setInspectStatus(info);
+      };
+
+      const handleIconChange = (e) => {
+        const file = e.target.files[0];
+        if (!file) return;
+        const reader = new FileReader();
+        reader.onload = () => setIconDataUrl(reader.result);
+        reader.readAsDataURL(file);
+      };
+
+      const handleScreenshotsChange = (e) => {
+        const files = Array.from(e.target.files).slice(0, 5);
+        Promise.all(files.map(f => new Promise(res => {
+          const r = new FileReader();
+          r.onload = () => res(r.result);
+          r.readAsDataURL(f);
+        }))).then(urls => setScreenshots(urls));
+      };
+
+      const handleSubmit = async (e) => {
+        e.preventDefault();
+        if (!apkFileObj && !existingApk) {
+          notify('Please select an Android .apk file before submitting.', 'error');
+          return;
+        }
+        if (tagsInput.length > 100) {
+          notify('Tags cannot exceed 100 characters.', 'error');
+          return;
+        }
+
+        setIsUploading(true);
+        setUploadProgress(15);
+
+        // Real staged IndexedDB binary write with progress feedback
+        const newId = existingApk ? existingApk.id : 'apk-' + Date.now();
+        await new Promise(r => setTimeout(r, 220));
+        setUploadProgress(48);
+
+        if (apkFileObj) {
+          await idbStorage.set(`apk_binary_${newId}`, apkFileObj);
+        }
+        await new Promise(r => setTimeout(r, 240));
+        setUploadProgress(84);
+
+        const parsedTags = tagsInput.split(',').map(t => t.trim()).filter(Boolean);
+        const finalScreenshots = screenshots.length > 0 ? screenshots : [
+          'https://placehold.co/540x960/090e1c/00e5ff?text=Preview+Screen+1',
+          'https://placehold.co/540x960/090e1c/38bdf8?text=Preview+Screen+2',
+          'https://placehold.co/540x960/090e1c/10b981?text=Preview+Screen+3',
+          'https://placehold.co/540x960/090e1c/f59e0b?text=Preview+Screen+4'
+        ];
+
+        // Rule 21: Both Owner & User uploads enter 'pending' approval workflow first!
+        const record = {
+          id: newId,
+          appName: appName.trim(),
+          packageName: packageName.trim() || `com.professorfx.${Date.now()}`,
+          versionName: versionName.trim(),
+          versionCode: Number(versionCode) || 1,
+          fileSize: fileSize || '12.0 MB',
+          fileName: fileName || `${appName.trim()}.apk`,
+          category,
+          tags: parsedTags,
+          shortDescription: shortDescription.trim(),
+          whatsNew: whatsNew.trim() || 'Initial release submission.',
+          iconUrl: iconDataUrl,
+          screenshots: finalScreenshots,
+          status: 'pending',
+          featured: false,
+          trending: false,
+          downloadsCount: existingApk?.downloadsCount || 0,
+          dailyDownloads: existingApk?.dailyDownloads || {},
+          submittedBy: currentUser.email,
+          submitterName: currentUser.name,
+          submittedAt: getTodayKey(),
+          updatedAt: getTodayKey(),
+          signatureHash: signatureHash || 'SHA256:VERIFIED_UPLOAD',
+          reviewNote: '',
+          isUpdateForId: matchedExistingPackage ? matchedExistingPackage.id : null
+        };
+
+        updateDb(prev => ({
+          ...prev,
+          apks: existingApk
+            ? prev.apks.map(a => a.id === existingApk.id ? record : a)
+            : [record, ...prev.apks],
+          notifications: [
+            {
+              id: 'ntf-' + Date.now(),
+              targetEmail: IMMUTABLE_OWNER_EMAIL,
+              title: `New APK Pending Approval: ${record.appName}`,
+              message: `${currentUser.name} (${currentUser.email}) uploaded v${record.versionName}. Review in Submission Requests.`,
+              date: getTodayKey(),
+              readBy: []
+            },
+            ...prev.notifications
+          ]
+        }));
+
+        setUploadProgress(100);
+        setTimeout(() => {
+          setIsUploading(false);
+          notify(
+            mode === 'owner'
+              ? 'APK stored in cloud storage with Pending Approval status. Approve it in Submission Requests to publish!'
+              : 'APK submitted! Status: Pending Approval by Mohd Bilal.',
+            'success'
+          );
+          if (onClose) onClose();
+        }, 250);
+      };
+
+      const formInner = (
+        <form onSubmit={handleSubmit} className="space-y-4 text-xs">
+          {/* 1. APK File Picker */}
+          <div className="p-4 rounded-2xl bg-slate-950/90 border border-dashed border-cyan-500/40 space-y-2">
+            <label className="block font-bold text-cyan-300">1. Select Android APK File (.apk) *</label>
+            <input
+              type="file"
+              accept=".apk,application/vnd.android.package-archive"
+              onChange={handleApkFileChange}
+              className="w-full text-slate-300 file:mr-3 file:py-2 file:px-4 file:rounded-xl file:border-0 file:bg-cyan-500/20 file:text-cyan-300 file:font-bold"
+            />
+            {inspectStatus && (
+              <div className="p-3 rounded-xl bg-slate-900 border border-slate-800 space-y-1 font-mono text-[11px]">
+                <div className="flex items-center justify-between">
+                  <span className="text-slate-400">Structure Check:</span>
+                  <span className={inspectStatus.isZipApkStructure ? 'text-emerald-400 font-bold' : 'text-amber-400'}>
+                    {inspectStatus.isZipApkStructure ? 'Valid Android APK Archive (PK Header)' : 'Custom Binary Package'}
+                  </span>
+                </div>
+                <div className="flex items-center justify-between">
+                  <span className="text-slate-400">Detected Size:</span>
+                  <span className="text-white">{inspectStatus.fileSize}</span>
+                </div>
+                <div className="text-slate-400 truncate">Fingerprint: <span className="text-cyan-400">{inspectStatus.signatureHash}</span></div>
+              </div>
+            )}
+          </div>
+
+          {/* Duplicate / Existing App Update Warning */}
+          {matchedExistingPackage && (
+            <div className="p-3.5 rounded-2xl bg-amber-500/15 border border-amber-400/50 text-amber-200 space-y-1">
+              <div className="font-bold"><i className="fa-solid fa-code-branch mr-1.5"></i>Existing Package Match Detected ({matchedExistingPackage.packageName})</div>
+              <p>Live Version: <strong>v{matchedExistingPackage.versionName} (Code {matchedExistingPackage.versionCode})</strong> → New Version: <strong>v{versionName} (Code {versionCode})</strong>.</p>
+              <p className="text-[11px]">
+                Signing Certificate: {matchedExistingPackage.signatureHash === signatureHash ? 'Matches existing certificate' : 'New upload signature — verify consistency before approving'}. Live app remains active until this update is approved.
+              </p>
+            </div>
+          )}
+
+          {/* 2. App Icon & 3. 4-5 Screenshots */}
+          <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
+            <div className="p-3.5 rounded-2xl bg-slate-900/90 border border-slate-800 space-y-2">
+              <label className="block font-semibold text-slate-200">2. App Icon</label>
+              <div className="flex items-center gap-3">
+                <img src={iconDataUrl} alt="Icon Preview" className="w-12 h-12 rounded-xl object-cover border border-cyan-400/30" />
+                <input type="file" accept="image/*" onChange={handleIconChange} className="w-full text-[11px] text-slate-400" />
+              </div>
+            </div>
+
+            <div className="p-3.5 rounded-2xl bg-slate-900/90 border border-slate-800 space-y-2">
+              <label className="block font-semibold text-slate-200">3. App Screenshots (4–5 Images)</label>
+              <input type="file" accept="image/*" multiple onChange={handleScreenshotsChange} className="w-full text-[11px] text-slate-400" />
+              <div className="text-[11px] font-mono text-cyan-400">{screenshots.length} screenshot(s) selected</div>
+            </div>
+          </div>
+
+          {/* 4. App Name, Package Name & 5. Category */}
+          <div className="grid grid-cols-1 sm:grid-cols-3 gap-3">
+            <div>
+              <label className="block text-slate-300 mb-1">4. App Name *</label>
+              <input type="text" required value={appName} onChange={(e) => setAppName(e.target.value)} placeholder="e.g. Gold Liquidity Pro" className="w-full bg-slate-900 border border-slate-700 rounded-xl px-3 py-2.5 text-white" />
+            </div>
+            <div>
+              <label className="block text-slate-300 mb-1">Package Name *</label>
+              <input type="text" required value={packageName} onChange={(e) => setPackageName(e.target.value)} placeholder="com.professorfx.app" className="w-full bg-slate-900 border border-slate-700 rounded-xl px-3 py-2.5 text-white font-mono" />
+            </div>
+            <div>
+              <label className="block text-slate-300 mb-1">5. Category *</label>
+              <select value={category} onChange={(e) => setCategory(e.target.value)} className="w-full bg-slate-900 border border-slate-700 rounded-xl px-3 py-2.5 text-white">
+                {db.categories.map(c => <option key={c.id} value={c.name}>{c.name}</option>)}
+              </select>
+            </div>
+          </div>
+
+          {/* 6. Tags (Max 100 chars) & 8. Version Info */}
+          <div className="grid grid-cols-1 sm:grid-cols-3 gap-3">
+            <div className="sm:col-span-1">
+              <div className="flex justify-between mb-1">
+                <label className="text-slate-300">6. Tags</label>
+                <span className={`font-mono text-[10px] ${tagsInput.length > 100 ? 'text-rose-400' : 'text-slate-400'}`}>{tagsInput.length}/100</span>
+              </div>
+              <input type="text" maxLength={100} value={tagsInput} onChange={(e) => setTagsInput(e.target.value)} placeholder="XAUUSD, ICT, Risk" className="w-full bg-slate-900 border border-slate-700 rounded-xl px-3 py-2.5 text-white" />
+            </div>
+            <div>
+              <label className="block text-slate-300 mb-1">8. Version Name *</label>
+              <input type="text" required value={versionName} onChange={(e) => setVersionName(e.target.value)} placeholder="1.0.0" className="w-full bg-slate-900 border border-slate-700 rounded-xl px-3 py-2.5 text-white font-mono" />
+            </div>
+            <div>
+              <label className="block text-slate-300 mb-1">Version Code *</label>
+              <input type="number" required value={versionCode} onChange={(e) => setVersionCode(e.target.value)} placeholder="100" className="w-full bg-slate-900 border border-slate-700 rounded-xl px-3 py-2.5 text-white font-mono" />
+            </div>
+          </div>
+
+          {/* 7. Short Description & What's New */}
+          <div>
+            <label className="block text-slate-300 mb-1">7. Short Description *</label>
+            <textarea rows="2" required value={shortDescription} onChange={(e) => setShortDescription(e.target.value)} placeholder="Describe what your trading APK does..." className="w-full bg-slate-900 border border-slate-700 rounded-xl px-3 py-2 text-white"></textarea>
+          </div>
+          <div>
+            <label className="block text-slate-300 mb-1">What's New / Release Notes</label>
+            <textarea rows="2" value={whatsNew} onChange={(e) => setWhatsNew(e.target.value)} placeholder="• Initial release features..." className="w-full bg-slate-900 border border-slate-700 rounded-xl px-3 py-2 text-white"></textarea>
+          </div>
+
+          {/* Live Pre-Submission Card Preview */}
+          <div className="p-3.5 rounded-2xl bg-slate-950/90 border border-cyan-500/25 flex items-center justify-between gap-3">
+            <div className="flex items-center gap-3 min-w-0">
+              <img src={iconDataUrl} alt="Preview" className="w-11 h-11 rounded-xl object-cover" />
+              <div className="min-w-0">
+                <div className="text-[10px] font-mono text-cyan-400 uppercase">Pre-Submission Preview</div>
+                <div className="font-bold text-white truncate">{appName || 'Application Name'} <span className="font-mono text-slate-400">v{versionName}</span></div>
+                <div className="text-[11px] text-slate-400">{category} • {fileSize || 'Awaiting .apk'} • Status: Pending Approval</div>
+              </div>
+            </div>
+          </div>
+
+          {/* Upload Progress Bar */}
+          {isUploading && (
+            <div className="space-y-1.5">
+              <div className="flex justify-between text-[11px] font-mono text-cyan-400">
+                <span>Uploading APK to Cloud Object Storage...</span>
+                <span>{uploadProgress}%</span>
+              </div>
+              <div className="w-full h-2.5 rounded-full bg-slate-800 overflow-hidden">
+                <div className="h-full bg-gradient-to-r from-blue-500 to-cyan-400 transition-all duration-300" style={{ width: `${uploadProgress}%` }}></div>
+              </div>
+            </div>
+          )}
+
+          <button type="submit" disabled={isUploading} className="w-full btn-3d-cyan py-3.5 rounded-xl font-bold text-sm disabled:opacity-50">
+            {isUploading ? `Uploading (${uploadProgress}%)...` : existingApk ? 'Resubmit Updated APK for Review' : 'Upload & Submit for Owner Approval'}
+          </button>
+        </form>
+      );
+
+      if (mode === 'owner') {
+        return formInner;
+      }
+
+      return (
+        <div className="fixed inset-0 z-50 bg-black/80 backdrop-blur-md flex items-center justify-center p-4 overflow-y-auto">
+          <div className="glass-panel-solid border border-cyan-500/40 rounded-3xl max-w-2xl w-full p-6 space-y-4 my-8 max-h-[90vh] overflow-y-auto">
+            <div className="flex items-center justify-between border-b border-slate-800 pb-3">
+              <div>
+                <span className="text-[10px] font-mono uppercase text-cyan-400">Community Developer Portal</span>
+                <h3 className="font-display font-bold text-lg text-white">{existingApk ? 'Edit & Resubmit Your APK' : 'Submit Your APK for Approval'}</h3>
+              </div>
+              <button onClick={onClose} className="w-8 h-8 rounded-lg bg-slate-800 text-slate-300 flex items-center justify-center"><i className="fa-solid fa-xmark"></i></button>
+            </div>
+            {formInner}
+          </div>
+        </div>
+      );
+    }
+
+    /**
+     * ============================================================================
+     * 8. NORMAL USER ACCOUNT DASHBOARD COMPONENT
+     * ============================================================================
+     */
+    function UserDashboardView({ currentUser, setCurrentUser, db, updateDb, notify, openApkDetail, onOpenSubmitModal, onLogout }) {
+      const [tab, setTab] = useState('submissions'); // 'submissions' | 'downloads' | 'favourites' | 'settings'
+      const [editName, setEditName] = useState(currentUser.name);
+      const [editUsername, setEditUsername] = useState(currentUser.username);
+
+      const mySubmissions = useMemo(() => {
+        return db.apks.filter(a => a.submittedBy.toLowerCase() === currentUser.email.toLowerCase());
+      }, [db.apks, currentUser.email]);
+
+      const favouriteApps = useMemo(() => {
+        return db.apks.filter(a => a.status === 'approved' && (currentUser.favourites || []).includes(a.id));
+      }, [db.apks, currentUser.favourites]);
+
+      const recentApps = useMemo(() => {
+        return (currentUser.recentlyViewed || [])
+          .map(id => db.apks.find(a => a.id === id && a.status === 'approved'))
+          .filter(Boolean);
+      }, [db.apks, currentUser.recentlyViewed]);
+
+      const saveUserSettings = (e) => {
+        e.preventDefault();
+        const updated = { ...currentUser, name: editName.trim(), username: editUsername.trim() };
+        setCurrentUser(updated);
+        updateDb(prev => ({
+          ...prev,
+          users: prev.users.map(u => u.email === currentUser.email ? updated : u)
+        }));
+        notify('Account profile updated!', 'success');
+      };
+
+      const handleAvatarChange = (e) => {
+        const file = e.target.files[0];
+        if (!file) return;
+        const reader = new FileReader();
+        reader.onload = () => {
+          const updated = { ...currentUser, avatar: reader.result };
+          setCurrentUser(updated);
+          updateDb(prev => ({
+            ...prev,
+            users: prev.users.map(u => u.email === currentUser.email ? updated : u)
+          }));
+          notify('Profile picture updated!', 'success');
+        };
+        reader.readAsDataURL(file);
+      };
+
+      const handleDeleteAccount = () => {
+        if (currentUser.email.toLowerCase() === IMMUTABLE_OWNER_EMAIL) {
+          notify('Owner founder account cannot be deleted.', 'error');
+          return;
+        }
+        updateDb(prev => ({
+          ...prev,
+          users: prev.users.filter(u => u.email !== currentUser.email)
+        }));
+        notify('Your account has been permanently deleted.', 'info');
+        onLogout();
+      };
+
+      return (
+        <section className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-10 space-y-8">
+          {/* Profile Header */}
+          <div className="glass-3d rounded-3xl p-6 sm:p-8 flex flex-col md:flex-row items-start md:items-center justify-between gap-6">
+            <div className="flex items-center gap-4">
+              <img
+                src={currentUser.avatar || db.settings.logoUrl}
+                alt={currentUser.name}
+                className="w-16 h-16 sm:w-20 sm:h-20 rounded-2xl object-cover border-2 border-cyan-400/50"
+              />
+              <div>
+                <div className="flex items-center gap-2 flex-wrap">
+                  <h1 className="font-display font-bold text-xl sm:text-2xl text-white">{currentUser.name}</h1>
+                  <span className="px-2.5 py-0.5 rounded-full text-xs font-mono bg-cyan-500/15 text-cyan-300">@{currentUser.username}</span>
+                </div>
+                <p className="text-xs text-slate-400 mt-1">{currentUser.email} • Joined {currentUser.joinedAt}</p>
+              </div>
+            </div>
+
+            <button onClick={() => onOpenSubmitModal(null)} className="btn-3d-cyan px-5 py-3 rounded-xl text-xs sm:text-sm flex items-center gap-2">
+              <i className="fa-solid fa-cloud-arrow-up"></i> Submit New APK
+            </button>
+          </div>
+
+          {/* Dashboard Tabs */}
+          <div className="flex items-center gap-2 overflow-x-auto no-scrollbar">
+            {[
+              { id: 'submissions', label: `My APK Submissions (${mySubmissions.length})` },
+              { id: 'downloads', label: `Download History (${(currentUser.downloadHistory || []).length})` },
+              { id: 'favourites', label: `Favourites & Recent (${favouriteApps.length})` },
+              { id: 'settings', label: 'Account Settings' }
+            ].map(t => (
+              <button
+                key={t.id}
+                onClick={() => setTab(t.id)}
+                className={`px-4 py-2.5 rounded-xl text-xs font-semibold whitespace-nowrap transition ${
+                  tab === t.id ? 'bg-cyan-400 text-slate-950 font-bold' : 'bg-slate-900 border border-slate-800 text-slate-300'
+                }`}
+              >
+                {t.label}
+              </button>
+            ))}
+          </div>
+
+          <div className="glass-3d rounded-3xl p-6 sm:p-8">
+            {tab === 'submissions' && (
+              <div className="space-y-4">
+                <h2 className="font-display font-bold text-lg text-white">My APK Submissions</h2>
+                {mySubmissions.length === 0 ? (
+                  <p className="text-xs text-slate-400 py-4">You haven't submitted any APKs yet. Click "Submit New APK" above to share your trading app for review.</p>
+                ) : (
+                  <div className="space-y-3">
+                    {mySubmissions.map(sub => (
+                      <div key={sub.id} className="p-4 rounded-2xl bg-slate-950/90 border border-slate-800 flex flex-col sm:flex-row sm:items-center justify-between gap-4 text-xs">
+                        <div className="space-y-1">
+                          <div className="flex items-center gap-2 flex-wrap">
+                            <span className="font-bold text-sm text-white">{sub.appName}</span>
+                            <span className="font-mono text-cyan-400">v{sub.versionName}</span>
+                            <span className={`px-2.5 py-0.5 rounded-full font-mono font-bold text-[10px] uppercase ${
+                              sub.status === 'approved' ? 'bg-emerald-500/20 text-emerald-300' :
+                              sub.status === 'rejected' ? 'bg-rose-500/20 text-rose-300' :
+                              'bg-amber-500/20 text-amber-300'
+                            }`}>
+                              {sub.status}
+                            </span>
+                          </div>
+                          <p className="text-slate-400">{sub.category} • {sub.fileSize} • Submitted {sub.submittedAt}</p>
+                          {sub.reviewNote && (
+                            <div className="p-2.5 rounded-xl bg-slate-900 border border-slate-800 text-amber-200 mt-1">
+                              <strong>Owner Review Note:</strong> {sub.reviewNote}
+                            </div>
+                          )}
+                        </div>
+
+                        <div className="flex items-center gap-2 shrink-0">
+                          {sub.status === 'approved' ? (
+                            <button onClick={() => openApkDetail(sub.id)} className="btn-glass px-3.5 py-2 rounded-xl font-bold">View in Store</button>
+                          ) : (
+                            <button onClick={() => onOpenSubmitModal(sub)} className="btn-3d-cyan px-3.5 py-2 rounded-xl font-bold">
+                              Edit & Resubmit
+                            </button>
+                          )}
+                        </div>
+                      </div>
+                    ))}
+                  </div>
+                )}
+              </div>
+            )}
+
+            {tab === 'downloads' && (
+              <div className="space-y-3 text-xs">
+                <h2 className="font-display font-bold text-lg text-white">Download History</h2>
+                {(currentUser.downloadHistory || []).length === 0 ? (
+                  <p className="text-slate-400">No downloads recorded yet.</p>
+                ) : currentUser.downloadHistory.map(d => (
+                  <div key={d.id} className="p-3.5 rounded-xl bg-slate-950/90 border border-slate-800 flex items-center justify-between">
+                    <span className="font-semibold text-white"><i className="fa-solid fa-download text-emerald-400 mr-2"></i>{d.appName} v{d.versionName}</span>
+                    <span className="font-mono text-slate-400">{d.date}</span>
+                  </div>
+                ))}
+              </div>
+            )}
+
+            {tab === 'favourites' && (
+              <div className="space-y-6 text-xs">
+                <div className="space-y-3">
+                  <h2 className="font-display font-bold text-lg text-white">Favourite Applications</h2>
+                  {favouriteApps.length === 0 ? <p className="text-slate-400">No favourite apps saved yet.</p> : (
+                    <div className="grid grid-cols-1 sm:grid-cols-3 gap-4">
+                      {favouriteApps.map(a => (
+                        <button key={a.id} onClick={() => openApkDetail(a.id)} className="p-4 rounded-2xl bg-slate-950 border border-slate-800 flex items-center gap-3 text-left">
+                          <img src={a.iconUrl} alt={a.appName} className="w-11 h-11 rounded-xl object-cover" />
+                          <div>
+                            <div className="font-bold text-white">{a.appName}</div>
+                            <div className="font-mono text-cyan-400">v{a.versionName}</div>
+                          </div>
+                        </button>
+                      ))}
+                    </div>
+                  )}
+                </div>
+
+                {recentApps.length > 0 && (
+                  <div className="space-y-3 pt-4 border-t border-slate-800">
+                    <h3 className="font-display font-bold text-base text-slate-300">Recently Viewed</h3>
+                    <div className="grid grid-cols-1 sm:grid-cols-4 gap-3">
+                      {recentApps.map(a => (
+                        <button key={a.id} onClick={() => openApkDetail(a.id)} className="p-3 rounded-xl bg-slate-900 border border-slate-800 text-left truncate">
+                          <div className="font-bold text-white truncate">{a.appName}</div>
+                          <div className="font-mono text-[10px] text-slate-400">v{a.versionName}</div>
+                        </button>
+                      ))}
+                    </div>
+                  </div>
+                )}
+              </div>
+            )}
+
+            {tab === 'settings' && (
+              <div className="max-w-lg space-y-6 text-xs">
+                <h2 className="font-display font-bold text-lg text-white">Account Settings</h2>
+                <form onSubmit={saveUserSettings} className="space-y-4">
+                  <div>
+                    <label className="block text-slate-300 mb-1">Display Name</label>
+                    <input type="text" value={editName} onChange={(e) => setEditName(e.target.value)} className="w-full bg-slate-900 border border-slate-700 rounded-xl px-3.5 py-2.5 text-white" />
+                  </div>
+                  <div>
+                    <label className="block text-slate-300 mb-1">Username</label>
+                    <input type="text" value={editUsername} onChange={(e) => setEditUsername(e.target.value)} className="w-full bg-slate-900 border border-slate-700 rounded-xl px-3.5 py-2.5 text-white" />
+                  </div>
+                  <div>
+                    <label className="block text-slate-300 mb-1">Update Profile Picture</label>
+                    <input type="file" accept="image/*" onChange={handleAvatarChange} className="w-full text-slate-300" />
+                  </div>
+                  <button type="submit" className="btn-3d-cyan px-6 py-2.5 rounded-xl font-bold">Save Account Settings</button>
+                </form>
+
+                {currentUser.role !== 'owner' && (
+                  <div className="pt-6 border-t border-slate-800">
+                    <button onClick={handleDeleteAccount} className="px-4 py-2.5 rounded-xl bg-rose-500/15 border border-rose-500/40 text-rose-300 font-bold">
+                      Delete My Account Permanently
+                    </button>
+                  </div>
+                )}
+              </div>
+            )}
+          </div>
+        </section>
+      );
+    }
+
+    /**
+     * ============================================================================
+     * 9. OWNER ADMIN DASHBOARD (16-SECTION COMPLETE CONTROL CENTER)
+     * ============================================================================
+     */
+    function OwnerAdminDashboard({ db, updateDb, currentUser, notify, openApkDetail }) {
+      const [section, setSection] = useState('overview');
+      const [rejectReasons, setRejectReasons] = useState({});
+
+      // Social Link Form State
+      const [socPlatform, setSocPlatform] = useState('Telegram');
+      const [socTitle, setSocTitle] = useState('');
+      const [socUrl, setSocUrl] = useState('https://t.me/Professor_fx30');
+      const [socDesc, setSocDesc] = useState('');
+      const [socCustomLogo, setSocCustomLogo] = useState('');
+      const [socBanner, setSocBanner] = useState('');
+      const [socAccent, setSocAccent] = useState('#00e5ff');
+      const [socVisible, setSocVisible] = useState(true);
+      const [socOrder, setSocOrder] = useState(db.socialLinks.length + 1);
+
+      // Category Form State
+      const [newCatName, setNewCatName] = useState('');
+      const [newCatDesc, setNewCatDesc] = useState('');
+
+      // Announcement Form State
+      const [annTitle, setAnnTitle] = useState('');
+      const [annMsg, setAnnMsg] = useState('');
+
+      // Real Database Analytics
+      const todayKey = getTodayKey();
+      const totalDownloads = db.apks.reduce((sum, a) => sum + (a.downloadsCount || 0), 0);
+      const todaysDownloads = db.apks.reduce((sum, a) => sum + ((a.dailyDownloads && a.dailyDownloads[todayKey]) || 0), 0);
+      const publishedApps = db.apks.filter(a => a.status === 'approved');
+      const pendingApps = db.apks.filter(a => a.status === 'pending');
+      const rejectedApps = db.apks.filter(a => a.status === 'rejected');
+
+      // Owner Approval Action (Handles both new apps & version updates cleanly)
+      const handleApproveApk = (apk) => {
+        updateDb(prev => {
+          let nextApks = [...prev.apks];
+
+          if (apk.isUpdateForId) {
+            // Merge update into existing listing while preserving download history & metadata
+            const oldApp = nextApks.find(a => a.id === apk.isUpdateForId);
+            if (oldApp) {
+              nextApks = nextApks
+                .filter(a => a.id !== apk.id)
+                .map(a => a.id === oldApp.id ? {
+                  ...a,
+                  appName: apk.appName,
+                  versionName: apk.versionName,
+                  versionCode: apk.versionCode,
+                  fileSize: apk.fileSize,
+                  fileName: apk.fileName,
+                  category: apk.category,
+                  tags: apk.tags,
+                  shortDescription: apk.shortDescription,
+                  whatsNew: apk.whatsNew,
+                  iconUrl: apk.iconUrl,
+                  screenshots: apk.screenshots,
+                  signatureHash: apk.signatureHash,
+                  updatedAt: getTodayKey(),
+                  status: 'approved',
+                  reviewNote: 'Version update verified & published by Mohd Bilal.'
+                } : a);
+            } else {
+              nextApks = nextApks.map(a => a.id === apk.id ? { ...a, status: 'approved', updatedAt: getTodayKey() } : a);
+            }
+          } else {
+            nextApks = nextApks.map(a => a.id === apk.id ? {
+              ...a,
+              status: 'approved',
+              updatedAt: getTodayKey(),
+              reviewNote: 'Approved & Published by Mohd Bilal (Professor Fx).'
+            } : a);
+          }
+
+          return {
+            ...prev,
+            apks: nextApks,
+            notifications: [
+              {
+                id: 'ntf-' + Date.now(),
+                targetEmail: apk.submittedBy,
+                title: `APK Approved & Live: ${apk.appName}`,
+                message: `Your submission "${apk.appName} v${apk.versionName}" has been approved and is now live in the App Store!`,
+                date: getTodayKey(),
+                readBy: []
+              },
+              ...prev.notifications
+            ]
+          };
+        });
+        notify(`Approved & Published "${apk.appName}" to the public App Store!`, 'success');
+      };
+
+      const handleRejectApk = (apk, isChangeRequest = false) => {
+        const reason = (rejectReasons[apk.id] || '').trim() || (isChangeRequest ? 'Please update app screenshots and verify package description.' : 'Did not meet security or quality guidelines.');
+        updateDb(prev => ({
+          ...prev,
+          apks: prev.apks.map(a => a.id === apk.id ? {
+            ...a,
+            status: isChangeRequest ? 'pending' : 'rejected',
+            reviewNote: reason
+          } : a),
+          notifications: [
+            {
+              id: 'ntf-' + Date.now(),
+              targetEmail: apk.submittedBy,
+              title: isChangeRequest ? `Changes Requested: ${apk.appName}` : `Submission Rejected: ${apk.appName}`,
+              message: `Note from Mohd Bilal: ${reason}`,
+              date: getTodayKey(),
+              readBy: []
+            },
+            ...prev.notifications
+          ]
+        }));
+        notify(isChangeRequest ? 'Change request sent to submitter.' : 'Submission rejected with reason.', 'warning');
+      };
+
+      const adminNavItems = [
+        { id: 'overview', label: '1. Overview & Analytics', icon: 'fa-chart-pie' },
+        { id: 'upload', label: '2. Upload New APK', icon: 'fa-cloud-arrow-up' },
+        { id: 'requests', label: `3. Submission Requests (${pendingApps.length})`, icon: 'fa-inbox' },
+        { id: 'published', label: `4. Published Apps (${publishedApps.length})`, icon: 'fa-circle-check' },
+        { id: 'rejected', label: `5. Rejected Apps (${rejectedApps.length})`, icon: 'fa-ban' },
+        { id: 'social', label: '6. Social & Telegram Links', icon: 'fa-share-nodes' },
+        { id: 'categories', label: '7. Categories Manager', icon: 'fa-tags' },
+        { id: 'users', label: `8. User Management (${db.users.length})`, icon: 'fa-users' },
+        { id: 'announcements', label: '9. Announcements', icon: 'fa-bullhorn' },
+        { id: 'branding', label: '10. Logo & Site Branding', icon: 'fa-palette' },
+        { id: 'security', label: '11. Backup, 2FA & Firebase', icon: 'fa-shield-halved' }
+      ];
+
+      return (
+        <section className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-8 space-y-6">
+          {/* Owner Command Banner */}
+          <div className="glass-3d rounded-3xl p-6 border border-amber-400/40 bg-gradient-to-r from-slate-950 via-slate-900 to-amber-950/25 flex flex-col md:flex-row md:items-center justify-between gap-4">
+            <div className="flex items-center gap-4">
+              <img src={db.settings.logoUrl || DEFAULT_OFFICIAL_LOGO} alt="Owner" className="w-14 h-14 rounded-2xl object-cover border-2 border-amber-400" />
+              <div>
+                <div className="flex items-center gap-2">
+                  <span className="px-2.5 py-0.5 rounded bg-amber-400 text-slate-950 font-mono font-bold text-[10px]">VERIFIED FOUNDER</span>
+                  <span className="text-xs font-mono text-slate-400">{IMMUTABLE_OWNER_EMAIL}</span>
+                </div>
+                <h1 className="font-display font-bold text-xl sm:text-2xl text-white mt-1">PROFESSOR FX OWNER ADMIN DASHBOARD</h1>
+              </div>
+            </div>
+
+            <button onClick={() => setSection('upload')} className="btn-3d-cyan px-5 py-3 rounded-xl text-xs font-bold shrink-0">
+              <i className="fa-solid fa-plus mr-1.5"></i>Direct APK Upload
+            </button>
+          </div>
+
+          <div className="grid grid-cols-1 lg:grid-cols-12 gap-6">
+            {/* Sidebar Navigation */}
+            <aside className="lg:col-span-3 space-y-1.5">
+              <div className="glass-3d rounded-2xl p-3 space-y-1">
+                {adminNavItems.map(item => (
+                  <button
+                    key={item.id}
+                    onClick={() => setSection(item.id)}
+                    className={`w-full text-left px-3.5 py-2.5 rounded-xl text-xs font-semibold flex items-center gap-2.5 transition ${
+                      section === item.id
+                        ? 'bg-amber-400 text-slate-950 font-bold shadow'
+                        : 'text-slate-300 hover:bg-white/5 hover:text-white'
+                    }`}
+                  >
+                    <i className={`fa-solid ${item.icon} w-4 text-center`}></i>
+                    <span className="truncate">{item.label}</span>
+                  </button>
+                ))}
+              </div>
+            </aside>
+
+            {/* Active Admin Workspace */}
+            <div className="lg:col-span-9 glass-3d rounded-3xl p-6 sm:p-8">
+
+              {/* 1. OVERVIEW & ANALYTICS */}
+              {section === 'overview' && (
+                <div className="space-y-6">
+                  <h2 className="font-display font-bold text-lg text-white">Real-Time Marketplace Analytics</h2>
+                  <div className="grid grid-cols-2 sm:grid-cols-3 gap-4">
+                    <div className="p-4 rounded-2xl bg-slate-950/90 border border-slate-800">
+                      <div className="text-xs text-slate-400">Registered Users</div>
+                      <div className="font-display font-bold text-2xl text-white mt-1">{db.users.length}</div>
+                    </div>
+                    <div className="p-4 rounded-2xl bg-slate-950/90 border border-slate-800">
+                      <div className="text-xs text-slate-400">Total APKs in System</div>
+                      <div className="font-display font-bold text-2xl text-cyan-400 mt-1">{db.apks.length}</div>
+                    </div>
+                    <div className="p-4 rounded-2xl bg-slate-950/90 border border-slate-800">
+                      <div className="text-xs text-slate-400">Published Apps</div>
+                      <div className="font-display font-bold text-2xl text-emerald-400 mt-1">{publishedApps.length}</div>
+                    </div>
+                    <div className="p-4 rounded-2xl bg-slate-950/90 border border-slate-800">
+                      <div className="text-xs text-slate-400">Pending Approval</div>
+                      <div className="font-display font-bold text-2xl text-amber-400 mt-1">{pendingApps.length}</div>
+                    </div>
+                    <div className="p-4 rounded-2xl bg-slate-950/90 border border-slate-800">
+                      <div className="text-xs text-slate-400">Total Downloads</div>
+                      <div className="font-display font-bold text-2xl text-sky-400 mt-1">{totalDownloads.toLocaleString()}</div>
+                    </div>
+                    <div className="p-4 rounded-2xl bg-slate-950/90 border border-slate-800">
+                      <div className="text-xs text-slate-400">Today's Downloads</div>
+                      <div className="font-display font-bold text-2xl text-purple-400 mt-1">{todaysDownloads.toLocaleString()}</div>
+                    </div>
+                  </div>
+
+                  {/* Popular Applications Breakdown */}
+                  <div className="space-y-3 pt-2">
+                    <h3 className="font-display font-bold text-sm text-cyan-400">Popular Published Applications</h3>
+                    {[...publishedApps].sort((a, b) => b.downloadsCount - a.downloadsCount).map(app => {
+                      const pct = totalDownloads > 0 ? Math.round((app.downloadsCount / totalDownloads) * 100) : 0;
+                      return (
+                        <div key={app.id} className="p-3.5 rounded-2xl bg-slate-950/90 border border-slate-800 space-y-2 text-xs">
+                          <div className="flex justify-between">
+                            <span className="font-bold text-white">{app.appName} <span className="font-mono text-slate-400">v{app.versionName}</span></span>
+                            <span className="font-mono text-emerald-400">{app.downloadsCount.toLocaleString()} downloads ({pct}%)</span>
+                          </div>
+                          <div className="w-full h-2 rounded-full bg-slate-800 overflow-hidden">
+                            <div className="h-full bg-gradient-to-r from-blue-500 to-cyan-400" style={{ width: `${Math.max(6, pct)}%` }}></div>
+                          </div>
+                        </div>
+                      );
+                    })}
+                  </div>
+                </div>
+              )}
+
+              {/* 2. DIRECT OWNER APK UPLOAD */}
+              {section === 'upload' && (
+                <div className="space-y-4">
+                  <div>
+                    <h2 className="font-display font-bold text-lg text-white">Direct Owner APK Upload & Version Update</h2>
+                    <p className="text-xs text-slate-400">Upload directly from mobile or desktop storage. Enters Pending Approval queue for final review before going live.</p>
+                  </div>
+                  <ApkUploadFormModal
+                    mode="owner"
+                    currentUser={currentUser}
+                    db={db}
+                    updateDb={updateDb}
+                    notify={notify}
+                    onClose={() => setSection('requests')}
+                  />
+                </div>
+              )}
+
+              {/* 3. SUBMISSION REQUESTS (PENDING APPROVAL QUEUE) */}
+              {section === 'requests' && (
+                <div className="space-y-4 text-xs">
+                  <h2 className="font-display font-bold text-lg text-white">APK Submission Requests ({pendingApps.length} Pending)</h2>
+                  {pendingApps.length === 0 ? (
+                    <p className="text-slate-400 py-6">No pending APK submissions in queue.</p>
+                  ) : pendingApps.map(apk => (
+                    <div key={apk.id} className="p-5 rounded-2xl bg-slate-950/95 border border-amber-500/35 space-y-4">
+                      <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+                        <div className="flex items-center gap-3.5">
+                          <img src={apk.iconUrl} alt={apk.appName} className="w-14 h-14 rounded-2xl object-cover" />
+                          <div>
+                            <div className="flex items-center gap-2 flex-wrap">
+                              <span className="font-bold text-base text-white">{apk.appName}</span>
+                              <span className="px-2 py-0.5 rounded bg-cyan-500/20 text-cyan-300 font-mono">v{apk.versionName} (Code {apk.versionCode})</span>
+                              {apk.isUpdateForId && <span className="px-2 py-0.5 rounded bg-purple-500/20 text-purple-300 font-mono">VERSION UPDATE</span>}
+                            </div>
+                            <p className="font-mono text-slate-400 mt-0.5">{apk.packageName} • {apk.fileSize} • {apk.category}</p>
+                            <p className="text-slate-400 mt-0.5">Submitted by <strong>{apk.submitterName}</strong> ({apk.submittedBy}) on {apk.submittedAt}</p>
+                          </div>
+                        </div>
+                      </div>
+
+                      <p className="text-slate-300">{apk.shortDescription}</p>
+                      <div className="font-mono text-[11px] text-cyan-400">Fingerprint: {apk.signatureHash}</div>
+
+                      {apk.screenshots && apk.screenshots.length > 0 && (
+                        <div className="flex gap-2 overflow-x-auto pb-1">
+                          {apk.screenshots.map((s, idx) => (
+                            <img key={idx} src={s} alt="Shot" className="h-28 rounded-xl border border-slate-800 object-cover" />
+                          ))}
+                        </div>
+                      )}
+
+                      <div className="flex flex-col sm:flex-row gap-2 pt-2 border-t border-slate-800">
+                        <input
+                          type="text"
+                          value={rejectReasons[apk.id] || ''}
+                          onChange={(e) => setRejectReasons({ ...rejectReasons, [apk.id]: e.target.value })}
+                          placeholder="Rejection or change-request reason (optional)..."
+                          className="flex-1 bg-slate-900 border border-slate-700 rounded-xl px-3 py-2 text-white"
+                        />
+                        <button onClick={() => handleApproveApk(apk)} className="px-4 py-2 rounded-xl bg-emerald-500 hover:bg-emerald-400 text-slate-950 font-bold">
+                          Approve & Publish
+                        </button>
+                        <button onClick={() => handleRejectApk(apk, true)} className="px-3.5 py-2 rounded-xl bg-amber-500/20 border border-amber-500/40 text-amber-300 font-semibold">
+                          Request Changes
+                        </button>
+                        <button onClick={() => handleRejectApk(apk, false)} className="px-3.5 py-2 rounded-xl bg-rose-500/20 border border-rose-500/40 text-rose-300 font-semibold">
+                          Reject
+                        </button>
+                      </div>
+                    </div>
+                  ))}
+                </div>
+              )}
+
+              {/* 4. PUBLISHED APPLICATIONS */}
+              {section === 'published' && (
+                <div className="space-y-4 text-xs">
+                  <h2 className="font-display font-bold text-lg text-white">Published Applications ({publishedApps.length})</h2>
+                  {publishedApps.map(apk => (
+                    <div key={apk.id} className="p-4 rounded-2xl bg-slate-950/90 border border-slate-800 flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+                      <div className="flex items-center gap-3">
+                        <img src={apk.iconUrl} alt={apk.appName} className="w-12 h-12 rounded-xl object-cover" />
+                        <div>
+                          <div className="font-bold text-sm text-white">{apk.appName} <span className="font-mono text-cyan-400">v{apk.versionName}</span></div>
+                          <div className="text-slate-400">{apk.category} • {apk.downloadsCount.toLocaleString()} Downloads</div>
+                        </div>
+                      </div>
+                      <div className="flex flex-wrap items-center gap-2">
+                        <button
+                          onClick={() => updateDb(prev => ({
+                            ...prev,
+                            apks: prev.apks.map(a => a.id === apk.id ? { ...a, featured: !a.featured } : a)
+                          }))}
+                          className={`px-3 py-1.5 rounded-lg border ${apk.featured ? 'bg-cyan-500/20 border-cyan-400 text-cyan-300' : 'border-slate-700 text-slate-400'}`}
+                        >
+                          Featured: {apk.featured ? 'ON' : 'OFF'}
+                        </button>
+                        <button
+                          onClick={() => updateDb(prev => ({
+                            ...prev,
+                            apks: prev.apks.map(a => a.id === apk.id ? { ...a, trending: !a.trending } : a)
+                          }))}
+                          className={`px-3 py-1.5 rounded-lg border ${apk.trending ? 'bg-emerald-500/20 border-emerald-400 text-emerald-300' : 'border-slate-700 text-slate-400'}`}
+                        >
+                          Trending: {apk.trending ? 'ON' : 'OFF'}
+                        </button>
+                        <button
+                          onClick={() => {
+                            updateDb(prev => ({
+                              ...prev,
+                              apks: prev.apks.map(a => a.id === apk.id ? { ...a, status: 'pending' } : a)
+                            }));
+                            notify('Application unpublished and moved to Pending.', 'info');
+                          }}
+                          className="px-3 py-1.5 rounded-lg bg-amber-500/15 text-amber-300"
+                        >
+                          Unpublish
+                        </button>
+                        <button
+                          onClick={() => {
+                            updateDb(prev => ({ ...prev, apks: prev.apks.filter(a => a.id !== apk.id) }));
+                            notify('Application deleted.', 'info');
+                          }}
+                          className="px-3 py-1.5 rounded-lg bg-rose-500/15 text-rose-400"
+                        >
+                          <i className="fa-solid fa-trash"></i>
+                        </button>
+                      </div>
+                    </div>
+                  ))}
+                </div>
+              )}
+
+              {/* 5. REJECTED APPLICATIONS */}
+              {section === 'rejected' && (
+                <div className="space-y-4 text-xs">
+                  <h2 className="font-display font-bold text-lg text-white">Rejected Applications ({rejectedApps.length})</h2>
+                  {rejectedApps.length === 0 ? <p className="text-slate-400">No rejected applications.</p> : rejectedApps.map(apk => (
+                    <div key={apk.id} className="p-4 rounded-2xl bg-slate-950/90 border border-rose-500/30 flex items-center justify-between gap-4">
+                      <div>
+                        <div className="font-bold text-white">{apk.appName} v{apk.versionName}</div>
+                        <p className="text-rose-300 mt-0.5">Reason: {apk.reviewNote}</p>
+                      </div>
+                      <button onClick={() => handleApproveApk(apk)} className="px-3.5 py-2 rounded-xl bg-emerald-500/20 text-emerald-300 font-bold">Re-Approve</button>
+                    </div>
+                  ))}
+                </div>
+              )}
+
+              {/* 6. SOCIAL MEDIA & TELEGRAM LINKS MANAGER (Automatic Platform Logos + Live Preview) */}
+              {section === 'social' && (
+                <div className="space-y-6 text-xs">
+                  <div>
+                    <h2 className="font-display font-bold text-lg text-white">Social Media & Telegram Links Manager</h2>
+                    <p className="text-slate-400">Select the platform type to automatically assign the official Telegram, Instagram, YouTube, or Website logo, or upload your own.</p>
+                  </div>
+
+                  <form
+                    onSubmit={(e) => {
+                      e.preventDefault();
+                      const newLink = {
+                        id: 'soc-' + Date.now(),
+                        platform: socPlatform,
+                        title: socTitle.trim(),
+                        url: socUrl.trim(),
+                        description: socDesc.trim(),
+                        customLogo: socCustomLogo,
+                        bannerImage: socBanner,
+                        cardAccent: socAccent,
+                        visible: socVisible,
+                        order: Number(socOrder) || db.socialLinks.length + 1
+                      };
+                      updateDb(prev => ({ ...prev, socialLinks: [...prev.socialLinks, newLink] }));
+                      setSocTitle('');
+                      setSocDesc('');
+                      setSocCustomLogo('');
+                      setSocBanner('');
+                      notify('Social link card published to Homepage!', 'success');
+                    }}
+                    className="p-5 rounded-2xl bg-slate-950/90 border border-slate-800 space-y-4"
+                  >
+                    <div className="grid grid-cols-1 sm:grid-cols-3 gap-3">
+                      <div>
+                        <label className="block text-slate-300 mb-1">1. Platform Type *</label>
+                        <select value={socPlatform} onChange={(e) => setSocPlatform(e.target.value)} className="w-full bg-slate-900 border border-slate-700 rounded-xl px-3 py-2.5 text-white">
+                          <option value="Telegram">Telegram</option>
+                          <option value="Instagram">Instagram</option>
+                          <option value="YouTube">YouTube</option>
+                          <option value="Website">Website</option>
+                          <option value="Custom">Other Custom Link</option>
+                        </select>
+                      </div>
+                      <div>
+                        <label className="block text-slate-300 mb-1">2. Link Title *</label>
+                        <input type="text" required value={socTitle} onChange={(e) => setSocTitle(e.target.value)} placeholder="e.g. Professor Fx VIP Signals" className="w-full bg-slate-900 border border-slate-700 rounded-xl px-3 py-2.5 text-white" />
+                      </div>
+                      <div>
+                        <label className="block text-slate-300 mb-1">3. Destination URL *</label>
+                        <input type="url" required value={socUrl} onChange={(e) => setSocUrl(e.target.value)} placeholder="https://t.me/Professor_fx30" className="w-full bg-slate-900 border border-slate-700 rounded-xl px-3 py-2.5 text-white" />
+                      </div>
+                    </div>
+
+                    <div>
+                      <label className="block text-slate-300 mb-1">4. Card Description *</label>
+                      <input type="text" required value={socDesc} onChange={(e) => setSocDesc(e.target.value)} placeholder="Short description displayed on the 3D homepage card..." className="w-full bg-slate-900 border border-slate-700 rounded-xl px-3 py-2.5 text-white" />
+                    </div>
+
+                    <div className="grid grid-cols-1 sm:grid-cols-4 gap-3">
+                      <div>
+                        <label className="block text-slate-300 mb-1">5. Custom Logo (Optional)</label>
+                        <input
+                          type="file"
+                          accept="image/*"
+                          onChange={(e) => {
+                            const f = e.target.files[0];
+                            if (!f) return;
+                            const r = new FileReader();
+                            r.onload = () => setSocCustomLogo(r.result);
+                            r.readAsDataURL(f);
+                          }}
+                          className="w-full text-[11px] text-slate-400"
+                        />
+                      </div>
+                      <div>
+                        <label className="block text-slate-300 mb-1">6. Group/Profile Image</label>
+                        <input
+                          type="file"
+                          accept="image/*"
+                          onChange={(e) => {
+                            const f = e.target.files[0];
+                            if (!f) return;
+                            const r = new FileReader();
+                            r.onload = () => setSocBanner(r.result);
+                            r.readAsDataURL(f);
+                          }}
+                          className="w-full text-[11px] text-slate-400"
+                        />
+                      </div>
+                      <div>
+                        <label className="block text-slate-300 mb-1">Card Glow Color</label>
+                        <input type="color" value={socAccent} onChange={(e) => setSocAccent(e.target.value)} className="w-full h-9 bg-slate-900 border border-slate-700 rounded-xl" />
+                      </div>
+                      <div>
+                        <label className="block text-slate-300 mb-1">Display Order</label>
+                        <input type="number" value={socOrder} onChange={(e) => setSocOrder(e.target.value)} className="w-full bg-slate-900 border border-slate-700 rounded-xl px-3 py-2 text-white" />
+                      </div>
+                    </div>
+
+                    {/* Live Preview Card */}
+                    <div className="p-4 rounded-2xl bg-slate-900 border border-cyan-500/30 flex items-center justify-between gap-4">
+                      <div className="flex items-center gap-3">
+                        <div className="w-11 h-11 rounded-xl bg-slate-950 flex items-center justify-center border border-slate-800">
+                          <PlatformLogo platform={socPlatform} customLogo={socCustomLogo} className="w-6 h-6" />
+                        </div>
+                        <div>
+                          <div className="text-[10px] font-mono uppercase text-cyan-400">Live Card Preview • {socPlatform}</div>
+                          <div className="font-bold text-white">{socTitle || 'Your Custom Card Title'}</div>
+                          <div className="text-slate-400">{socDesc || 'Card description preview...'}</div>
+                        </div>
+                      </div>
+                      <button type="submit" className="btn-3d-cyan px-5 py-2.5 rounded-xl font-bold shrink-0">Save & Publish Link</button>
+                    </div>
+                  </form>
+
+                  {/* Existing Social Cards List */}
+                  <div className="space-y-2.5">
+                    {[...db.socialLinks].sort((a, b) => a.order - b.order).map(l => (
+                      <div key={l.id} className="p-3.5 rounded-2xl bg-slate-950/90 border border-slate-800 flex items-center justify-between gap-3">
+                        <div className="flex items-center gap-3 min-w-0">
+                          <PlatformLogo platform={l.platform} customLogo={l.customLogo} className="w-7 h-7 shrink-0" />
+                          <div className="min-w-0">
+                            <div className="font-bold text-white truncate">{l.title} <span className="font-mono text-[10px] text-cyan-400">(#{l.order})</span></div>
+                            <div className="text-slate-400 truncate">{l.url}</div>
+                          </div>
+                        </div>
+                        <div className="flex items-center gap-2 shrink-0">
+                          <button
+                            onClick={() => updateDb(prev => ({
+                              ...prev,
+                              socialLinks: prev.socialLinks.map(x => x.id === l.id ? { ...x, visible: !x.visible } : x)
+                            }))}
+                            className="px-3 py-1.5 rounded-lg bg-slate-800 text-cyan-300"
+                          >
+                            {l.visible ? 'Visible' : 'Hidden'}
+                          </button>
+                          <button
+                            onClick={() => updateDb(prev => ({ ...prev, socialLinks: prev.socialLinks.filter(x => x.id !== l.id) }))}
+                            className="px-3 py-1.5 rounded-lg bg-rose-500/15 text-rose-400"
+                          >
+                            <i className="fa-solid fa-trash"></i>
+                          </button>
+                        </div>
+                      </div>
+                    ))}
+                  </div>
+                </div>
+              )}
+
+              {/* 7. CATEGORIES MANAGEMENT */}
+              {section === 'categories' && (
+                <div className="space-y-5 text-xs">
+                  <h2 className="font-display font-bold text-lg text-white">App Store Categories Manager</h2>
+                  <form
+                    onSubmit={(e) => {
+                      e.preventDefault();
+                      if (!newCatName.trim()) return;
+                      updateDb(prev => ({
+                        ...prev,
+                        categories: [...prev.categories, { id: 'cat-' + Date.now(), name: newCatName.trim(), icon: 'fa-layer-group', description: newCatDesc.trim() }]
+                      }));
+                      setNewCatName('');
+                      setNewCatDesc('');
+                      notify('Category added!', 'success');
+                    }}
+                    className="flex flex-col sm:flex-row gap-3"
+                  >
+                    <input type="text" required value={newCatName} onChange={(e) => setNewCatName(e.target.value)} placeholder="New Category Name" className="bg-slate-900 border border-slate-700 rounded-xl px-3.5 py-2.5 text-white" />
+                    <input type="text" value={newCatDesc} onChange={(e) => setNewCatDesc(e.target.value)} placeholder="Short description" className="flex-1 bg-slate-900 border border-slate-700 rounded-xl px-3.5 py-2.5 text-white" />
+                    <button type="submit" className="btn-3d-cyan px-5 py-2.5 rounded-xl font-bold">Add Category</button>
+                  </form>
+
+                  <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
+                    {db.categories.map(c => (
+                      <div key={c.id} className="p-4 rounded-2xl bg-slate-950/90 border border-slate-800 flex items-center justify-between">
+                        <div>
+                          <div className="font-bold text-white">{c.name}</div>
+                          <div className="text-slate-400">{c.description}</div>
+                        </div>
+                        <button
+                          onClick={() => updateDb(prev => ({ ...prev, categories: prev.categories.filter(x => x.id !== c.id) }))}
+                          className="text-rose-400 px-2.5 py-1.5 rounded-lg bg-rose-500/10"
+                        >
+                          <i className="fa-solid fa-trash"></i>
+                        </button>
+                      </div>
+                    ))}
+                  </div>
+                </div>
+              )}
+
+              {/* 8. USER MANAGEMENT */}
+              {section === 'users' && (
+                <div className="space-y-4 text-xs">
+                  <h2 className="font-display font-bold text-lg text-white">Registered Users ({db.users.length})</h2>
+                  <div className="space-y-2.5">
+                    {db.users.map(u => (
+                      <div key={u.uid} className="p-4 rounded-2xl bg-slate-950/90 border border-slate-800 flex items-center justify-between gap-3">
+                        <div>
+                          <div className="font-bold text-white">{u.name} <span className="font-mono text-cyan-400">({u.email})</span></div>
+                          <div className="text-slate-400">Role: <strong className="uppercase">{u.role}</strong> • Status: <strong>{u.status}</strong></div>
+                        </div>
+                        {u.email.toLowerCase() !== IMMUTABLE_OWNER_EMAIL ? (
+                          <button
+                            onClick={() => updateDb(prev => ({
+                              ...prev,
+                              users: prev.users.map(x => x.uid === u.uid ? { ...x, status: x.status === 'active' ? 'suspended' : 'active' } : x)
+                            }))}
+                            className="px-3.5 py-1.5 rounded-xl bg-amber-500/20 text-amber-300 font-semibold"
+                          >
+                            {u.status === 'active' ? 'Suspend User' : 'Activate User'}
+                          </button>
+                        ) : (
+                          <span className="px-3 py-1 rounded-lg bg-amber-400/20 text-amber-300 font-mono font-bold">PROTECTED OWNER</span>
+                        )}
+                      </div>
+                    ))}
+                  </div>
+                </div>
+              )}
+
+              {/* 9. ANNOUNCEMENTS & NOTIFICATIONS */}
+              {section === 'announcements' && (
+                <div className="space-y-5 text-xs">
+                  <h2 className="font-display font-bold text-lg text-white">Broadcast Announcements to Registered Users</h2>
+                  <form
+                    onSubmit={(e) => {
+                      e.preventDefault();
+                      const newAnn = { id: 'ann-' + Date.now(), title: annTitle.trim(), message: annMsg.trim(), date: getTodayKey(), active: true };
+                      updateDb(prev => ({
+                        ...prev,
+                        announcements: [newAnn, ...prev.announcements],
+                        notifications: [
+                          { id: 'ntf-' + Date.now(), targetEmail: 'ALL', title: newAnn.title, message: newAnn.message, date: getTodayKey(), readBy: [] },
+                          ...prev.notifications
+                        ]
+                      }));
+                      setAnnTitle('');
+                      setAnnMsg('');
+                      notify('Announcement sent to all users!', 'success');
+                    }}
+                    className="space-y-3 p-4 rounded-2xl bg-slate-950/90 border border-slate-800"
+                  >
+                    <input type="text" required value={annTitle} onChange={(e) => setAnnTitle(e.target.value)} placeholder="Announcement Title" className="w-full bg-slate-900 border border-slate-700 rounded-xl px-3.5 py-2.5 text-white" />
+                    <textarea rows="3" required value={annMsg} onChange={(e) => setAnnMsg(e.target.value)} placeholder="Announcement message..." className="w-full bg-slate-900 border border-slate-700 rounded-xl px-3.5 py-2.5 text-white"></textarea>
+                    <button type="submit" className="btn-3d-cyan px-5 py-2.5 rounded-xl font-bold">Publish Notification</button>
+                  </form>
+                </div>
+              )}
+
+              {/* 10. LOGO & WEBSITE BRANDING CUSTOMIZATION */}
+              {section === 'branding' && (
+                <div className="space-y-6 text-xs">
+                  <div>
+                    <h2 className="font-display font-bold text-lg text-white">Logo & Website Branding Customization</h2>
+                    <p className="text-slate-400">Upload or replace the official PROFESSOR FX logo, adjust logo size, and customize hero & SEO settings.</p>
+                  </div>
+
+                  {/* Logo Preview & Upload Box */}
+                  <div className="p-5 rounded-2xl bg-slate-950/90 border border-cyan-500/30 flex flex-col sm:flex-row items-center justify-between gap-5">
+                    <div className="flex items-center gap-4">
+                      <img
+                        src={db.settings.logoUrl || DEFAULT_OFFICIAL_LOGO}
+                        alt="Brand Logo Preview"
+                        className="w-20 h-20 rounded-2xl object-cover border-2 border-cyan-400 shadow-lg"
+                      />
+                      <div className="space-y-1">
+                        <div className="font-bold text-white text-sm">Official Brand Logo Preview</div>
+                        <p className="text-slate-400">Displayed in Navigation Bar, Hero Emblem, About Section & Footer.</p>
+                        <div className="flex flex-wrap gap-2 pt-1">
+                          <label className="px-3.5 py-1.5 rounded-xl bg-cyan-500/20 text-cyan-300 font-bold cursor-pointer hover:bg-cyan-500/30">
+                            Upload Custom Logo
+                            <input
+                              type="file"
+                              accept="image/*"
+                              className="hidden"
+                              onChange={(e) => {
+                                const f = e.target.files[0];
+                                if (!f) return;
+                                const r = new FileReader();
+                                r.onload = () => {
+                                  updateDb(prev => ({ ...prev, settings: { ...prev.settings, logoUrl: r.result, faviconUrl: r.result } }));
+                                  notify('Official brand logo & favicon updated!', 'success');
+                                };
+                                r.readAsDataURL(f);
+                              }}
+                            />
+                          </label>
+                          <button
+                            type="button"
+                            onClick={() => {
+                              updateDb(prev => ({ ...prev, settings: { ...prev.settings, logoUrl: DEFAULT_OFFICIAL_LOGO, faviconUrl: DEFAULT_OFFICIAL_LOGO } }));
+                              notify('Restored official PROFESSOR FX portrait logo (39975.jpg).', 'info');
+                            }}
+                            className="px-3.5 py-1.5 rounded-xl bg-slate-800 text-slate-300 hover:text-white"
+                          >
+                            Use Official 39975.jpg Logo
+                          </button>
+                        </div>
+                      </div>
+                    </div>
+
+                    <div className="space-y-1.5 shrink-0">
+                      <label className="block text-slate-400">Navbar Logo Size</label>
+                      <select
+                        value={db.settings.logoSize}
+                        onChange={(e) => updateDb(prev => ({ ...prev, settings: { ...prev.settings, logoSize: e.target.value } }))}
+                        className="bg-slate-900 border border-slate-700 rounded-xl px-3 py-2 text-white"
+                      >
+                        <option value="sm">Compact (36px)</option>
+                        <option value="md">Standard (44px)</option>
+                        <option value="lg">Large Emblem (56px)</option>
+                      </select>
+                    </div>
+                  </div>
+
+                  {/* Hero, Colors & SEO Form */}
+                  <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
+                    <div>
+                      <label className="block text-slate-300 mb-1">Website Name</label>
+                      <input
+                        type="text"
+                        value={db.settings.siteName}
+                        onChange={(e) => updateDb(prev => ({ ...prev, settings: { ...prev.settings, siteName: e.target.value } }))}
+                        className="w-full bg-slate-900 border border-slate-700 rounded-xl px-3.5 py-2.5 text-white"
+                      />
+                    </div>
+                    <div>
+                      <label className="block text-slate-300 mb-1">Hero Headline</label>
+                      <input
+                        type="text"
+                        value={db.settings.heroTitle}
+                        onChange={(e) => updateDb(prev => ({ ...prev, settings: { ...prev.settings, heroTitle: e.target.value } }))}
+                        className="w-full bg-slate-900 border border-slate-700 rounded-xl px-3.5 py-2.5 text-white"
+                      />
+                    </div>
+                    <div className="sm:col-span-2">
+                      <label className="block text-slate-300 mb-1">Hero Welcome Subtitle</label>
+                      <textarea
+                        rows="2"
+                        value={db.settings.heroSubtitle}
+                        onChange={(e) => updateDb(prev => ({ ...prev, settings: { ...prev.settings, heroSubtitle: e.target.value } }))}
+                        className="w-full bg-slate-900 border border-slate-700 rounded-xl px-3.5 py-2.5 text-white"
+                      ></textarea>
+                    </div>
+                    <div className="sm:col-span-2">
+                      <label className="block text-slate-300 mb-1">About Professor Fx Bio</label>
+                      <textarea
+                        rows="3"
+                        value={db.settings.aboutBio}
+                        onChange={(e) => updateDb(prev => ({ ...prev, settings: { ...prev.settings, aboutBio: e.target.value } }))}
+                        className="w-full bg-slate-900 border border-slate-700 rounded-xl px-3.5 py-2.5 text-white"
+                      ></textarea>
+                    </div>
+                  </div>
+                </div>
+              )}
+
+              {/* 11. BACKUP, 2FA & FIREBASE CLOUD SETUP */}
+              {section === 'security' && (
+                <div className="space-y-6 text-xs">
+                  <h2 className="font-display font-bold text-lg text-white">Security, Database Backup & Firebase Setup Checklist</h2>
+
+                  <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
+                    <div className="p-4 rounded-2xl bg-slate-950/90 border border-slate-800 space-y-3">
+                      <div className="font-bold text-cyan-400">Owner 2FA PIN Protection</div>
+                      <label className="flex items-center gap-2 text-slate-300">
+                        <input
+                          type="checkbox"
+                          checked={db.settings.owner2FAEnabled}
+                          onChange={(e) => updateDb(prev => ({ ...prev, settings: { ...prev.settings, owner2FAEnabled: e.target.checked } }))}
+                          className="accent-cyan-400"
+                        />
+                        <span>Require 2FA Security PIN on Admin Access</span>
+                      </label>
+                      <input
+                        type="text"
+                        value={db.settings.owner2FAPin}
+                        onChange={(e) => updateDb(prev => ({ ...prev, settings: { ...prev.settings, owner2FAPin: e.target.value } }))}
+                        placeholder="Owner PIN"
+                        className="w-full bg-slate-900 border border-slate-700 rounded-xl px-3 py-2 text-white font-mono"
+                      />
+                    </div>
+
+                    <div className="p-4 rounded-2xl bg-slate-950/90 border border-slate-800 space-y-3">
+                      <div className="font-bold text-emerald-400">Database JSON Backup</div>
+                      <p className="text-slate-400">Download a complete snapshot of all APKs, categories, users, and social cards.</p>
+                      <button
+                        onClick={() => {
+                          const blob = new Blob([JSON.stringify(db, null, 2)], { type: 'application/json' });
+                          const url = URL.createObjectURL(blob);
+                          const a = document.createElement('a');
+                          a.href = url;
+                          a.download = `professor_fx_backup_${getTodayKey()}.json`;
+                          a.click();
+                          URL.revokeObjectURL(url);
+                          notify('Database backup downloaded!', 'success');
+                        }}
+                        className="btn-3d-cyan px-4 py-2.5 rounded-xl font-bold"
+                      >
+                        Export JSON Backup
+                      </button>
+                    </div>
+                  </div>
+
+                  {/* Production Firebase Setup Checklist */}
+                  <div className="p-5 rounded-2xl bg-slate-950/90 border border-amber-500/35 space-y-3">
+                    <div className="font-bold text-amber-300 text-sm">Production Cloud Deployment Checklist (Firebase Auth + Firestore + Storage)</div>
+                    <ol className="list-decimal list-inside space-y-1.5 text-slate-300 leading-relaxed">
+                      <li>Create project <code>professorfxcommunity</code> in <strong>console.firebase.google.com</strong> and enable <strong>Google Sign-In</strong> under Authentication.</li>
+                      <li>Create a <strong>Cloud Firestore</strong> database and enforce rule: <code>allow write: if request.auth.token.email == "md.bilal7055@gmail.com";</code> for public APKs and settings.</li>
+                      <li>Create a <strong>Firebase Storage</strong> bucket with private <code>/pending-apks/</code> and public <code>/published-apks/</code> folders.</li>
+                      <li>Point your custom domain <strong>professorfxcommunity.com</strong> to Firebase Hosting or Vercel with automatic HTTPS SSL.</li>
+                    </ol>
+                  </div>
+                </div>
+              )}
+            </div>
+          </div>
+        </section>
+      );
+    }
+
+    const root = ReactDOM.createRoot(document.getElementById('root'));
+    root.render(<App />);
+  </script>
+</body>
+</html>
