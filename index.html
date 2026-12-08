@@ -1273,8 +1273,7 @@
         } else if (activeAdminTab === "settings") {
           const linksText = ((state.siteConfig && state.siteConfig.links) || [])
             .map((l) => `${l.label} | ${l.url}`)
-            .join("
-");
+            .join("\\n");
           box.innerHTML = `
             <h3 style="margin-bottom:12px;">Announcement & Community Links</h3>
             <form id="siteConfigForm">
@@ -1393,8 +1392,7 @@
       async function handleSaveSiteConfig(e) {
         e.preventDefault();
         const announcement = document.getElementById("cfgAnnouncement").value.trim();
-        const rawLines = document.getElementById("cfgLinks").value.split("
-");
+        const rawLines = document.getElementById("cfgLinks").value.split("\\n");
         const links = rawLines
           .map((line) => line.split("|"))
           .filter((parts) => parts.length >= 2 && parts[0].trim() && parts[1].trim())
@@ -1594,7 +1592,6 @@
             e.preventDefault();
             localLoginAs("owner");
           });
-        });
         }
         if (backToStoreBtn) {
           backToStoreBtn.addEventListener("click", () => switchView("store"));
