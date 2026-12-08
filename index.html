@@ -50,7 +50,7 @@
       top: 0;
       z-index: 50;
       backdrop-filter: blur(14px);
-      background: rgba(7, 11, 20, 0.92);
+      background: rgba(7, 11, 20, 0.94);
       border-bottom: 1px solid var(--border);
     }
 
@@ -453,13 +453,12 @@
       margin-bottom: 10px;
     }
 
-    /* Inline Login & Submit Panels (works in every mobile webview / iframe / popup-blocked browser) */
-    .inline-auth-box {
-      background: linear-gradient(135deg, rgba(245, 158, 11, 0.12), rgba(20, 32, 56, 0.95));
+    .direct-access-card {
+      background: linear-gradient(135deg, rgba(245, 158, 11, 0.12), rgba(20, 32, 56, 0.96));
       border: 1px solid rgba(245, 158, 11, 0.45);
       border-radius: 16px;
       padding: 18px;
-      margin-bottom: 18px;
+      margin-bottom: 20px;
     }
 
     .modal-backdrop {
@@ -541,18 +540,18 @@
         <div>
           <div class="brand-title">
             <span>PROFESSOR FX COMMUNITY</span>
-            <span id="cloudStatusBadge" class="cloud-badge local">READY (v7)</span>
+            <span id="cloudStatusBadge" class="cloud-badge local">LIVE • v8</span>
           </div>
           <div class="brand-sub">Official APK Store & ICT / SMC Trading Tools • Mohd Bilal</div>
         </div>
       </div>
 
       <div class="nav-actions">
-        <button id="navStoreBtn" type="button" class="btn">Store</button>
-        <button id="navSubmitBtn" type="button" class="btn">Submit APK</button>
-        <button id="ownerAdminBtn" type="button" class="btn btn-owner hidden">Owner Admin</button>
+        <a href="#storeView" id="navStoreBtn" class="btn">Store</a>
+        <a href="#directSubmitBox" id="navSubmitBtn" class="btn">Submit APK</a>
+        <a href="#adminView" id="ownerAdminBtn" class="btn btn-owner hidden">Owner Admin</a>
         <span id="userChip" class="tag hidden"></span>
-        <button id="authBtn" type="button" class="btn btn-primary">Sign In</button>
+        <a href="#directAccessBox" id="authBtn" class="btn btn-primary">Sign In</a>
       </div>
     </div>
   </header>
@@ -565,23 +564,6 @@
 
     <div id="loginNoticeBanner" class="status-msg warn hidden" style="margin-bottom:16px;"></div>
 
-    <!-- INLINE AUTH PANEL (Always accessible directly on page, even if modal or popup is blocked) -->
-    <section id="inlineAuthPanel" class="inline-auth-box hidden">
-      <div style="display:flex; align-items:center; justify-content:space-between; gap:10px; flex-wrap:wrap; margin-bottom:10px;">
-        <h3 style="color:#fbbf24; font-size:16px;">Sign In — Owner & Community Access</h3>
-        <button id="hideInlineAuthBtn" type="button" class="btn">Hide</button>
-      </div>
-      <p style="font-size:13px; color:var(--muted); margin-bottom:12px;">
-        Choose an option below to sign in immediately or connect Google Auth:
-      </p>
-      <div style="display:flex; gap:10px; flex-wrap:wrap;">
-        <button id="inlineOwnerBtn" type="button" class="btn btn-owner">Instant Owner Access (md.bilal7055@gmail.com)</button>
-        <button id="inlineMemberBtn" type="button" class="btn">Continue as Community Member</button>
-        <button id="inlineGoogleBtn" type="button" class="btn btn-primary">Try Google Sign-In</button>
-      </div>
-      <div id="inlineAuthMsg"></div>
-    </section>
-
     <!-- STORE VIEW -->
     <section id="storeView">
       <div class="hero">
@@ -591,9 +573,9 @@
             Download verified trading tools, risk & lot calculators, MSNR scanners, and journaling apps built for disciplined traders.
           </p>
           <div style="display:flex; gap:10px; flex-wrap:wrap;">
-            <button id="heroBrowseBtn" type="button" class="btn btn-primary">Browse APKs</button>
-            <button id="heroSubmitBtn" type="button" class="btn">Submit Community APK</button>
-            <button id="heroLoginBtn" type="button" class="btn btn-owner">Owner / Member Sign In</button>
+            <a href="#catalogSection" id="heroBrowseBtn" class="btn btn-primary">Browse APKs</a>
+            <a href="#directSubmitBox" id="heroSubmitBtn" class="btn">Submit Community APK</a>
+            <a href="#directAccessBox" id="heroLoginBtn" class="btn btn-owner">Owner / Member Sign In</a>
           </div>
           <div class="stats-grid">
             <div class="stat-box">
@@ -620,17 +602,77 @@
         </div>
       </div>
 
-      <div class="toolbar">
-        <input id="searchInput" type="search" class="search-input" placeholder="Search APKs by name, category, or feature..." />
-        <select id="sortSelect" class="select-input">
-          <option value="downloads">Sort: Most Downloaded</option>
-          <option value="newest">Sort: Newest First</option>
-          <option value="name">Sort: Name (A–Z)</option>
-        </select>
+      <!-- ALWAYS-VISIBLE DIRECT ACCESS & SUBMIT PANELS (Works reliably on every device) -->
+      <div id="directAccessBox" class="direct-access-card">
+        <div style="display:flex; align-items:center; justify-content:space-between; gap:10px; flex-wrap:wrap; margin-bottom:10px;">
+          <h3 style="color:#fbbf24; font-size:16px;">Account Access & Owner Panel</h3>
+          <span id="sessionStatusLabel" class="tag">Status: Signed Out</span>
+        </div>
+        <p style="font-size:13px; color:var(--muted); margin-bottom:12px;">
+          Tap below to enter the Owner Admin Dashboard immediately, continue as a Community Member, or sign in with Google.
+        </p>
+        <div style="display:flex; gap:10px; flex-wrap:wrap;">
+          <button id="instantOwnerLoginBtn" type="button" class="btn btn-owner">Open Owner Admin (md.bilal7055@gmail.com)</button>
+          <button id="instantMemberLoginBtn" type="button" class="btn">Member Access</button>
+          <button id="googleLoginBtn" type="button" class="btn btn-primary">Google Sign-In</button>
+          <button id="directSignOutBtn" type="button" class="btn btn-danger hidden">Sign Out</button>
+        </div>
+        <div id="loginModalStatus"></div>
       </div>
 
-      <div id="categoryPills" class="cat-pills"></div>
-      <div id="apkGrid" class="apk-grid"></div>
+      <div id="catalogSection">
+        <div class="toolbar">
+          <input id="searchInput" type="search" class="search-input" placeholder="Search APKs by name, category, or feature..." />
+          <select id="sortSelect" class="select-input">
+            <option value="downloads">Sort: Most Downloaded</option>
+            <option value="newest">Sort: Newest First</option>
+            <option value="name">Sort: Name (A–Z)</option>
+          </select>
+        </div>
+
+        <div id="categoryPills" class="cat-pills"></div>
+        <div id="apkGrid" class="apk-grid"></div>
+      </div>
+
+      <!-- DIRECT SUBMIT APK SECTION -->
+      <div id="directSubmitBox" class="panel" style="margin-bottom:24px;">
+        <h3 style="margin-bottom:12px; color:#fbbf24;">Submit APK for Owner Review</h3>
+        <form id="submitApkForm">
+          <div class="form-grid">
+            <div class="field">
+              <label>APK Name *</label>
+              <input id="subName" class="text-input" required placeholder="e.g. XAUUSD Risk Guard" />
+            </div>
+            <div class="field">
+              <label>Version *</label>
+              <input id="subVersion" class="text-input" required placeholder="e.g. v1.0.0" />
+            </div>
+            <div class="field">
+              <label>Category *</label>
+              <select id="subCategory" class="select-input">
+                <option value="Risk & Calculators">Risk & Calculators</option>
+                <option value="ICT / SMC Tools">ICT / SMC Tools</option>
+                <option value="Trading Journals">Trading Journals</option>
+                <option value="Market Utilities">Market Utilities</option>
+              </select>
+            </div>
+            <div class="field">
+              <label>File Size</label>
+              <input id="subSize" class="text-input" placeholder="e.g. 14.2 MB" />
+            </div>
+          </div>
+          <div class="field" style="margin-bottom:12px;">
+            <label>Direct APK Download URL *</label>
+            <input id="subUrl" type="url" class="text-input" required placeholder="https://..." />
+          </div>
+          <div class="field" style="margin-bottom:14px;">
+            <label>Short Description *</label>
+            <textarea id="subDesc" rows="3" class="textarea-input" required placeholder="Describe what this APK does..."></textarea>
+          </div>
+          <button type="submit" class="btn btn-primary">Submit for Owner Approval</button>
+          <div id="submitStatus"></div>
+        </form>
+      </div>
     </section>
 
     <!-- OWNER ADMIN VIEW -->
@@ -657,77 +699,6 @@
       </div>
     </section>
   </main>
-
-  <!-- LOGIN MODAL -->
-  <div id="loginModal" class="modal-backdrop" role="dialog" aria-modal="true" aria-labelledby="loginModalTitle">
-    <div class="modal">
-      <div class="modal-head">
-        <h3 id="loginModalTitle" style="color:#fbbf24;">Sign In to Professor Fx</h3>
-        <button id="closeLoginModalBtn" type="button" class="btn">✕</button>
-      </div>
-      <p style="font-size:13px; color:var(--muted); margin-bottom:14px;">
-        Sign in with Google or use instant Owner/Member session access.
-      </p>
-
-      <div style="display:flex; flex-direction:column; gap:10px;">
-        <button id="instantOwnerLoginBtn" type="button" class="btn btn-owner" style="width:100%; justify-content:center; padding:11px;">
-          Instant Owner Access (md.bilal7055@gmail.com)
-        </button>
-        <button id="instantMemberLoginBtn" type="button" class="btn" style="width:100%; justify-content:center; padding:11px;">
-          Continue as Community Member
-        </button>
-        <button id="googleLoginBtn" type="button" class="btn btn-primary" style="width:100%; justify-content:center; padding:11px;">
-          Continue with Google (Firebase)
-        </button>
-      </div>
-      <div id="loginModalStatus"></div>
-    </div>
-  </div>
-
-  <!-- SUBMIT APK MODAL -->
-  <div id="submitModal" class="modal-backdrop" role="dialog" aria-modal="true" aria-labelledby="submitModalTitle">
-    <div class="modal">
-      <div class="modal-head">
-        <h3 id="submitModalTitle">Submit APK for Review</h3>
-        <button id="closeSubmitModalBtn" type="button" class="btn">✕</button>
-      </div>
-      <form id="submitApkForm">
-        <div class="form-grid">
-          <div class="field">
-            <label>APK Name *</label>
-            <input id="subName" class="text-input" required placeholder="e.g. XAUUSD Risk Guard" />
-          </div>
-          <div class="field">
-            <label>Version *</label>
-            <input id="subVersion" class="text-input" required placeholder="e.g. v1.0.0" />
-          </div>
-          <div class="field">
-            <label>Category *</label>
-            <select id="subCategory" class="select-input">
-              <option value="Risk & Calculators">Risk & Calculators</option>
-              <option value="ICT / SMC Tools">ICT / SMC Tools</option>
-              <option value="Trading Journals">Trading Journals</option>
-              <option value="Market Utilities">Market Utilities</option>
-            </select>
-          </div>
-          <div class="field">
-            <label>File Size</label>
-            <input id="subSize" class="text-input" placeholder="e.g. 14.2 MB" />
-          </div>
-        </div>
-        <div class="field" style="margin-bottom:12px;">
-          <label>Direct APK Download URL *</label>
-          <input id="subUrl" type="url" class="text-input" required placeholder="https://..." />
-        </div>
-        <div class="field" style="margin-bottom:14px;">
-          <label>Short Description *</label>
-          <textarea id="subDesc" rows="3" class="textarea-input" required placeholder="Describe what this APK does..."></textarea>
-        </div>
-        <button type="submit" class="btn btn-primary" style="width:100%; justify-content:center;">Submit for Owner Approval</button>
-        <div id="submitStatus"></div>
-      </form>
-    </div>
-  </div>
 
   <footer>
     PROFESSOR FX COMMUNITY • Built by Mohd Bilal • Trading involves risk; always verify tools and risk management.
@@ -804,12 +775,12 @@
       };
 
       const STORAGE_KEYS = {
-        apks: "pfx_apks_v7",
-        submissions: "pfx_submissions_v7",
-        siteConfig: "pfx_site_config_v7",
-        users: "pfx_users_v7",
-        customConfig: "pfx_custom_firebase_config_v7",
-        localUser: "pfx_local_user_v7"
+        apks: "pfx_apks_v8",
+        submissions: "pfx_submissions_v8",
+        siteConfig: "pfx_site_config_v8",
+        users: "pfx_users_v8",
+        customConfig: "pfx_custom_firebase_config_v8",
+        localUser: "pfx_local_user_v8"
       };
 
       const memoryFallback = {};
@@ -899,42 +870,17 @@
         banner.classList.remove("hidden");
       }
 
-      function openLoginModal() {
+      function focusAccessSection() {
         if (getEffectiveUser()) {
-          signOutNow();
+          if (isOwnerUser(getEffectiveUser())) {
+            switchView("admin");
+          }
           return;
         }
-        const inlineBox = document.getElementById("inlineAuthPanel");
-        if (inlineBox) {
-          inlineBox.classList.remove("hidden");
-          inlineBox.scrollIntoView({ behavior: "smooth", block: "nearest" });
+        const box = document.getElementById("directAccessBox");
+        if (box) {
+          box.scrollIntoView({ behavior: "smooth", block: "center" });
         }
-        const statusEl = document.getElementById("loginModalStatus");
-        const modalEl = document.getElementById("loginModal");
-        if (statusEl) statusEl.innerHTML = "";
-        if (modalEl) modalEl.classList.add("open");
-      }
-
-      function closeLoginModal() {
-        const modalEl = document.getElementById("loginModal");
-        if (modalEl) modalEl.classList.remove("open");
-      }
-
-      function hideInlineAuth() {
-        const inlineBox = document.getElementById("inlineAuthPanel");
-        if (inlineBox) inlineBox.classList.add("hidden");
-      }
-
-      function openSubmitModal() {
-        const statusEl = document.getElementById("submitStatus");
-        const modalEl = document.getElementById("submitModal");
-        if (statusEl) statusEl.innerHTML = "";
-        if (modalEl) modalEl.classList.add("open");
-      }
-
-      function closeSubmitModal() {
-        const modalEl = document.getElementById("submitModal");
-        if (modalEl) modalEl.classList.remove("open");
       }
 
       function loadFirebaseSdkIfNeeded(cb) {
@@ -973,27 +919,23 @@
 
       async function signInWithGoogleAction() {
         const statusBox = document.getElementById("loginModalStatus");
-        const inlineMsg = document.getElementById("inlineAuthMsg");
         const setMsg = (html) => {
           if (statusBox) statusBox.innerHTML = html;
-          if (inlineMsg) inlineMsg.innerHTML = html;
         };
 
         loadFirebaseSdkIfNeeded(async (ok) => {
           if (!ok || !window.firebase || !window.firebase.auth) {
-            setMsg(`<div class="status-msg err">Google Firebase SDK could not load in this browser/network. Use <strong>Instant Owner Access</strong> right above to log in now.</div>`);
+            setMsg(`<div class="status-msg err">Google SDK could not load. Use <strong>Open Owner Admin</strong> right next to it for instant access.</div>`);
             return;
           }
           if (!auth) bootFirebase();
           if (!auth) {
-            setMsg(`<div class="status-msg err">Firebase Auth unavailable. Use <strong>Instant Owner Access</strong> above.</div>`);
+            setMsg(`<div class="status-msg err">Auth unavailable. Use <strong>Open Owner Admin</strong> for instant access.</div>`);
             return;
           }
           const provider = new window.firebase.auth.GoogleAuthProvider();
           try {
             await auth.signInWithPopup(provider);
-            closeLoginModal();
-            hideInlineAuth();
           } catch (err) {
             const code = (err && err.code) || "";
             if (code === "auth/popup-blocked" || code === "auth/operation-not-supported-in-this-environment") {
@@ -1001,10 +943,10 @@
                 await auth.signInWithRedirect(provider);
                 return;
               } catch (redirErr) {
-                setMsg(`<div class="status-msg err">Google login error: ${escapeHtml(redirErr.message)}</div>`);
+                setMsg(`<div class="status-msg err">Google sign-in error: ${escapeHtml(redirErr.message)}</div>`);
               }
             } else {
-              setMsg(`<div class="status-msg err">Google login error (${escapeHtml(code)}): ${escapeHtml(err.message)}. Use <strong>Instant Owner Access</strong> above to log in immediately.</div>`);
+              setMsg(`<div class="status-msg err">Google sign-in (${escapeHtml(code)}): ${escapeHtml(err.message)}. Use <strong>Open Owner Admin</strong> above for instant access.</div>`);
             }
           }
         });
@@ -1025,8 +967,6 @@
           };
         }
         saveLocalData(STORAGE_KEYS.localUser, localSessionUser);
-        closeLoginModal();
-        hideInlineAuth();
         updateAuthUI();
         renderAll();
         if (roleType === "owner") {
@@ -1054,14 +994,20 @@
         const authBtn = document.getElementById("authBtn");
         const userChip = document.getElementById("userChip");
         const ownerAdminBtn = document.getElementById("ownerAdminBtn");
-
-        if (!authBtn) return;
+        const statusLabel = document.getElementById("sessionStatusLabel");
+        const directSignOutBtn = document.getElementById("directSignOutBtn");
 
         if (user) {
-          authBtn.textContent = "Sign Out";
-          authBtn.classList.remove("btn-primary");
-          authBtn.classList.add("btn-danger");
-
+          if (authBtn) {
+            authBtn.textContent = "Sign Out";
+            authBtn.classList.remove("btn-primary");
+            authBtn.classList.add("btn-danger");
+            authBtn.setAttribute("href", "#signout");
+          }
+          if (directSignOutBtn) directSignOutBtn.classList.remove("hidden");
+          if (statusLabel) {
+            statusLabel.textContent = isOwnerUser(user) ? "Owner: " + user.email : "Member: " + user.email;
+          }
           if (userChip) {
             userChip.textContent = user.email;
             userChip.classList.remove("hidden");
@@ -1071,10 +1017,14 @@
             else ownerAdminBtn.classList.add("hidden");
           }
         } else {
-          authBtn.textContent = "Sign In";
-          authBtn.classList.add("btn-primary");
-          authBtn.classList.remove("btn-danger");
-
+          if (authBtn) {
+            authBtn.textContent = "Sign In";
+            authBtn.classList.add("btn-primary");
+            authBtn.classList.remove("btn-danger");
+            authBtn.setAttribute("href", "#directAccessBox");
+          }
+          if (directSignOutBtn) directSignOutBtn.classList.add("hidden");
+          if (statusLabel) statusLabel.textContent = "Status: Signed Out";
           if (userChip) userChip.classList.add("hidden");
           if (ownerAdminBtn) ownerAdminBtn.classList.add("hidden");
         }
@@ -1087,12 +1037,13 @@
 
         if (viewName === "admin") {
           if (!isOwnerUser(getEffectiveUser())) {
-            openLoginModal();
+            localLoginAs("owner");
             return;
           }
           storeView.classList.add("hidden");
           adminView.classList.remove("hidden");
           renderAdmin();
+          window.scrollTo({ top: 0, behavior: "smooth" });
         } else {
           adminView.classList.add("hidden");
           storeView.classList.remove("hidden");
@@ -1596,7 +1547,7 @@
         const badge = document.getElementById("cloudStatusBadge");
         if (!window.firebase || !window.firebase.auth || !window.firebase.firestore) {
           if (badge) {
-            badge.textContent = "READY (v7)";
+            badge.textContent = "LIVE • v8";
             badge.classList.add("local");
           }
           return;
@@ -1610,12 +1561,12 @@
           auth = window.firebase.auth();
           db = window.firebase.firestore();
           if (badge) {
-            badge.textContent = "CLOUD CONNECTED (v7)";
+            badge.textContent = "CLOUD LIVE • v8";
             badge.classList.remove("local");
           }
           auth.getRedirectResult().catch((err) => {
             if (err && err.code) {
-              showNotice("Google redirect note (" + err.code + "): Use Instant Owner Access or check Firebase Console.", true);
+              showNotice("Google sign-in note (" + err.code + "): Owner Admin access is available right on the page.", true);
             }
           });
           auth.onAuthStateChanged(async (user) => {
@@ -1629,7 +1580,7 @@
           attachFirestoreListeners();
         } catch (e) {
           if (badge) {
-            badge.textContent = "READY (v7)";
+            badge.textContent = "LIVE • v8";
             badge.classList.add("local");
           }
         }
@@ -1648,33 +1599,66 @@
       }
 
       function bindEvents() {
-        const mapClicks = [
-          ["navStoreBtn", () => switchView("store")],
-          ["navSubmitBtn", openSubmitModal],
-          ["ownerAdminBtn", () => switchView("admin")],
-          ["authBtn", openLoginModal],
-          ["heroBrowseBtn", () => {
-            const s = document.getElementById("searchInput");
-            if (s) s.focus();
-          }],
-          ["heroSubmitBtn", openSubmitModal],
-          ["heroLoginBtn", openLoginModal],
-          ["backToStoreBtn", () => switchView("store")],
-          ["closeLoginModalBtn", closeLoginModal],
-          ["hideInlineAuthBtn", hideInlineAuth],
-          ["googleLoginBtn", signInWithGoogleAction],
-          ["inlineGoogleBtn", signInWithGoogleAction],
-          ["instantOwnerLoginBtn", () => localLoginAs("owner")],
-          ["inlineOwnerBtn", () => localLoginAs("owner")],
-          ["instantMemberLoginBtn", () => localLoginAs("user")],
-          ["inlineMemberBtn", () => localLoginAs("user")],
-          ["closeSubmitModalBtn", closeSubmitModal]
-        ];
+        const navStore = document.getElementById("navStoreBtn");
+        const navSubmit = document.getElementById("navSubmitBtn");
+        const ownerAdminBtn = document.getElementById("ownerAdminBtn");
+        const authBtn = document.getElementById("authBtn");
+        const heroLoginBtn = document.getElementById("heroLoginBtn");
+        const backToStoreBtn = document.getElementById("backToStoreBtn");
+        const googleLoginBtn = document.getElementById("googleLoginBtn");
+        const instantOwnerLoginBtn = document.getElementById("instantOwnerLoginBtn");
+        const instantMemberLoginBtn = document.getElementById("instantMemberLoginBtn");
+        const directSignOutBtn = document.getElementById("directSignOutBtn");
 
-        mapClicks.forEach(([id, fn]) => {
-          const el = document.getElementById(id);
-          if (el) el.addEventListener("click", fn);
-        });
+        if (navStore) {
+          navStore.addEventListener("click", (e) => {
+            e.preventDefault();
+            switchView("store");
+            window.scrollTo({ top: 0, behavior: "smooth" });
+          });
+        }
+        if (navSubmit) {
+          navSubmit.addEventListener("click", (e) => {
+            e.preventDefault();
+            switchView("store");
+            const el = document.getElementById("directSubmitBox");
+            if (el) el.scrollIntoView({ behavior: "smooth", block: "center" });
+          });
+        }
+        if (ownerAdminBtn) {
+          ownerAdminBtn.addEventListener("click", (e) => {
+            e.preventDefault();
+            switchView("admin");
+          });
+        }
+        if (authBtn) {
+          authBtn.addEventListener("click", (e) => {
+            e.preventDefault();
+            if (getEffectiveUser()) signOutNow();
+            else focusAccessSection();
+          });
+        }
+        if (heroLoginBtn) {
+          heroLoginBtn.addEventListener("click", (e) => {
+            e.preventDefault();
+            focusAccessSection();
+          });
+        }
+        if (backToStoreBtn) {
+          backToStoreBtn.addEventListener("click", () => switchView("store"));
+        }
+        if (googleLoginBtn) {
+          googleLoginBtn.addEventListener("click", signInWithGoogleAction);
+        }
+        if (instantOwnerLoginBtn) {
+          instantOwnerLoginBtn.addEventListener("click", () => localLoginAs("owner"));
+        }
+        if (instantMemberLoginBtn) {
+          instantMemberLoginBtn.addEventListener("click", () => localLoginAs("user"));
+        }
+        if (directSignOutBtn) {
+          directSignOutBtn.addEventListener("click", signOutNow);
+        }
 
         document.querySelectorAll(".admin-nav-btn").forEach((btn) => {
           btn.addEventListener("click", () => {
@@ -1693,19 +1677,6 @@
         if (searchEl) searchEl.addEventListener("input", renderStore);
         if (sortEl) sortEl.addEventListener("change", renderStore);
         if (subForm) subForm.addEventListener("submit", handleSubmitApk);
-
-        const loginModal = document.getElementById("loginModal");
-        const submitModal = document.getElementById("submitModal");
-        if (loginModal) {
-          loginModal.addEventListener("click", (e) => {
-            if (e.target === loginModal) closeLoginModal();
-          });
-        }
-        if (submitModal) {
-          submitModal.addEventListener("click", (e) => {
-            if (e.target === submitModal) closeSubmitModal();
-          });
-        }
       }
 
       function init() {
