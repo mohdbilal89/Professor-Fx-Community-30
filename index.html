@@ -50,7 +50,7 @@
       top: 0;
       z-index: 50;
       backdrop-filter: blur(14px);
-      background: rgba(7, 11, 20, 0.88);
+      background: rgba(7, 11, 20, 0.92);
       border-bottom: 1px solid var(--border);
     }
 
@@ -453,6 +453,15 @@
       margin-bottom: 10px;
     }
 
+    /* Inline Login & Submit Panels (works in every mobile webview / iframe / popup-blocked browser) */
+    .inline-auth-box {
+      background: linear-gradient(135deg, rgba(245, 158, 11, 0.12), rgba(20, 32, 56, 0.95));
+      border: 1px solid rgba(245, 158, 11, 0.45);
+      border-radius: 16px;
+      padding: 18px;
+      margin-bottom: 18px;
+    }
+
     .modal-backdrop {
       position: fixed;
       inset: 0;
@@ -523,11 +532,6 @@
       text-align: center;
     }
   </style>
-
-  <!-- Firebase Compat SDKs (async/non-blocking so UI always renders & clicks work) -->
-  <script defer src="https://www.gstatic.com/firebasejs/10.12.2/firebase-app-compat.js" onload="window.__pfxBootFirebase && window.__pfxBootFirebase()"></script>
-  <script defer src="https://www.gstatic.com/firebasejs/10.12.2/firebase-auth-compat.js" onload="window.__pfxBootFirebase && window.__pfxBootFirebase()"></script>
-  <script defer src="https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore-compat.js" onload="window.__pfxBootFirebase && window.__pfxBootFirebase()"></script>
 </head>
 <body>
   <header class="topbar">
@@ -537,7 +541,7 @@
         <div>
           <div class="brand-title">
             <span>PROFESSOR FX COMMUNITY</span>
-            <span id="cloudStatusBadge" class="cloud-badge local">LOCAL / READY</span>
+            <span id="cloudStatusBadge" class="cloud-badge local">READY (v7)</span>
           </div>
           <div class="brand-sub">Official APK Store & ICT / SMC Trading Tools • Mohd Bilal</div>
         </div>
@@ -560,6 +564,23 @@
     </div>
 
     <div id="loginNoticeBanner" class="status-msg warn hidden" style="margin-bottom:16px;"></div>
+
+    <!-- INLINE AUTH PANEL (Always accessible directly on page, even if modal or popup is blocked) -->
+    <section id="inlineAuthPanel" class="inline-auth-box hidden">
+      <div style="display:flex; align-items:center; justify-content:space-between; gap:10px; flex-wrap:wrap; margin-bottom:10px;">
+        <h3 style="color:#fbbf24; font-size:16px;">Sign In — Owner & Community Access</h3>
+        <button id="hideInlineAuthBtn" type="button" class="btn">Hide</button>
+      </div>
+      <p style="font-size:13px; color:var(--muted); margin-bottom:12px;">
+        Choose an option below to sign in immediately or connect Google Auth:
+      </p>
+      <div style="display:flex; gap:10px; flex-wrap:wrap;">
+        <button id="inlineOwnerBtn" type="button" class="btn btn-owner">Instant Owner Access (md.bilal7055@gmail.com)</button>
+        <button id="inlineMemberBtn" type="button" class="btn">Continue as Community Member</button>
+        <button id="inlineGoogleBtn" type="button" class="btn btn-primary">Try Google Sign-In</button>
+      </div>
+      <div id="inlineAuthMsg"></div>
+    </section>
 
     <!-- STORE VIEW -->
     <section id="storeView">
@@ -645,18 +666,18 @@
         <button id="closeLoginModalBtn" type="button" class="btn">✕</button>
       </div>
       <p style="font-size:13px; color:var(--muted); margin-bottom:14px;">
-        Sign in with Google for live cloud sync, or use instant Owner/Member session access.
+        Sign in with Google or use instant Owner/Member session access.
       </p>
 
       <div style="display:flex; flex-direction:column; gap:10px;">
-        <button id="googleLoginBtn" type="button" class="btn btn-primary" style="width:100%; justify-content:center; padding:11px;">
-          Continue with Google (Live Cloud)
-        </button>
         <button id="instantOwnerLoginBtn" type="button" class="btn btn-owner" style="width:100%; justify-content:center; padding:11px;">
           Instant Owner Access (md.bilal7055@gmail.com)
         </button>
         <button id="instantMemberLoginBtn" type="button" class="btn" style="width:100%; justify-content:center; padding:11px;">
           Continue as Community Member
+        </button>
+        <button id="googleLoginBtn" type="button" class="btn btn-primary" style="width:100%; justify-content:center; padding:11px;">
+          Continue with Google (Firebase)
         </button>
       </div>
       <div id="loginModalStatus"></div>
@@ -783,13 +804,15 @@
       };
 
       const STORAGE_KEYS = {
-        apks: "pfx_apks_v6",
-        submissions: "pfx_submissions_v6",
-        siteConfig: "pfx_site_config_v6",
-        users: "pfx_users_v6",
-        customConfig: "pfx_custom_firebase_config_v6",
-        localUser: "pfx_local_user_v6"
+        apks: "pfx_apks_v7",
+        submissions: "pfx_submissions_v7",
+        siteConfig: "pfx_site_config_v7",
+        users: "pfx_users_v7",
+        customConfig: "pfx_custom_firebase_config_v7",
+        localUser: "pfx_local_user_v7"
       };
+
+      const memoryFallback = {};
 
       function cloneFallback(obj) {
         if (typeof structuredClone === "function") return structuredClone(obj);
@@ -800,17 +823,19 @@
         try {
           return window.localStorage.getItem(key);
         } catch (e) {
-          return null;
+          return Object.prototype.hasOwnProperty.call(memoryFallback, key) ? memoryFallback[key] : null;
         }
       }
 
       function safeSetStorage(key, val) {
+        memoryFallback[key] = val;
         try {
           window.localStorage.setItem(key, val);
         } catch (e) {}
       }
 
       function safeRemoveStorage(key) {
+        delete memoryFallback[key];
         try {
           window.localStorage.removeItem(key);
         } catch (e) {}
@@ -879,6 +904,11 @@
           signOutNow();
           return;
         }
+        const inlineBox = document.getElementById("inlineAuthPanel");
+        if (inlineBox) {
+          inlineBox.classList.remove("hidden");
+          inlineBox.scrollIntoView({ behavior: "smooth", block: "nearest" });
+        }
         const statusEl = document.getElementById("loginModalStatus");
         const modalEl = document.getElementById("loginModal");
         if (statusEl) statusEl.innerHTML = "";
@@ -888,6 +918,11 @@
       function closeLoginModal() {
         const modalEl = document.getElementById("loginModal");
         if (modalEl) modalEl.classList.remove("open");
+      }
+
+      function hideInlineAuth() {
+        const inlineBox = document.getElementById("inlineAuthPanel");
+        if (inlineBox) inlineBox.classList.add("hidden");
       }
 
       function openSubmitModal() {
@@ -902,42 +937,77 @@
         if (modalEl) modalEl.classList.remove("open");
       }
 
+      function loadFirebaseSdkIfNeeded(cb) {
+        if (window.firebase && window.firebase.auth && window.firebase.firestore) {
+          cb(true);
+          return;
+        }
+        const existing = document.getElementById("pfx-fb-compat-bundle");
+        if (existing) {
+          existing.addEventListener("load", () => cb(Boolean(window.firebase && window.firebase.auth)));
+          existing.addEventListener("error", () => cb(false));
+          return;
+        }
+        const s = document.createElement("script");
+        s.id = "pfx-fb-compat-bundle";
+        s.src = "https://www.gstatic.com/firebasejs/10.12.2/firebase-app-compat.js";
+        s.onload = () => {
+          const sAuth = document.createElement("script");
+          sAuth.src = "https://www.gstatic.com/firebasejs/10.12.2/firebase-auth-compat.js";
+          sAuth.onload = () => {
+            const sDb = document.createElement("script");
+            sDb.src = "https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore-compat.js";
+            sDb.onload = () => {
+              bootFirebase();
+              cb(Boolean(window.firebase && window.firebase.auth));
+            };
+            sDb.onerror = () => cb(false);
+            document.head.appendChild(sDb);
+          };
+          sAuth.onerror = () => cb(false);
+          document.head.appendChild(sAuth);
+        };
+        s.onerror = () => cb(false);
+        document.head.appendChild(s);
+      }
+
       async function signInWithGoogleAction() {
         const statusBox = document.getElementById("loginModalStatus");
-        if (!window.firebase || !window.firebase.auth) {
-          if (statusBox) {
-            statusBox.innerHTML = `<div class="status-msg err">Firebase SDK is still loading or blocked. Use Instant Owner Access below.</div>`;
+        const inlineMsg = document.getElementById("inlineAuthMsg");
+        const setMsg = (html) => {
+          if (statusBox) statusBox.innerHTML = html;
+          if (inlineMsg) inlineMsg.innerHTML = html;
+        };
+
+        loadFirebaseSdkIfNeeded(async (ok) => {
+          if (!ok || !window.firebase || !window.firebase.auth) {
+            setMsg(`<div class="status-msg err">Google Firebase SDK could not load in this browser/network. Use <strong>Instant Owner Access</strong> right above to log in now.</div>`);
+            return;
           }
-          return;
-        }
-        if (!auth) {
-          bootFirebase();
-        }
-        if (!auth) {
-          if (statusBox) {
-            statusBox.innerHTML = `<div class="status-msg err">Auth unavailable in this browser context. Use Instant Owner Access below.</div>`;
+          if (!auth) bootFirebase();
+          if (!auth) {
+            setMsg(`<div class="status-msg err">Firebase Auth unavailable. Use <strong>Instant Owner Access</strong> above.</div>`);
+            return;
           }
-          return;
-        }
-        const provider = new window.firebase.auth.GoogleAuthProvider();
-        try {
-          await auth.signInWithPopup(provider);
-          closeLoginModal();
-        } catch (err) {
-          const code = (err && err.code) || "";
-          if (code === "auth/popup-blocked" || code === "auth/operation-not-supported-in-this-environment") {
-            try {
-              await auth.signInWithRedirect(provider);
-              return;
-            } catch (redirErr) {
-              if (statusBox) {
-                statusBox.innerHTML = `<div class="status-msg err">Google login error: ${escapeHtml(redirErr.message)}</div>`;
+          const provider = new window.firebase.auth.GoogleAuthProvider();
+          try {
+            await auth.signInWithPopup(provider);
+            closeLoginModal();
+            hideInlineAuth();
+          } catch (err) {
+            const code = (err && err.code) || "";
+            if (code === "auth/popup-blocked" || code === "auth/operation-not-supported-in-this-environment") {
+              try {
+                await auth.signInWithRedirect(provider);
+                return;
+              } catch (redirErr) {
+                setMsg(`<div class="status-msg err">Google login error: ${escapeHtml(redirErr.message)}</div>`);
               }
+            } else {
+              setMsg(`<div class="status-msg err">Google login error (${escapeHtml(code)}): ${escapeHtml(err.message)}. Use <strong>Instant Owner Access</strong> above to log in immediately.</div>`);
             }
-          } else if (statusBox) {
-            statusBox.innerHTML = `<div class="status-msg err">Google login error (${escapeHtml(code)}): ${escapeHtml(err.message)}. You can use Instant Owner Access below right away.</div>`;
           }
-        }
+        });
       }
 
       function localLoginAs(roleType) {
@@ -956,8 +1026,12 @@
         }
         saveLocalData(STORAGE_KEYS.localUser, localSessionUser);
         closeLoginModal();
+        hideInlineAuth();
         updateAuthUI();
         renderAll();
+        if (roleType === "owner") {
+          switchView("admin");
+        }
       }
 
       async function signOutNow() {
@@ -1522,7 +1596,7 @@
         const badge = document.getElementById("cloudStatusBadge");
         if (!window.firebase || !window.firebase.auth || !window.firebase.firestore) {
           if (badge) {
-            badge.textContent = "LOCAL / READY";
+            badge.textContent = "READY (v7)";
             badge.classList.add("local");
           }
           return;
@@ -1536,7 +1610,7 @@
           auth = window.firebase.auth();
           db = window.firebase.firestore();
           if (badge) {
-            badge.textContent = "CLOUD CONNECTED";
+            badge.textContent = "CLOUD CONNECTED (v7)";
             badge.classList.remove("local");
           }
           auth.getRedirectResult().catch((err) => {
@@ -1555,13 +1629,11 @@
           attachFirestoreListeners();
         } catch (e) {
           if (badge) {
-            badge.textContent = "LOCAL / READY";
+            badge.textContent = "READY (v7)";
             badge.classList.add("local");
           }
         }
       }
-
-      window.__pfxBootFirebase = bootFirebase;
 
       function escapeHtml(str) {
         return String(str == null ? "" : str)
@@ -1589,9 +1661,13 @@
           ["heroLoginBtn", openLoginModal],
           ["backToStoreBtn", () => switchView("store")],
           ["closeLoginModalBtn", closeLoginModal],
+          ["hideInlineAuthBtn", hideInlineAuth],
           ["googleLoginBtn", signInWithGoogleAction],
+          ["inlineGoogleBtn", signInWithGoogleAction],
           ["instantOwnerLoginBtn", () => localLoginAs("owner")],
+          ["inlineOwnerBtn", () => localLoginAs("owner")],
           ["instantMemberLoginBtn", () => localLoginAs("user")],
+          ["inlineMemberBtn", () => localLoginAs("user")],
           ["closeSubmitModalBtn", closeSubmitModal]
         ];
 
@@ -1636,7 +1712,6 @@
         bindEvents();
         updateAuthUI();
         renderAll();
-        bootFirebase();
       }
 
       if (document.readyState === "loading") {
