@@ -8,7 +8,6 @@
     :root {
       --bg: #050811;
       --panel: rgba(11, 18, 34, 0.86);
-      --panel-2: rgba(18, 29, 54, 0.9);
       --text: #f3f7ff;
       --muted: #96a8c8;
       --bull: #00e599;
@@ -20,660 +19,91 @@
       --glow-gold: 0 0 24px rgba(245, 158, 11, 0.22);
       --glow-bull: 0 0 22px rgba(0, 229, 153, 0.18);
     }
-
-    * {
-      box-sizing: border-box;
-      margin: 0;
-      padding: 0;
-      font-family: Inter, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
-    }
-
-    html {
-      scroll-behavior: smooth;
-    }
-
-    body {
-      background: var(--bg);
-      color: var(--text);
-      min-height: 100vh;
-      line-height: 1.55;
-      overflow-x: hidden;
-      position: relative;
-    }
-
-    /* 3D Premium Trading Background Layer */
-    .bg-3d-stage {
-      position: fixed;
-      inset: 0;
-      z-index: -2;
-      overflow: hidden;
-      pointer-events: none;
-      background:
-        radial-gradient(circle at 15% 15%, rgba(245, 158, 11, 0.16), transparent 36%),
-        radial-gradient(circle at 85% 18%, rgba(59, 130, 246, 0.18), transparent 40%),
-        radial-gradient(circle at 75% 82%, rgba(0, 229, 153, 0.13), transparent 42%),
-        linear-gradient(180deg, #050811 0%, #070d1b 55%, #04070f 100%);
-    }
-
-    .perspective-grid {
-      position: absolute;
-      left: -25%;
-      right: -25%;
-      bottom: -25%;
-      height: 68%;
-      transform: perspective(760px) rotateX(62deg);
-      background-image:
-        linear-gradient(to right, rgba(245, 158, 11, 0.11) 1px, transparent 1px),
-        linear-gradient(to bottom, rgba(59, 130, 246, 0.11) 1px, transparent 1px);
-      background-size: 64px 64px;
-      mask-image: linear-gradient(to top, rgba(0, 0, 0, 0.72), transparent 90%);
-      animation: gridDrift 18s linear infinite;
-    }
-
-    @keyframes gridDrift {
-      0% { background-position: 0 0, 0 0; }
-      100% { background-position: 0 64px, 0 64px; }
-    }
-
-    .orb {
-      position: absolute;
-      border-radius: 50%;
-      filter: blur(70px);
-      opacity: 0.45;
-      animation: floatOrb 11s ease-in-out infinite alternate;
-    }
-
-    .orb-gold {
-      width: 340px;
-      height: 340px;
-      background: rgba(245, 158, 11, 0.24);
-      top: 8%;
-      left: 6%;
-    }
-
-    .orb-bull {
-      width: 300px;
-      height: 300px;
-      background: rgba(0, 229, 153, 0.18);
-      bottom: 14%;
-      right: 10%;
-      animation-delay: -4s;
-    }
-
-    .orb-blue {
-      width: 360px;
-      height: 360px;
-      background: rgba(59, 130, 246, 0.2);
-      top: 42%;
-      left: 45%;
-      animation-delay: -7s;
-    }
-
-    @keyframes floatOrb {
-      0% { transform: translate3d(0, 0, 0) scale(1); }
-      100% { transform: translate3d(26px, -24px, 0) scale(1.08); }
-    }
-
-    /* Decorative 3D Candlestick Pillars in Background */
-    .candles-3d {
-      position: absolute;
-      inset: 0;
-      display: flex;
-      align-items: flex-end;
-      justify-content: space-around;
-      padding: 0 5% 8%;
-      opacity: 0.14;
-      transform: perspective(900px) rotateY(-8deg) rotateX(12deg);
-    }
-
-    .candle-col {
-      display: flex;
-      flex-direction: column;
-      align-items: center;
-      width: 22px;
-    }
-
-    .candle-wick {
-      width: 2px;
-      background: currentColor;
-      opacity: 0.7;
-    }
-
-    .candle-body {
-      width: 14px;
-      border-radius: 3px;
-      background: currentColor;
-      box-shadow: 0 0 18px currentColor;
-    }
-
+    * { box-sizing: border-box; margin: 0; padding: 0; font-family: Inter, system-ui, -apple-system, sans-serif; }
+    html { scroll-behavior: smooth; }
+    body { background: var(--bg); color: var(--text); min-height: 100vh; line-height: 1.55; overflow-x: hidden; position: relative; }
+    .bg-3d-stage { position: fixed; inset: 0; z-index: -2; overflow: hidden; pointer-events: none; background: radial-gradient(circle at 15% 15%, rgba(245,158,11,0.16), transparent 36%), radial-gradient(circle at 85% 18%, rgba(59,130,246,0.18), transparent 40%), radial-gradient(circle at 75% 82%, rgba(0,229,153,0.13), transparent 42%), linear-gradient(180deg, #050811 0%, #070d1b 55%, #04070f 100%); }
+    .perspective-grid { position: absolute; left: -25%; right: -25%; bottom: -25%; height: 68%; transform: perspective(760px) rotateX(62deg); background-image: linear-gradient(to right, rgba(245,158,11,0.11) 1px, transparent 1px), linear-gradient(to bottom, rgba(59,130,246,0.11) 1px, transparent 1px); background-size: 64px 64px; mask-image: linear-gradient(to top, rgba(0,0,0,0.72), transparent 90%); animation: gridDrift 18s linear infinite; }
+    @keyframes gridDrift { 0% { background-position: 0 0, 0 0; } 100% { background-position: 0 64px, 0 64px; } }
+    .orb { position: absolute; border-radius: 50%; filter: blur(70px); opacity: 0.45; animation: floatOrb 11s ease-in-out infinite alternate; }
+    .orb-gold { width: 340px; height: 340px; background: rgba(245,158,11,0.24); top: 8%; left: 6%; }
+    .orb-bull { width: 300px; height: 300px; background: rgba(0,229,153,0.18); bottom: 14%; right: 10%; animation-delay: -4s; }
+    .orb-blue { width: 360px; height: 360px; background: rgba(59,130,246,0.2); top: 42%; left: 45%; animation-delay: -7s; }
+    @keyframes floatOrb { 0% { transform: translate3d(0,0,0) scale(1); } 100% { transform: translate3d(26px,-24px,0) scale(1.08); } }
+    .candles-3d { position: absolute; inset: 0; display: flex; align-items: flex-end; justify-content: space-around; padding: 0 5% 8%; opacity: 0.14; transform: perspective(900px) rotateY(-8deg) rotateX(12deg); }
+    .candle-col { display: flex; flex-direction: column; align-items: center; width: 22px; }
+    .candle-wick { width: 2px; background: currentColor; opacity: 0.7; }
+    .candle-body { width: 14px; border-radius: 3px; background: currentColor; box-shadow: 0 0 18px currentColor; }
     .bull-c { color: var(--bull); }
     .bear-c { color: var(--bear); }
-
     a { color: inherit; text-decoration: none; }
     button, input, select, textarea { font-family: inherit; }
-
-    /* Top Navigation */
-    header.topbar {
-      position: sticky;
-      top: 0;
-      z-index: 60;
-      backdrop-filter: blur(16px);
-      background: rgba(5, 8, 17, 0.88);
-      border-bottom: 1px solid rgba(245, 158, 11, 0.18);
-    }
-
-    .topbar-inner {
-      max-width: 1280px;
-      margin: 0 auto;
-      padding: 12px 18px;
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      gap: 12px;
-      flex-wrap: wrap;
-    }
-
-    .brand {
-      display: flex;
-      align-items: center;
-      gap: 12px;
-    }
-
-    .brand-logo-wrap {
-      width: 48px;
-      height: 48px;
-      border-radius: 14px;
-      padding: 2px;
-      background: linear-gradient(135deg, var(--gold-2), #b45309, var(--bull));
-      box-shadow: var(--glow-gold);
-      display: grid;
-      place-items: center;
-      flex-shrink: 0;
-    }
-
-    .brand-logo {
-      width: 100%;
-      height: 100%;
-      border-radius: 12px;
-      object-fit: cover;
-      background: #0b1222;
-    }
-
-    .brand-title {
-      font-size: 15px;
-      font-weight: 800;
-      letter-spacing: 0.5px;
-      display: flex;
-      align-items: center;
-      gap: 8px;
-      flex-wrap: wrap;
-    }
-
-    .badge-live {
-      font-size: 10px;
-      font-weight: 800;
-      text-transform: uppercase;
-      padding: 2px 8px;
-      border-radius: 999px;
-      background: rgba(0, 229, 153, 0.14);
-      border: 1px solid rgba(0, 229, 153, 0.4);
-      color: var(--bull);
-    }
-
-    .brand-sub {
-      font-size: 12px;
-      color: var(--muted);
-    }
-
-    .nav-actions {
-      display: flex;
-      align-items: center;
-      gap: 8px;
-      flex-wrap: wrap;
-    }
-
-    .btn {
-      border: 1px solid var(--border);
-      background: var(--panel);
-      color: var(--text);
-      padding: 9px 14px;
-      border-radius: 11px;
-      font-size: 13px;
-      font-weight: 600;
-      cursor: pointer;
-      transition: all 0.2s ease;
-      display: inline-flex;
-      align-items: center;
-      justify-content: center;
-      gap: 6px;
-    }
-
-    .btn:hover {
-      transform: translateY(-2px);
-      border-color: rgba(251, 191, 36, 0.45);
-      box-shadow: 0 8px 20px rgba(0, 0, 0, 0.35);
-    }
-
-    .btn-primary {
-      background: linear-gradient(135deg, var(--bull), #059669);
-      color: #03120c;
-      border: none;
-      font-weight: 800;
-      box-shadow: var(--glow-bull);
-    }
-
-    .btn-owner {
-      background: linear-gradient(135deg, rgba(245, 158, 11, 0.24), rgba(180, 83, 9, 0.22));
-      border-color: rgba(251, 191, 36, 0.55);
-      color: var(--gold-2);
-      font-weight: 700;
-    }
-
-    .btn-danger {
-      background: rgba(255, 77, 109, 0.16);
-      border-color: rgba(255, 77, 109, 0.45);
-      color: #ff8ea3;
-    }
-
-    .container {
-      max-width: 1280px;
-      margin: 0 auto;
-      padding: 20px 18px 64px;
-    }
-
-    /* Live Ticker Strip */
-    .ticker-strip {
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      gap: 14px;
-      flex-wrap: wrap;
-      padding: 11px 16px;
-      border-radius: 14px;
-      background: linear-gradient(90deg, rgba(245, 158, 11, 0.12), rgba(14, 22, 42, 0.92), rgba(0, 229, 153, 0.1));
-      border: 1px solid rgba(251, 191, 36, 0.28);
-      margin-bottom: 20px;
-      font-size: 13px;
-      box-shadow: 0 10px 28px rgba(0, 0, 0, 0.3);
-    }
-
-    .ticker-pairs {
-      display: flex;
-      gap: 14px;
-      flex-wrap: wrap;
-      font-size: 12px;
-      font-weight: 700;
-    }
-
-    .up { color: var(--bull); }
-    .dn { color: var(--bear); }
-
-    /* 3D Hero Section */
-    .hero-3d {
-      display: grid;
-      grid-template-columns: 1.35fr 0.85fr;
-      gap: 20px;
-      margin-bottom: 26px;
-    }
-
-    @media (max-width: 920px) {
-      .hero-3d { grid-template-columns: 1fr; }
-    }
-
-    .card-3d {
-      background: var(--panel);
-      backdrop-filter: blur(14px);
-      border: 1px solid var(--border);
-      border-radius: 20px;
-      padding: 22px;
-      box-shadow: 0 18px 42px rgba(0, 0, 0, 0.42), inset 0 1px 0 rgba(255, 255, 255, 0.07);
-      transition: transform 0.25s ease, border-color 0.25s ease;
-    }
-
-    .card-3d:hover {
-      border-color: rgba(251, 191, 36, 0.34);
-    }
-
-    .hero-badge {
-      display: inline-flex;
-      align-items: center;
-      gap: 6px;
-      padding: 4px 10px;
-      border-radius: 999px;
-      font-size: 11px;
-      font-weight: 700;
-      color: var(--gold-2);
-      background: rgba(245, 158, 11, 0.14);
-      border: 1px solid rgba(251, 191, 36, 0.35);
-      margin-bottom: 12px;
-    }
-
-    .hero-3d h1 {
-      font-size: clamp(24px, 3.5vw, 38px);
-      line-height: 1.15;
-      margin-bottom: 12px;
-      text-shadow: 0 4px 20px rgba(0, 0, 0, 0.55);
-    }
-
-    .hero-3d h1 .gold {
-      background: linear-gradient(135deg, #fde68a, var(--gold), #d97706);
-      -webkit-background-clip: text;
-      -webkit-text-fill-color: transparent;
-    }
-
-    .hero-3d p {
-      color: var(--muted);
-      font-size: 14px;
-      margin-bottom: 18px;
-      max-width: 62ch;
-    }
-
-    .stats-grid {
-      display: grid;
-      grid-template-columns: repeat(3, 1fr);
-      gap: 12px;
-      margin-top: 18px;
-    }
-
-    .stat-tile {
-      background: linear-gradient(160deg, rgba(24, 38, 70, 0.85), rgba(10, 16, 30, 0.95));
-      border: 1px solid rgba(255, 255, 255, 0.08);
-      border-radius: 14px;
-      padding: 14px;
-      transform: translateZ(0);
-      transition: transform 0.2s ease;
-    }
-
-    .stat-tile:hover {
-      transform: translateY(-3px);
-    }
-
-    .stat-num {
-      font-size: 22px;
-      font-weight: 800;
-      color: var(--bull);
-    }
-
+    header.topbar { position: sticky; top: 0; z-index: 60; backdrop-filter: blur(16px); background: rgba(5,8,17,0.88); border-bottom: 1px solid rgba(245,158,11,0.18); }
+    .topbar-inner { max-width: 1280px; margin: 0 auto; padding: 12px 18px; display: flex; align-items: center; justify-content: space-between; gap: 12px; flex-wrap: wrap; }
+    .brand { display: flex; align-items: center; gap: 12px; }
+    .brand-logo-wrap { width: 48px; height: 48px; border-radius: 14px; padding: 2px; background: linear-gradient(135deg, var(--gold-2), #b45309, var(--bull)); box-shadow: var(--glow-gold); display: grid; place-items: center; flex-shrink: 0; }
+    .brand-logo { width: 100%; height: 100%; border-radius: 12px; object-fit: cover; background: #0b1222; }
+    .brand-title { font-size: 15px; font-weight: 800; letter-spacing: 0.5px; display: flex; align-items: center; gap: 8px; flex-wrap: wrap; }
+    .badge-live { font-size: 10px; font-weight: 800; text-transform: uppercase; padding: 2px 8px; border-radius: 999px; background: rgba(0,229,153,0.14); border: 1px solid rgba(0,229,153,0.4); color: var(--bull); }
+    .brand-sub { font-size: 12px; color: var(--muted); }
+    .nav-actions { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; }
+    .btn { border: 1px solid var(--border); background: var(--panel); color: var(--text); padding: 9px 14px; border-radius: 11px; font-size: 13px; font-weight: 600; cursor: pointer; transition: all 0.2s ease; display: inline-flex; align-items: center; justify-content: center; gap: 6px; }
+    .btn:hover { transform: translateY(-2px); border-color: rgba(251,191,36,0.45); box-shadow: 0 8px 20px rgba(0,0,0,0.35); }
+    .btn-primary { background: linear-gradient(135deg, var(--bull), #059669); color: #03120c; border: none; font-weight: 800; box-shadow: var(--glow-bull); }
+    .btn-owner { background: linear-gradient(135deg, rgba(245,158,11,0.24), rgba(180,83,9,0.22)); border-color: rgba(251,191,36,0.55); color: var(--gold-2); font-weight: 700; }
+    .btn-danger { background: rgba(255,77,109,0.16); border-color: rgba(255,77,109,0.45); color: #ff8ea3; }
+    .container { max-width: 1280px; margin: 0 auto; padding: 20px 18px 64px; }
+    .ticker-strip { display: flex; align-items: center; justify-content: space-between; gap: 14px; flex-wrap: wrap; padding: 11px 16px; border-radius: 14px; background: linear-gradient(90deg, rgba(245,158,11,0.12), rgba(14,22,42,0.92), rgba(0,229,153,0.1)); border: 1px solid rgba(251,191,36,0.28); margin-bottom: 20px; font-size: 13px; }
+    .ticker-pairs { display: flex; gap: 14px; flex-wrap: wrap; font-size: 12px; font-weight: 700; }
+    .up { color: var(--bull); } .dn { color: var(--bear); }
+    .hero-3d { display: grid; grid-template-columns: 1.35fr 0.85fr; gap: 20px; margin-bottom: 26px; }
+    @media (max-width: 920px) { .hero-3d { grid-template-columns: 1fr; } }
+    .card-3d { background: var(--panel); backdrop-filter: blur(14px); border: 1px solid var(--border); border-radius: 20px; padding: 22px; box-shadow: 0 18px 42px rgba(0,0,0,0.42); }
+    .hero-badge { display: inline-flex; align-items: center; gap: 6px; padding: 4px 10px; border-radius: 999px; font-size: 11px; font-weight: 700; color: var(--gold-2); background: rgba(245,158,11,0.14); border: 1px solid rgba(251,191,36,0.35); margin-bottom: 12px; }
+    .hero-3d h1 { font-size: clamp(24px, 3.5vw, 38px); line-height: 1.15; margin-bottom: 12px; }
+    .hero-3d h1 .gold { background: linear-gradient(135deg, #fde68a, var(--gold), #d97706); -webkit-background-clip: text; -webkit-text-fill-color: transparent; }
+    .hero-3d p { color: var(--muted); font-size: 14px; margin-bottom: 18px; max-width: 62ch; }
+    .stats-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 12px; margin-top: 18px; }
+    .stat-tile { background: linear-gradient(160deg, rgba(24,38,70,0.85), rgba(10,16,30,0.95)); border: 1px solid rgba(255,255,255,0.08); border-radius: 14px; padding: 14px; }
+    .stat-num { font-size: 22px; font-weight: 800; color: var(--bull); }
     .stat-num.gold { color: var(--gold-2); }
-
-    .stat-label {
-      font-size: 11px;
-      color: var(--muted);
-      text-transform: uppercase;
-      letter-spacing: 0.6px;
-      margin-top: 2px;
-    }
-
-    .community-box h3 {
-      font-size: 16px;
-      color: var(--gold-2);
-      margin-bottom: 8px;
-    }
-
-    .links-stack {
-      display: flex;
-      flex-direction: column;
-      gap: 9px;
-      margin-top: 12px;
-    }
-
-    /* Search & Filter */
-    .toolbar {
-      display: flex;
-      gap: 10px;
-      flex-wrap: wrap;
-      margin-bottom: 14px;
-      align-items: center;
-      justify-content: space-between;
-    }
-
-    .input-ctrl, .select-ctrl, .textarea-ctrl {
-      background: rgba(11, 18, 34, 0.92);
-      border: 1px solid var(--border);
-      color: var(--text);
-      padding: 10px 13px;
-      border-radius: 11px;
-      font-size: 13px;
-      outline: none;
-      transition: border-color 0.2s ease, box-shadow 0.2s ease;
-    }
-
-    .input-ctrl:focus, .select-ctrl:focus, .textarea-ctrl:focus {
-      border-color: var(--gold-2);
-      box-shadow: 0 0 0 3px rgba(245, 158, 11, 0.16);
-    }
-
-    .search-box {
-      flex: 1;
-      min-width: 230px;
-    }
-
-    .cat-pills {
-      display: flex;
-      gap: 8px;
-      flex-wrap: wrap;
-      margin-bottom: 20px;
-    }
-
-    .pill {
-      padding: 6px 13px;
-      border-radius: 999px;
-      font-size: 12px;
-      font-weight: 600;
-      border: 1px solid var(--border);
-      background: var(--panel);
-      color: var(--muted);
-      cursor: pointer;
-      transition: 0.18s ease;
-    }
-
-    .pill.active, .pill:hover {
-      border-color: var(--gold-2);
-      color: var(--gold-2);
-      background: rgba(245, 158, 11, 0.14);
-    }
-
-    /* APK Cards */
-    .apk-grid {
-      display: grid;
-      grid-template-columns: repeat(auto-fill, minmax(290px, 1fr));
-      gap: 18px;
-      margin-bottom: 32px;
-    }
-
-    .apk-card {
-      background: linear-gradient(165deg, rgba(18, 29, 54, 0.9), rgba(9, 15, 28, 0.96));
-      border: 1px solid rgba(255, 255, 255, 0.09);
-      border-radius: 18px;
-      padding: 18px;
-      display: flex;
-      flex-direction: column;
-      justify-content: space-between;
-      gap: 14px;
-      box-shadow: 0 14px 30px rgba(0, 0, 0, 0.38);
-      transition: transform 0.22s ease, border-color 0.22s ease;
-    }
-
-    .apk-card:hover {
-      transform: translateY(-4px);
-      border-color: rgba(251, 191, 36, 0.45);
-    }
-
-    .apk-top {
-      display: flex;
-      gap: 12px;
-      align-items: center;
-    }
-
-    .apk-badge-icon {
-      width: 52px;
-      height: 52px;
-      border-radius: 15px;
-      background: linear-gradient(135deg, rgba(245, 158, 11, 0.24), rgba(0, 229, 153, 0.18));
-      border: 1px solid rgba(251, 191, 36, 0.42);
-      display: grid;
-      place-items: center;
-      font-size: 20px;
-      font-weight: 900;
-      color: var(--gold-2);
-      flex-shrink: 0;
-      box-shadow: 0 8px 18px rgba(0, 0, 0, 0.35);
-    }
-
-    .apk-name {
-      font-size: 16px;
-      font-weight: 800;
-    }
-
-    .apk-sub {
-      font-size: 12px;
-      color: var(--muted);
-    }
-
-    .apk-desc {
-      font-size: 13px;
-      color: #d3e0f7;
-    }
-
-    .meta-row {
-      display: flex;
-      gap: 7px;
-      flex-wrap: wrap;
-      margin-bottom: 12px;
-    }
-
-    .chip {
-      font-size: 11px;
-      padding: 3px 9px;
-      border-radius: 7px;
-      background: rgba(255, 255, 255, 0.05);
-      border: 1px solid rgba(255, 255, 255, 0.08);
-      color: var(--muted);
-    }
-
-    .apk-foot {
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      gap: 10px;
-      padding-top: 12px;
-      border-top: 1px solid rgba(255, 255, 255, 0.08);
-    }
-
-    /* Owner Admin Layout */
-    .admin-shell {
-      display: grid;
-      grid-template-columns: 270px 1fr;
-      gap: 18px;
-      margin-top: 14px;
-    }
-
-    @media (max-width: 920px) {
-      .admin-shell { grid-template-columns: 1fr; }
-    }
-
-    .admin-menu {
-      display: flex;
-      flex-direction: column;
-      gap: 7px;
-    }
-
-    .menu-tab {
-      text-align: left;
-      padding: 11px 13px;
-      border-radius: 12px;
-      border: 1px solid transparent;
-      background: transparent;
-      color: var(--muted);
-      font-size: 13px;
-      font-weight: 700;
-      cursor: pointer;
-      transition: 0.18s ease;
-    }
-
-    .menu-tab:hover {
-      background: rgba(255, 255, 255, 0.05);
-      color: var(--text);
-    }
-
-    .menu-tab.active {
-      background: linear-gradient(90deg, rgba(245, 158, 11, 0.2), rgba(245, 158, 11, 0.06));
-      border-color: rgba(251, 191, 36, 0.5);
-      color: var(--gold-2);
-    }
-
-    .form-grid {
-      display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
-      gap: 12px;
-      margin-bottom: 14px;
-    }
-
-    .field label {
-      display: block;
-      font-size: 12px;
-      color: var(--muted);
-      margin-bottom: 6px;
-      font-weight: 600;
-    }
-
-    .field input, .field select, .field textarea {
-      width: 100%;
-    }
-
-    .item-row {
-      background: rgba(15, 24, 46, 0.92);
-      border: 1px solid var(--border);
-      border-radius: 14px;
-      padding: 14px;
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      gap: 12px;
-      flex-wrap: wrap;
-      margin-bottom: 12px;
-    }
-
-    .alert-box {
-      margin-top: 12px;
-      padding: 11px 14px;
-      border-radius: 12px;
-      font-size: 13px;
-      font-weight: 600;
-    }
-
-    .alert-ok {
-      background: rgba(0, 229, 153, 0.13);
-      border: 1px solid rgba(0, 229, 153, 0.4);
-      color: var(--bull);
-    }
-
-    .alert-warn {
-      background: rgba(245, 158, 11, 0.14);
-      border: 1px solid rgba(251, 191, 36, 0.45);
-      color: var(--gold-2);
-    }
-
-    .alert-err {
-      background: rgba(255, 77, 109, 0.15);
-      border: 1px solid rgba(255, 77, 109, 0.45);
-      color: #ff94a8;
-    }
-
+    .stat-label { font-size: 11px; color: var(--muted); text-transform: uppercase; letter-spacing: 0.6px; margin-top: 2px; }
+    .community-box h3 { font-size: 16px; color: var(--gold-2); margin-bottom: 8px; }
+    .links-stack { display: flex; flex-direction: column; gap: 9px; margin-top: 12px; }
+    .toolbar { display: flex; gap: 10px; flex-wrap: wrap; margin-bottom: 14px; align-items: center; justify-content: space-between; }
+    .input-ctrl, .select-ctrl, .textarea-ctrl { background: rgba(11,18,34,0.92); border: 1px solid var(--border); color: var(--text); padding: 10px 13px; border-radius: 11px; font-size: 13px; outline: none; }
+    .search-box { flex: 1; min-width: 230px; }
+    .cat-pills { display: flex; gap: 8px; flex-wrap: wrap; margin-bottom: 20px; }
+    .pill { padding: 6px 13px; border-radius: 999px; font-size: 12px; font-weight: 600; border: 1px solid var(--border); background: var(--panel); color: var(--muted); cursor: pointer; }
+    .pill.active, .pill:hover { border-color: var(--gold-2); color: var(--gold-2); background: rgba(245,158,11,0.14); }
+    .apk-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(290px, 1fr)); gap: 18px; margin-bottom: 32px; }
+    .apk-card { background: linear-gradient(165deg, rgba(18,29,54,0.9), rgba(9,15,28,0.96)); border: 1px solid rgba(255,255,255,0.09); border-radius: 18px; padding: 18px; display: flex; flex-direction: column; justify-content: space-between; gap: 14px; }
+    .apk-top { display: flex; gap: 12px; align-items: center; }
+    .apk-badge-icon { width: 52px; height: 52px; border-radius: 15px; background: linear-gradient(135deg, rgba(245,158,11,0.24), rgba(0,229,153,0.18)); border: 1px solid rgba(251,191,36,0.42); display: grid; place-items: center; font-size: 20px; font-weight: 900; color: var(--gold-2); flex-shrink: 0; }
+    .apk-name { font-size: 16px; font-weight: 800; }
+    .apk-sub { font-size: 12px; color: var(--muted); }
+    .apk-desc { font-size: 13px; color: #d3e0f7; }
+    .meta-row { display: flex; gap: 7px; flex-wrap: wrap; margin-bottom: 12px; }
+    .chip { font-size: 11px; padding: 3px 9px; border-radius: 7px; background: rgba(255,255,255,0.05); border: 1px solid rgba(255,255,255,0.08); color: var(--muted); }
+    .apk-foot { display: flex; align-items: center; justify-content: space-between; gap: 10px; padding-top: 12px; border-top: 1px solid rgba(255,255,255,0.08); }
+    .admin-shell { display: grid; grid-template-columns: 270px 1fr; gap: 18px; margin-top: 14px; }
+    @media (max-width: 920px) { .admin-shell { grid-template-columns: 1fr; } }
+    .admin-menu { display: flex; flex-direction: column; gap: 7px; }
+    .menu-tab { text-align: left; padding: 11px 13px; border-radius: 12px; border: 1px solid transparent; background: transparent; color: var(--muted); font-size: 13px; font-weight: 700; cursor: pointer; }
+    .menu-tab.active { background: linear-gradient(90deg, rgba(245,158,11,0.2), rgba(245,158,11,0.06)); border-color: rgba(251,191,36,0.5); color: var(--gold-2); }
+    .form-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 12px; margin-bottom: 14px; }
+    .field label { display: block; font-size: 12px; color: var(--muted); margin-bottom: 6px; font-weight: 600; }
+    .field input, .field select, .field textarea { width: 100%; }
+    .item-row { background: rgba(15,24,46,0.92); border: 1px solid var(--border); border-radius: 14px; padding: 14px; display: flex; align-items: center; justify-content: space-between; gap: 12px; flex-wrap: wrap; margin-bottom: 12px; }
+    .alert-box { margin-top: 12px; padding: 11px 14px; border-radius: 12px; font-size: 13px; font-weight: 600; }
+    .alert-ok { background: rgba(0,229,153,0.13); border: 1px solid rgba(0,229,153,0.4); color: var(--bull); }
+    .alert-warn { background: rgba(245,158,11,0.14); border: 1px solid rgba(251,191,36,0.45); color: var(--gold-2); }
+    .alert-err { background: rgba(255,77,109,0.15); border: 1px solid rgba(255,77,109,0.45); color: #ff94a8; }
     .hidden { display: none !important; }
-
-    footer {
-      border-top: 1px solid var(--border);
-      padding: 24px 18px;
-      text-align: center;
-      color: var(--muted);
-      font-size: 12px;
-      background: rgba(5, 8, 17, 0.85);
-    }
+    footer { border-top: 1px solid var(--border); padding: 24px 18px; text-align: center; color: var(--muted); font-size: 12px; background: rgba(5,8,17,0.85); }
   </style>
 </head>
 <body>
-  <!-- 3D Trading Chart & Perspective Grid Background -->
   <div class="bg-3d-stage" aria-hidden="true">
     <div class="orb orb-gold"></div>
     <div class="orb orb-bull"></div>
@@ -692,7 +122,6 @@
     <div class="perspective-grid"></div>
   </div>
 
-  <!-- Header -->
   <header class="topbar">
     <div class="topbar-inner">
       <div class="brand">
@@ -710,7 +139,7 @@
 
       <div class="nav-actions">
         <button id="navStoreBtn" type="button" class="btn">Store</button>
-        <button id="navSubmitBtn" type="button" class="btn">Submit APK</button>
+        <button id="navUploadBtn" type="button" class="btn">Upload your apk</button>
         <button id="navAdminBtn" type="button" class="btn btn-owner hidden">Owner Dashboard</button>
         <span id="activeUserPill" class="chip hidden"></span>
         <button id="loginTriggerBtn" type="button" class="btn btn-primary">Login</button>
@@ -719,7 +148,6 @@
   </header>
 
   <main class="container">
-    <!-- Announcement & Market Focus Strip -->
     <div class="ticker-strip">
       <span id="announcementBannerText">Welcome to Professor Fx Community — Verified Trading APKs, Journals & Risk Calculators.</span>
       <div class="ticker-pairs">
@@ -730,57 +158,37 @@
       </div>
     </div>
 
-    <div id="globalNotice" class="alert-box alert-warn hidden" style="margin-bottom:18px;"></div>
-
-    <!-- STORE VIEW -->
     <section id="storeSection">
       <div class="hero-3d">
         <div class="card-3d">
           <div class="hero-badge">3D SMART MONEY & TRADING APK HUB</div>
           <h1>Official Trading APKs & <span class="gold">Precision Tools</span></h1>
-          <p>
-            Clean, fast, and direct APK releases built for disciplined traders. Browse verified tools, submit a community APK, or sign in to manage releases.
-          </p>
+          <p>Clean, fast, and direct APK releases built for disciplined traders. Browse verified tools, upload your apk from the Owner Dashboard, or manage releases.</p>
           <div style="display:flex; gap:10px; flex-wrap:wrap;">
             <a href="#catalogWrap" class="btn btn-primary">Explore APKs</a>
-            <a href="#submitSection" class="btn">Submit APK</a>
+            <button id="heroUploadApkBtn" type="button" class="btn">Upload your apk</button>
             <button id="heroOwnerAccessBtn" type="button" class="btn btn-owner">Owner / Google Login</button>
           </div>
-
           <div class="stats-grid">
-            <div class="stat-tile">
-              <div id="statApkCount" class="stat-num gold">0</div>
-              <div class="stat-label">Published APKs</div>
-            </div>
-            <div class="stat-tile">
-              <div id="statDlCount" class="stat-num">0</div>
-              <div class="stat-label">Total Downloads</div>
-            </div>
-            <div class="stat-tile">
-              <div id="statMemberCount" class="stat-num gold">1</div>
-              <div class="stat-label">Registered Users</div>
-            </div>
+            <div class="stat-tile"><div id="statApkCount" class="stat-num gold">0</div><div class="stat-label">Published APKs</div></div>
+            <div class="stat-tile"><div id="statDlCount" class="stat-num">0</div><div class="stat-label">Total Downloads</div></div>
+            <div class="stat-tile"><div id="statMemberCount" class="stat-num gold">1</div><div class="stat-label">Registered Users</div></div>
           </div>
         </div>
 
         <div class="card-3d community-box">
           <h3>Founder & Community Hub</h3>
-          <p style="font-size:13px; color:var(--muted);">
-            Owner: <strong style="color:var(--text);">Mohd Bilal</strong> (<span id="ownerMailLabel">md.bilal7055@gmail.com</span>)
-          </p>
+          <p style="font-size:13px; color:var(--muted);">Owner: <strong style="color:var(--text);">Mohd Bilal</strong> (md.bilal7055@gmail.com)</p>
           <div id="communityLinksContainer" class="links-stack"></div>
         </div>
       </div>
 
-      <!-- Login & Owner Access Box -->
       <div id="accessSection" class="card-3d" style="margin-bottom:24px; border-color:rgba(251,191,36,0.38);">
         <div style="display:flex; align-items:center; justify-content:space-between; gap:10px; flex-wrap:wrap; margin-bottom:10px;">
           <h3 style="color:var(--gold-2); font-size:16px;">Account & Owner Login</h3>
           <span id="sessionBadge" class="chip">Status: Signed Out</span>
         </div>
-        <p style="font-size:13px; color:var(--muted); margin-bottom:14px;">
-          Sign in with Google or open the Owner Dashboard directly as <strong>md.bilal7055@gmail.com</strong>.
-        </p>
+        <p style="font-size:13px; color:var(--muted); margin-bottom:14px;">Sign in with Google or open the Owner Dashboard directly as <strong>md.bilal7055@gmail.com</strong>.</p>
         <div style="display:flex; gap:10px; flex-wrap:wrap;">
           <button id="btnGoogleSignIn" type="button" class="btn btn-primary">Google Sign-In</button>
           <button id="btnOwnerDirect" type="button" class="btn btn-owner">Open Owner Dashboard</button>
@@ -789,7 +197,6 @@
         <div id="authFeedback"></div>
       </div>
 
-      <!-- APK Catalog -->
       <div id="catalogWrap">
         <div class="toolbar">
           <input id="searchInput" type="search" class="input-ctrl search-box" placeholder="Search APKs by name, category, or description..." />
@@ -802,49 +209,8 @@
         <div id="categoryFilterBar" class="cat-pills"></div>
         <div id="apkCardsGrid" class="apk-grid"></div>
       </div>
-
-      <!-- Submit Community APK -->
-      <div id="submitSection" class="card-3d">
-        <h3 style="color:var(--gold-2); margin-bottom:12px;">Submit Community APK</h3>
-        <form id="communitySubmitForm">
-          <div class="form-grid">
-            <div class="field">
-              <label>APK Name *</label>
-              <input id="subApkName" class="input-ctrl" required placeholder="e.g. XAUUSD Lot Guard" />
-            </div>
-            <div class="field">
-              <label>Version *</label>
-              <input id="subApkVersion" class="input-ctrl" required placeholder="e.g. v1.0.0" />
-            </div>
-            <div class="field">
-              <label>Category *</label>
-              <select id="subApkCategory" class="select-ctrl">
-                <option value="ICT / SMC Tools">ICT / SMC Tools</option>
-                <option value="Risk & Calculators">Risk & Calculators</option>
-                <option value="Trading Journals">Trading Journals</option>
-                <option value="Market Utilities">Market Utilities</option>
-              </select>
-            </div>
-            <div class="field">
-              <label>File Size</label>
-              <input id="subApkSize" class="input-ctrl" placeholder="e.g. 14 MB" />
-            </div>
-          </div>
-          <div class="field" style="margin-bottom:12px;">
-            <label>APK Download Link *</label>
-            <input id="subApkUrl" type="url" class="input-ctrl" required placeholder="https://..." />
-          </div>
-          <div class="field" style="margin-bottom:14px;">
-            <label>Description *</label>
-            <textarea id="subApkDesc" rows="3" class="textarea-ctrl" required placeholder="Describe what this APK does..."></textarea>
-          </div>
-          <button type="submit" class="btn btn-primary">Submit for Review</button>
-          <div id="submitFeedback"></div>
-        </form>
-      </div>
     </section>
 
-    <!-- OWNER ADMIN DASHBOARD -->
     <section id="adminSection" class="hidden">
       <div class="card-3d" style="margin-bottom:16px; display:flex; align-items:center; justify-content:space-between; flex-wrap:wrap; gap:12px;">
         <div>
@@ -856,26 +222,21 @@
 
       <div class="admin-shell">
         <aside class="card-3d admin-menu">
-          <button type="button" class="menu-tab active" data-tab="upload">1. Direct APK Upload & Update</button>
+          <button type="button" class="menu-tab active" data-tab="upload">1. Upload your apk (Direct)</button>
           <button type="button" class="menu-tab" data-tab="published">2. Manage & Update APKs</button>
-          <button type="button" class="menu-tab" data-tab="submissions">3. Pending Submissions (<span id="pendingSubCount">0</span>)</button>
-          <button type="button" class="menu-tab" data-tab="branding">4. Logo, Links & Banner</button>
-          <button type="button" class="menu-tab" data-tab="overview">5. Stats & Cloud</button>
+          <button type="button" class="menu-tab" data-tab="branding">3. Logo, Links & Banner</button>
+          <button type="button" class="menu-tab" data-tab="overview">4. Stats & Cloud</button>
         </aside>
-
         <div id="adminPanelBody" class="card-3d"></div>
       </div>
     </section>
   </main>
 
-  <footer>
-    PROFESSOR FX COMMUNITY • Built by Mohd Bilal • Trading carries risk; trade with discipline.
-  </footer>
+  <footer>PROFESSOR FX COMMUNITY • Built by Mohd Bilal • Trading carries risk; trade with discipline.</footer>
 
   <script>
     (function () {
       const OWNER_EMAIL = "md.bilal7055@gmail.com";
-
       const FIREBASE_CFG = {
         apiKey: "AIzaSyBMz9ozm_QQ4UpHmsNPM0ExQUVo_WIBMi0",
         authDomain: "professor-fx-community-30.firebaseapp.com",
@@ -885,7 +246,6 @@
         appId: "1:377486297964:web:6f0e83e47c92307ef14149",
         measurementId: "G-1EKZCG9516"
       };
-
       const DEFAULT_CONFIG = {
         brandTitle: "PROFESSOR FX COMMUNITY",
         brandSubtitle: "Official APK Store & ICT / SMC Tools • Mohd Bilal",
@@ -897,73 +257,28 @@
           { label: "YouTube Channel", url: "https://youtube.com" }
         ]
       };
-
-      const KEYS = {
-        apks: "pfx_v9_apks",
-        submissions: "pfx_v9_submissions",
-        config: "pfx_v9_config",
-        users: "pfx_v9_users",
-        session: "pfx_v9_session"
-      };
-
+      const KEYS = { apks: "pfx_v9_apks", config: "pfx_v9_config", users: "pfx_v9_users", session: "pfx_v9_session" };
       const memStore = {};
-      function getItem(k) {
-        try { return window.localStorage.getItem(k); } catch (e) { return memStore[k] || null; }
-      }
-      function setItem(k, v) {
-        memStore[k] = v;
-        try { window.localStorage.setItem(k, v); } catch (e) {}
-      }
-      function removeItem(k) {
-        delete memStore[k];
-        try { window.localStorage.removeItem(k); } catch (e) {}
-      }
+      const getItem = (k) => { try { return window.localStorage.getItem(k); } catch (e) { return memStore[k] || null; } };
+      const setItem = (k, v) => { memStore[k] = v; try { window.localStorage.setItem(k, v); } catch (e) {} };
+      const removeItem = (k) => { delete memStore[k]; try { window.localStorage.removeItem(k); } catch (e) {} };
+      const loadJson = (k, fb) => { try { const r = getItem(k); return r ? JSON.parse(r) : JSON.parse(JSON.stringify(fb)); } catch (e) { return JSON.parse(JSON.stringify(fb)); } };
+      const saveJson = (k, v) => setItem(k, JSON.stringify(v));
 
-      function loadJson(k, fallback) {
-        try {
-          const raw = getItem(k);
-          return raw ? JSON.parse(raw) : JSON.parse(JSON.stringify(fallback));
-        } catch (e) {
-          return JSON.parse(JSON.stringify(fallback));
-        }
-      }
-
-      function saveJson(k, val) {
-        setItem(k, JSON.stringify(val));
-      }
-
-      let db = null;
-      let auth = null;
-      let fbReady = false;
-      let activeCategory = "All";
-      let activeTab = "upload";
+      let db = null, auth = null, fbReady = false, activeCategory = "All", activeTab = "upload";
       let firebaseUser = null;
       let localUser = loadJson(KEYS.session, null);
-
       let state = {
         apks: loadJson(KEYS.apks, []),
-        submissions: loadJson(KEYS.submissions, []),
         config: Object.assign({}, DEFAULT_CONFIG, loadJson(KEYS.config, DEFAULT_CONFIG)),
         users: loadJson(KEYS.users, [{ email: OWNER_EMAIL, name: "Mohd Bilal", role: "owner" }])
       };
 
-      function getCurrentUser() {
-        return firebaseUser || localUser;
-      }
+      const getCurrentUser = () => firebaseUser || localUser;
+      const isOwner = (u) => Boolean(u && u.email && String(u.email).trim().toLowerCase() === OWNER_EMAIL.toLowerCase());
 
-      function isOwner(user) {
-        return Boolean(user && user.email && String(user.email).trim().toLowerCase() === OWNER_EMAIL.toLowerCase());
-      }
-
-      function showBanner(msg, type) {
-        const el = document.getElementById("globalNotice");
-        if (!el) return;
-        el.textContent = msg;
-        el.className = "alert-box " + (type === "err" ? "alert-err" : "alert-warn");
-        el.classList.remove("hidden");
-      }
-
-      function openOwnerDashboard() {
+      function openOwnerDashboard(targetTab) {
+        if (targetTab) activeTab = targetTab;
         localUser = { email: OWNER_EMAIL, displayName: "Mohd Bilal", role: "owner" };
         saveJson(KEYS.session, localUser);
         syncAuthBar();
@@ -981,9 +296,7 @@
       }
 
       async function signOutUser() {
-        if (auth && firebaseUser) {
-          try { await auth.signOut(); } catch (e) {}
-        }
+        if (auth && firebaseUser) { try { await auth.signOut(); } catch (e) {} }
         firebaseUser = null;
         localUser = null;
         removeItem(KEYS.session);
@@ -993,21 +306,9 @@
       }
 
       function ensureFirebaseSdk(done) {
-        if (window.firebase && window.firebase.auth && window.firebase.firestore) {
-          done(true);
-          return;
-        }
-        if (document.getElementById("fb-sdk-app")) {
-          setTimeout(() => done(Boolean(window.firebase && window.firebase.auth)), 600);
-          return;
-        }
-        const addScript = (src, cb) => {
-          const s = document.createElement("script");
-          s.src = src;
-          s.onload = cb;
-          s.onerror = () => done(false);
-          document.head.appendChild(s);
-        };
+        if (window.firebase && window.firebase.auth && window.firebase.firestore) { done(true); return; }
+        if (document.getElementById("fb-sdk-app")) { setTimeout(() => done(Boolean(window.firebase && window.firebase.auth)), 600); return; }
+        const addScript = (src, cb) => { const s = document.createElement("script"); s.src = src; s.onload = cb; s.onerror = () => done(false); document.head.appendChild(s); };
         const appScript = document.createElement("script");
         appScript.id = "fb-sdk-app";
         appScript.src = "https://www.gstatic.com/firebasejs/10.12.2/firebase-app-compat.js";
@@ -1027,25 +328,18 @@
         const box = document.getElementById("authFeedback");
         ensureFirebaseSdk(async (ok) => {
           if (!ok || !auth) {
-            if (box) box.innerHTML = `<div class="alert-box alert-err">Google Auth SDK not ready. Use <strong>Open Owner Dashboard</strong> for instant access.</div>`;
+            if (box) box.innerHTML = `<div class="alert-box alert-err">Google Auth SDK loading failed. Use <strong>Open Owner Dashboard</strong>.</div>`;
             return;
           }
           const provider = new window.firebase.auth.GoogleAuthProvider();
           try {
             const res = await auth.signInWithPopup(provider);
-            if (res && res.user && isOwner(res.user)) {
-              openOwnerDashboard();
-            }
+            if (res && res.user && isOwner(res.user)) openOwnerDashboard("upload");
           } catch (err) {
             if (err && (err.code === "auth/popup-blocked" || err.code === "auth/operation-not-supported-in-this-environment")) {
-              try {
-                await auth.signInWithRedirect(provider);
-                return;
-              } catch (e2) {}
+              try { await auth.signInWithRedirect(provider); return; } catch (e2) {}
             }
-            if (box) {
-              box.innerHTML = `<div class="alert-box alert-err">Google Sign-In (${esc(err.code || "error")}): ${esc(err.message)}. You can also click <strong>Open Owner Dashboard</strong>.</div>`;
-            }
+            if (box) box.innerHTML = `<div class="alert-box alert-err">Google Sign-In (${esc(err.code || "error")}): ${esc(err.message)}</div>`;
           }
         });
       }
@@ -1059,69 +353,41 @@
         const sessionBadge = document.getElementById("sessionBadge");
 
         if (u) {
-          if (loginBtn) {
-            loginBtn.textContent = "Sign Out";
-            loginBtn.classList.remove("btn-primary");
-            loginBtn.classList.add("btn-danger");
-          }
-          if (signOutBtn) signOutBtn.classList.remove("hidden");
-          if (userPill) {
-            userPill.textContent = u.email;
-            userPill.classList.remove("hidden");
-          }
-          if (sessionBadge) sessionBadge.textContent = "Signed In: " + u.email;
-          if (navAdminBtn) {
-            navAdminBtn.classList.toggle("hidden", !isOwner(u));
-          }
+          loginBtn.textContent = "Sign Out";
+          loginBtn.classList.remove("btn-primary");
+          loginBtn.classList.add("btn-danger");
+          signOutBtn.classList.remove("hidden");
+          userPill.textContent = u.email;
+          userPill.classList.remove("hidden");
+          sessionBadge.textContent = "Signed In: " + u.email;
+          navAdminBtn.classList.toggle("hidden", !isOwner(u));
         } else {
-          if (loginBtn) {
-            loginBtn.textContent = "Login";
-            loginBtn.classList.add("btn-primary");
-            loginBtn.classList.remove("btn-danger");
-          }
-          if (signOutBtn) signOutBtn.classList.add("hidden");
-          if (userPill) userPill.classList.add("hidden");
-          if (sessionBadge) sessionBadge.textContent = "Status: Signed Out";
-          if (navAdminBtn) navAdminBtn.classList.add("hidden");
+          loginBtn.textContent = "Login";
+          loginBtn.classList.add("btn-primary");
+          loginBtn.classList.remove("btn-danger");
+          signOutBtn.classList.add("hidden");
+          userPill.classList.add("hidden");
+          sessionBadge.textContent = "Status: Signed Out";
+          navAdminBtn.classList.add("hidden");
         }
       }
 
       function applyBranding() {
         const cfg = state.config || DEFAULT_CONFIG;
-        const titleEl = document.getElementById("brandTitleText");
-        const subEl = document.getElementById("brandSubtitleText");
+        document.getElementById("brandTitleText").textContent = cfg.brandTitle || DEFAULT_CONFIG.brandTitle;
+        document.getElementById("brandSubtitleText").textContent = cfg.brandSubtitle || DEFAULT_CONFIG.brandSubtitle;
+        document.getElementById("announcementBannerText").textContent = cfg.announcement || DEFAULT_CONFIG.announcement;
         const logoEl = document.getElementById("headerBrandLogo");
-        const annEl = document.getElementById("announcementBannerText");
-        const linksEl = document.getElementById("communityLinksContainer");
-
-        if (titleEl) titleEl.textContent = cfg.brandTitle || DEFAULT_CONFIG.brandTitle;
-        if (subEl) subEl.textContent = cfg.brandSubtitle || DEFAULT_CONFIG.brandSubtitle;
-        if (annEl) annEl.textContent = cfg.announcement || DEFAULT_CONFIG.announcement;
-        if (logoEl && cfg.logoUrl) {
-          logoEl.src = cfg.logoUrl;
-          logoEl.style.display = "block";
-        }
-        if (linksEl) {
-          const list = Array.isArray(cfg.links) && cfg.links.length ? cfg.links : DEFAULT_CONFIG.links;
-          linksEl.innerHTML = list.map((item) => `
-            <a href="${escAttr(item.url)}" target="_blank" rel="noopener noreferrer" class="btn" style="justify-content:flex-start;">
-              🔗 ${esc(item.label)}
-            </a>
-          `).join("");
-        }
+        if (logoEl && cfg.logoUrl) { logoEl.src = cfg.logoUrl; logoEl.style.display = "block"; }
+        const list = Array.isArray(cfg.links) && cfg.links.length ? cfg.links : DEFAULT_CONFIG.links;
+        document.getElementById("communityLinksContainer").innerHTML = list.map((item) => `<a href="${escAttr(item.url)}" target="_blank" rel="noopener noreferrer" class="btn" style="justify-content:flex-start;">🔗 ${esc(item.label)}</a>`).join("");
       }
 
       function renderStats() {
         const totalDl = state.apks.reduce((acc, item) => acc + (Number(item.downloads) || 0), 0);
-        const aEl = document.getElementById("statApkCount");
-        const dEl = document.getElementById("statDlCount");
-        const mEl = document.getElementById("statMemberCount");
-        const pEl = document.getElementById("pendingSubCount");
-
-        if (aEl) aEl.textContent = String(state.apks.length);
-        if (dEl) dEl.textContent = totalDl.toLocaleString();
-        if (mEl) mEl.textContent = String(Math.max(state.users.length, 1));
-        if (pEl) pEl.textContent = String(state.submissions.length);
+        document.getElementById("statApkCount").textContent = String(state.apks.length);
+        document.getElementById("statDlCount").textContent = totalDl.toLocaleString();
+        document.getElementById("statMemberCount").textContent = String(Math.max(state.users.length, 1));
       }
 
       function renderStoreGrid() {
@@ -1131,23 +397,12 @@
         const gridBox = document.getElementById("apkCardsGrid");
 
         const cats = ["All", ...new Set(state.apks.map((a) => a.category).filter(Boolean))];
-        pillsBox.innerHTML = cats.map((c) => `
-          <button type="button" class="pill ${activeCategory === c ? "active" : ""}" data-cat="${escAttr(c)}">${esc(c)}</button>
-        `).join("");
-
-        pillsBox.querySelectorAll(".pill").forEach((b) => {
-          b.addEventListener("click", () => {
-            activeCategory = b.getAttribute("data-cat") || "All";
-            renderStoreGrid();
-          });
-        });
+        pillsBox.innerHTML = cats.map((c) => `<button type="button" class="pill ${activeCategory === c ? "active" : ""}" data-cat="${escAttr(c)}">${esc(c)}</button>`).join("");
+        pillsBox.querySelectorAll(".pill").forEach((b) => b.addEventListener("click", () => { activeCategory = b.getAttribute("data-cat") || "All"; renderStoreGrid(); }));
 
         const filtered = state.apks.filter((a) => {
           const catOk = activeCategory === "All" || a.category === activeCategory;
-          const qOk = !searchVal ||
-            (a.name || "").toLowerCase().includes(searchVal) ||
-            (a.category || "").toLowerCase().includes(searchVal) ||
-            (a.description || "").toLowerCase().includes(searchVal);
+          const qOk = !searchVal || (a.name || "").toLowerCase().includes(searchVal) || (a.category || "").toLowerCase().includes(searchVal) || (a.description || "").toLowerCase().includes(searchVal);
           return catOk && qOk;
         });
 
@@ -1156,41 +411,16 @@
         else if (sortVal === "name") filtered.sort((a, b) => (a.name || "").localeCompare(b.name || ""));
 
         if (!filtered.length) {
-          gridBox.innerHTML = `<div class="card-3d"><p style="color:var(--muted);">No APKs published yet. Open Owner Dashboard to upload your first APK.</p></div>`;
+          gridBox.innerHTML = `<div class="card-3d"><p style="color:var(--muted);">No APKs published yet. Click <strong>Upload your apk</strong> to publish your first APK.</p></div>`;
           return;
         }
 
         gridBox.innerHTML = filtered.map((apk) => {
           const letter = (apk.name || "A").charAt(0).toUpperCase();
-          return `
-            <article class="apk-card">
-              <div>
-                <div class="apk-top">
-                  <div class="apk-badge-icon">${esc(letter)}</div>
-                  <div>
-                    <div class="apk-name">${esc(apk.name)}</div>
-                    <div class="apk-sub">${esc(apk.version || "v1.0")} • ${esc(apk.size || "APK File")}</div>
-                  </div>
-                </div>
-                <p class="apk-desc" style="margin-top:12px;">${esc(apk.description || "")}</p>
-              </div>
-              <div>
-                <div class="meta-row">
-                  <span class="chip">${esc(apk.category || "Trading Tool")}</span>
-                  <span class="chip">📥 ${(Number(apk.downloads) || 0).toLocaleString()}</span>
-                </div>
-                <div class="apk-foot">
-                  <span class="apk-sub">Direct Release</span>
-                  <button type="button" class="btn btn-primary" data-dl-id="${escAttr(apk.id)}">Download APK</button>
-                </div>
-              </div>
-            </article>
-          `;
+          return `<article class="apk-card"><div><div class="apk-top"><div class="apk-badge-icon">${esc(letter)}</div><div><div class="apk-name">${esc(apk.name)}</div><div class="apk-sub">${esc(apk.version || "v1.0")} • ${esc(apk.size || "APK File")}</div></div></div><p class="apk-desc" style="margin-top:12px;">${esc(apk.description || "")}</p></div><div><div class="meta-row"><span class="chip">${esc(apk.category || "Trading Tool")}</span><span class="chip">📥 ${(Number(apk.downloads) || 0).toLocaleString()}</span></div><div class="apk-foot"><span class="apk-sub">Direct Release</span><button type="button" class="btn btn-primary" data-dl-id="${escAttr(apk.id)}">Download APK</button></div></div></article>`;
         }).join("");
 
-        gridBox.querySelectorAll("button[data-dl-id]").forEach((btn) => {
-          btn.addEventListener("click", () => handleDownload(btn.getAttribute("data-dl-id")));
-        });
+        gridBox.querySelectorAll("button[data-dl-id]").forEach((btn) => btn.addEventListener("click", () => handleDownload(btn.getAttribute("data-dl-id"))));
       }
 
       async function handleDownload(id) {
@@ -1200,11 +430,7 @@
         saveJson(KEYS.apks, state.apks);
         renderStats();
         renderStoreGrid();
-
-        if (db) {
-          try { await db.collection("apks").doc(apk.id).set({ downloads: apk.downloads }, { merge: true }); } catch (e) {}
-        }
-
+        if (db) { try { await db.collection("apks").doc(apk.id).set({ downloads: apk.downloads }, { merge: true }); } catch (e) {} }
         if (apk.fileDataUrl) {
           const link = document.createElement("a");
           link.href = apk.fileDataUrl;
@@ -1217,184 +443,30 @@
         }
       }
 
-      async function handleCommunitySubmit(e) {
-        e.preventDefault();
-        const fb = document.getElementById("submitFeedback");
-        const entry = {
-          id: "sub-" + Date.now(),
-          name: document.getElementById("subApkName").value.trim(),
-          version: document.getElementById("subApkVersion").value.trim(),
-          category: document.getElementById("subApkCategory").value,
-          size: document.getElementById("subApkSize").value.trim() || "APK",
-          downloadUrl: document.getElementById("subApkUrl").value.trim(),
-          description: document.getElementById("subApkDesc").value.trim(),
-          submittedBy: (getCurrentUser() && getCurrentUser().email) || "member",
-          createdAt: Date.now()
-        };
-        state.submissions.unshift(entry);
-        saveJson(KEYS.submissions, state.submissions);
-        if (db) {
-          try { await db.collection("submissions").doc(entry.id).set(entry); } catch (err) {}
-        }
-        e.target.reset();
-        renderStats();
-        if (fb) fb.innerHTML = `<div class="alert-box alert-ok">APK sent for review!</div>`;
-      }
-
       function renderAdminPanel() {
         if (!isOwner(getCurrentUser())) return;
         const body = document.getElementById("adminPanelBody");
-        if (!body) return;
-
-        document.querySelectorAll(".menu-tab").forEach((t) => {
-          t.classList.toggle("active", t.getAttribute("data-tab") === activeTab);
-        });
+        document.querySelectorAll(".menu-tab").forEach((t) => t.classList.toggle("active", t.getAttribute("data-tab") === activeTab));
 
         if (activeTab === "upload") {
-          body.innerHTML = `
-            <h3 style="color:var(--gold-2); margin-bottom:14px;">Direct APK Upload & Update</h3>
-            <form id="directUploadForm">
-              <div class="form-grid">
-                <div class="field">
-                  <label>APK Name *</label>
-                  <input id="upApkName" class="input-ctrl" required placeholder="e.g. Professor Fx Scanner" />
-                </div>
-                <div class="field">
-                  <label>Version *</label>
-                  <input id="upApkVer" class="input-ctrl" required placeholder="e.g. v1.0.0" />
-                </div>
-                <div class="field">
-                  <label>Category *</label>
-                  <select id="upApkCat" class="select-ctrl">
-                    <option value="ICT / SMC Tools">ICT / SMC Tools</option>
-                    <option value="Risk & Calculators">Risk & Calculators</option>
-                    <option value="Trading Journals">Trading Journals</option>
-                    <option value="Market Utilities">Market Utilities</option>
-                  </select>
-                </div>
-                <div class="field">
-                  <label>Direct APK File (.apk) *</label>
-                  <input id="upApkFile" type="file" accept=".apk,application/vnd.android.package-archive,*/*" class="input-ctrl" required />
-                </div>
-              </div>
-              <div class="field" style="margin-bottom:14px;">
-                <label>Description *</label>
-                <textarea id="upApkDesc" rows="3" class="textarea-ctrl" required placeholder="What is new in this APK..."></textarea>
-              </div>
-              <button type="submit" class="btn btn-primary">Upload & Publish APK</button>
-              <div id="adminMsg"></div>
-            </form>
-          `;
+          body.innerHTML = `<h3 style="color:var(--gold-2); margin-bottom:14px;">Upload your apk (Direct File Upload)</h3><form id="directUploadForm"><div class="form-grid"><div class="field"><label>APK Name *</label><input id="upApkName" class="input-ctrl" required placeholder="e.g. Professor Fx Scanner" /></div><div class="field"><label>Version *</label><input id="upApkVer" class="input-ctrl" required placeholder="e.g. v1.0.0" /></div><div class="field"><label>Category *</label><select id="upApkCat" class="select-ctrl"><option value="ICT / SMC Tools">ICT / SMC Tools</option><option value="Risk & Calculators">Risk & Calculators</option><option value="Trading Journals">Trading Journals</option><option value="Market Utilities">Market Utilities</option></select></div><div class="field"><label>Direct APK File (.apk) *</label><input id="upApkFile" type="file" accept=".apk,application/vnd.android.package-archive,*/*" class="input-ctrl" required /></div></div><div class="field" style="margin-bottom:14px;"><label>Description *</label><textarea id="upApkDesc" rows="3" class="textarea-ctrl" required placeholder="What is new in this APK..."></textarea></div><button type="submit" class="btn btn-primary">Upload your apk</button><div id="adminMsg"></div></form>`;
           document.getElementById("directUploadForm").addEventListener("submit", handleDirectApkUpload);
         } else if (activeTab === "published") {
           if (!state.apks.length) {
             body.innerHTML = `<h3 style="color:var(--gold-2);">Manage & Update APKs</h3><p style="color:var(--muted); margin-top:8px;">No APKs uploaded yet.</p>`;
             return;
           }
-          body.innerHTML = `<h3 style="color:var(--gold-2); margin-bottom:14px;">Manage & Update Published APKs (${state.apks.length})</h3>` +
-            state.apks.map((apk) => `
-              <div class="item-row">
-                <div style="flex:1; min-width:220px;">
-                  <strong>${esc(apk.name)}</strong> <span class="chip">${esc(apk.version)}</span>
-                  <div class="apk-sub">${esc(apk.category)} • ${esc(apk.size || "")} • 📥 ${Number(apk.downloads) || 0}</div>
-                  <div class="apk-sub">${esc(apk.description || "")}</div>
-                </div>
-                <div style="display:flex; gap:8px; flex-wrap:wrap;">
-                  <button type="button" class="btn btn-owner" data-upd-id="${escAttr(apk.id)}">Update APK</button>
-                  <button type="button" class="btn btn-danger" data-rm-id="${escAttr(apk.id)}">Delete</button>
-                </div>
-              </div>
-            `).join("") + `<div id="updateApkEditor"></div>`;
-
-          body.querySelectorAll("button[data-upd-id]").forEach((btn) => {
-            btn.addEventListener("click", () => openApkUpdateEditor(btn.getAttribute("data-upd-id")));
-          });
-          body.querySelectorAll("button[data-rm-id]").forEach((btn) => {
-            btn.addEventListener("click", () => removeApk(btn.getAttribute("data-rm-id")));
-          });
-        } else if (activeTab === "submissions") {
-          if (!state.submissions.length) {
-            body.innerHTML = `<h3 style="color:var(--gold-2);">Pending Submissions</h3><p style="color:var(--muted); margin-top:8px;">No pending submissions.</p>`;
-            return;
-          }
-          body.innerHTML = `<h3 style="color:var(--gold-2); margin-bottom:14px;">Pending Submissions</h3>` +
-            state.submissions.map((s) => `
-              <div class="item-row">
-                <div>
-                  <strong>${esc(s.name)}</strong> <span class="chip">${esc(s.version)}</span>
-                  <div class="apk-sub">${esc(s.category)} • ${esc(s.description)}</div>
-                </div>
-                <div style="display:flex; gap:8px;">
-                  <button type="button" class="btn btn-primary" data-pub-sub="${escAttr(s.id)}">Publish</button>
-                  <button type="button" class="btn btn-danger" data-del-sub="${escAttr(s.id)}">Remove</button>
-                </div>
-              </div>
-            `).join("");
-          body.querySelectorAll("button[data-pub-sub]").forEach((btn) => {
-            btn.addEventListener("click", () => publishSubmission(btn.getAttribute("data-pub-sub")));
-          });
-          body.querySelectorAll("button[data-del-sub]").forEach((btn) => {
-            btn.addEventListener("click", () => removeSubmission(btn.getAttribute("data-del-sub")));
-          });
+          body.innerHTML = `<h3 style="color:var(--gold-2); margin-bottom:14px;">Manage & Update Published APKs (${state.apks.length})</h3>` + state.apks.map((apk) => `<div class="item-row"><div style="flex:1; min-width:220px;"><strong>${esc(apk.name)}</strong> <span class="chip">${esc(apk.version)}</span><div class="apk-sub">${esc(apk.category)} • ${esc(apk.size || "")} • 📥 ${Number(apk.downloads) || 0}</div><div class="apk-sub">${esc(apk.description || "")}</div></div><div style="display:flex; gap:8px; flex-wrap:wrap;"><button type="button" class="btn btn-owner" data-upd-id="${escAttr(apk.id)}">Update APK</button><button type="button" class="btn btn-danger" data-rm-id="${escAttr(apk.id)}">Delete</button></div></div>`).join("") + `<div id="updateApkEditor"></div>`;
+          body.querySelectorAll("button[data-upd-id]").forEach((btn) => btn.addEventListener("click", () => openApkUpdateEditor(btn.getAttribute("data-upd-id"))));
+          body.querySelectorAll("button[data-rm-id]").forEach((btn) => btn.addEventListener("click", () => removeApk(btn.getAttribute("data-rm-id"))));
         } else if (activeTab === "branding") {
           const linksStr = (state.config.links || []).map((l) => `${l.label} | ${l.url}`).join("
 ");
-          body.innerHTML = `
-            <h3 style="color:var(--gold-2); margin-bottom:14px;">Edit Logo, Links & Banner</h3>
-            <form id="brandingEditForm">
-              <div class="form-grid">
-                <div class="field">
-                  <label>Brand Title</label>
-                  <input id="cfgBrandTitle" class="input-ctrl" value="${escAttr(state.config.brandTitle || "")}" />
-                </div>
-                <div class="field">
-                  <label>Subtitle</label>
-                  <input id="cfgBrandSub" class="input-ctrl" value="${escAttr(state.config.brandSubtitle || "")}" />
-                </div>
-                <div class="field">
-                  <label>Logo Image URL or File Path (e.g. 39975.jpg)</label>
-                  <input id="cfgLogoUrl" class="input-ctrl" value="${escAttr(state.config.logoUrl || "")}" />
-                </div>
-                <div class="field">
-                  <label>Or Upload New Logo File</label>
-                  <input id="cfgLogoFile" type="file" accept="image/*" class="input-ctrl" />
-                </div>
-              </div>
-              <div class="field" style="margin-bottom:12px;">
-                <label>Top Announcement</label>
-                <input id="cfgAnn" class="input-ctrl" value="${escAttr(state.config.announcement || "")}" />
-              </div>
-              <div class="field" style="margin-bottom:14px;">
-                <label>Community Links (one per line: Name | URL)</label>
-                <textarea id="cfgLinksText" rows="4" class="textarea-ctrl">${esc(linksStr)}</textarea>
-              </div>
-              <button type="submit" class="btn btn-primary">Save Changes</button>
-              <div id="adminMsg"></div>
-            </form>
-          `;
+          body.innerHTML = `<h3 style="color:var(--gold-2); margin-bottom:14px;">Edit Logo, Links & Banner</h3><form id="brandingEditForm"><div class="form-grid"><div class="field"><label>Brand Title</label><input id="cfgBrandTitle" class="input-ctrl" value="${escAttr(state.config.brandTitle || "")}" /></div><div class="field"><label>Subtitle</label><input id="cfgBrandSub" class="input-ctrl" value="${escAttr(state.config.brandSubtitle || "")}" /></div><div class="field"><label>Logo Image URL or File Path (e.g. 39975.jpg)</label><input id="cfgLogoUrl" class="input-ctrl" value="${escAttr(state.config.logoUrl || "")}" /></div><div class="field"><label>Or Upload New Logo File</label><input id="cfgLogoFile" type="file" accept="image/*" class="input-ctrl" /></div></div><div class="field" style="margin-bottom:12px;"><label>Top Announcement</label><input id="cfgAnn" class="input-ctrl" value="${escAttr(state.config.announcement || "")}" /></div><div class="field" style="margin-bottom:14px;"><label>Community Links (one per line: Name | URL)</label><textarea id="cfgLinksText" rows="4" class="textarea-ctrl">${esc(linksStr)}</textarea></div><button type="submit" class="btn btn-primary">Save Changes</button><div id="adminMsg"></div></form>`;
           document.getElementById("brandingEditForm").addEventListener("submit", handleSaveBranding);
         } else if (activeTab === "overview") {
           const totalDl = state.apks.reduce((sum, a) => sum + (Number(a.downloads) || 0), 0);
-          body.innerHTML = `
-            <h3 style="color:var(--gold-2); margin-bottom:14px;">Stats & Cloud Status</h3>
-            <div class="stats-grid">
-              <div class="stat-tile">
-                <div class="stat-num gold">${state.apks.length}</div>
-                <div class="stat-label">Published APKs</div>
-              </div>
-              <div class="stat-tile">
-                <div class="stat-num">${totalDl.toLocaleString()}</div>
-                <div class="stat-label">Total Downloads</div>
-              </div>
-              <div class="stat-tile">
-                <div class="stat-num gold">${state.submissions.length}</div>
-                <div class="stat-label">Submissions</div>
-              </div>
-            </div>
-            <p style="font-size:13px; color:var(--muted); margin-top:16px;">
-              Firebase Project: <strong>${esc(FIREBASE_CFG.projectId)}</strong> • Authorized Owner: <strong>${esc(OWNER_EMAIL)}</strong>
-            </p>
-          `;
+          body.innerHTML = `<h3 style="color:var(--gold-2); margin-bottom:14px;">Stats & Cloud Status</h3><div class="stats-grid"><div class="stat-tile"><div class="stat-num gold">${state.apks.length}</div><div class="stat-label">Published APKs</div></div><div class="stat-tile"><div class="stat-num">${totalDl.toLocaleString()}</div><div class="stat-label">Total Downloads</div></div><div class="stat-tile"><div class="stat-num gold">${Math.max(state.users.length, 1)}</div><div class="stat-label">Registered Users</div></div></div><p style="font-size:13px; color:var(--muted); margin-top:16px;">Firebase Project: <strong>${esc(FIREBASE_CFG.projectId)}</strong> • Authorized Owner: <strong>${esc(OWNER_EMAIL)}</strong></p>`;
         }
       }
 
@@ -1416,18 +488,10 @@
       async function handleDirectApkUpload(e) {
         e.preventDefault();
         const msg = document.getElementById("adminMsg");
-        const fileInput = document.getElementById("upApkFile");
-        const file = fileInput && fileInput.files && fileInput.files[0];
+        const file = document.getElementById("upApkFile").files[0];
         if (!file) return;
-
         let fileDataUrl = "";
-        try {
-          fileDataUrl = await readFileAsDataUrl(file);
-        } catch (err) {
-          if (msg) msg.innerHTML = `<div class="alert-box alert-err">Could not read APK file.</div>`;
-          return;
-        }
-
+        try { fileDataUrl = await readFileAsDataUrl(file); } catch (err) { msg.innerHTML = `<div class="alert-box alert-err">Could not read APK file.</div>`; return; }
         const apkObj = {
           id: "apk-" + Date.now(),
           name: document.getElementById("upApkName").value.trim(),
@@ -1441,124 +505,38 @@
           createdAt: Date.now(),
           updatedAt: Date.now()
         };
-
         state.apks.unshift(apkObj);
         saveJson(KEYS.apks, state.apks);
-        if (db && apkObj.fileDataUrl.length < 750000) {
-          try { await db.collection("apks").doc(apkObj.id).set(apkObj); } catch (err) {}
-        }
-
+        if (db && apkObj.fileDataUrl.length < 750000) { try { await db.collection("apks").doc(apkObj.id).set(apkObj); } catch (err) {} }
         e.target.reset();
         renderAll();
-        if (msg) msg.innerHTML = `<div class="alert-box alert-ok">APK "${esc(apkObj.name)}" uploaded & published!</div>`;
+        msg.innerHTML = `<div class="alert-box alert-ok">APK "${esc(apkObj.name)}" uploaded & published!</div>`;
       }
 
       function openApkUpdateEditor(apkId) {
         const apk = state.apks.find((a) => a.id === apkId);
         const editor = document.getElementById("updateApkEditor");
         if (!apk || !editor) return;
-
-        editor.innerHTML = `
-          <div class="card-3d" style="margin-top:16px; border-color:rgba(0,229,153,0.4);">
-            <h4 style="color:var(--bull); margin-bottom:12px;">Update APK: ${esc(apk.name)}</h4>
-            <form id="apkUpdateForm">
-              <div class="form-grid">
-                <div class="field">
-                  <label>New Version *</label>
-                  <input id="updVer" class="input-ctrl" required value="${escAttr(apk.version || "")}" />
-                </div>
-                <div class="field">
-                  <label>Category *</label>
-                  <select id="updCat" class="select-ctrl">
-                    <option value="ICT / SMC Tools" ${apk.category === "ICT / SMC Tools" ? "selected" : ""}>ICT / SMC Tools</option>
-                    <option value="Risk & Calculators" ${apk.category === "Risk & Calculators" ? "selected" : ""}>Risk & Calculators</option>
-                    <option value="Trading Journals" ${apk.category === "Trading Journals" ? "selected" : ""}>Trading Journals</option>
-                    <option value="Market Utilities" ${apk.category === "Market Utilities" ? "selected" : ""}>Market Utilities</option>
-                  </select>
-                </div>
-                <div class="field">
-                  <label>Replace APK File (optional)</label>
-                  <input id="updFile" type="file" accept=".apk,application/vnd.android.package-archive,*/*" class="input-ctrl" />
-                </div>
-              </div>
-              <div class="field" style="margin-bottom:12px;">
-                <label>Updated Description *</label>
-                <textarea id="updDesc" rows="2" class="textarea-ctrl" required>${esc(apk.description || "")}</textarea>
-              </div>
-              <button type="submit" class="btn btn-primary">Save APK Update</button>
-              <div id="updMsg"></div>
-            </form>
-          </div>
-        `;
-
+        editor.innerHTML = `<div class="card-3d" style="margin-top:16px; border-color:rgba(0,229,153,0.4);"><h4 style="color:var(--bull); margin-bottom:12px;">Update APK: ${esc(apk.name)}</h4><form id="apkUpdateForm"><div class="form-grid"><div class="field"><label>New Version *</label><input id="updVer" class="input-ctrl" required value="${escAttr(apk.version || "")}" /></div><div class="field"><label>Category *</label><select id="updCat" class="select-ctrl"><option value="ICT / SMC Tools" ${apk.category === "ICT / SMC Tools" ? "selected" : ""}>ICT / SMC Tools</option><option value="Risk & Calculators" ${apk.category === "Risk & Calculators" ? "selected" : ""}>Risk & Calculators</option><option value="Trading Journals" ${apk.category === "Trading Journals" ? "selected" : ""}>Trading Journals</option><option value="Market Utilities" ${apk.category === "Market Utilities" ? "selected" : ""}>Market Utilities</option></select></div><div class="field"><label>Replace APK File (optional)</label><input id="updFile" type="file" accept=".apk,application/vnd.android.package-archive,*/*" class="input-ctrl" /></div></div><div class="field" style="margin-bottom:12px;"><label>Updated Description *</label><textarea id="updDesc" rows="2" class="textarea-ctrl" required>${esc(apk.description || "")}</textarea></div><button type="submit" class="btn btn-primary">Save APK Update</button><div id="updMsg"></div></form></div>`;
         document.getElementById("apkUpdateForm").addEventListener("submit", async (ev) => {
           ev.preventDefault();
           apk.version = document.getElementById("updVer").value.trim();
           apk.category = document.getElementById("updCat").value;
           apk.description = document.getElementById("updDesc").value.trim();
           apk.updatedAt = Date.now();
-
           const newFile = document.getElementById("updFile").files[0];
-          if (newFile) {
-            apk.fileDataUrl = await readFileAsDataUrl(newFile);
-            apk.fileName = newFile.name;
-            apk.size = formatBytes(newFile.size);
-          }
-
+          if (newFile) { apk.fileDataUrl = await readFileAsDataUrl(newFile); apk.fileName = newFile.name; apk.size = formatBytes(newFile.size); }
           saveJson(KEYS.apks, state.apks);
-          if (db && (!apk.fileDataUrl || apk.fileDataUrl.length < 750000)) {
-            try { await db.collection("apks").doc(apk.id).set(apk, { merge: true }); } catch (err) {}
-          }
+          if (db && (!apk.fileDataUrl || apk.fileDataUrl.length < 750000)) { try { await db.collection("apks").doc(apk.id).set(apk, { merge: true }); } catch (err) {} }
           renderAll();
-          const m = document.getElementById("updMsg");
-          if (m) m.innerHTML = `<div class="alert-box alert-ok">APK updated to ${esc(apk.version)}!</div>`;
+          document.getElementById("updMsg").innerHTML = `<div class="alert-box alert-ok">APK updated to ${esc(apk.version)}!</div>`;
         });
       }
 
       async function removeApk(id) {
         state.apks = state.apks.filter((a) => a.id !== id);
         saveJson(KEYS.apks, state.apks);
-        if (db) {
-          try { await db.collection("apks").doc(id).delete(); } catch (e) {}
-        }
-        renderAll();
-      }
-
-      async function publishSubmission(subId) {
-        const idx = state.submissions.findIndex((s) => s.id === subId);
-        if (idx < 0) return;
-        const s = state.submissions[idx];
-        const published = {
-          id: "apk-" + Date.now(),
-          name: s.name,
-          version: s.version,
-          category: s.category,
-          size: s.size || "APK",
-          downloadUrl: s.downloadUrl || "",
-          description: s.description || "",
-          downloads: 0,
-          createdAt: Date.now(),
-          updatedAt: Date.now()
-        };
-        state.submissions.splice(idx, 1);
-        state.apks.unshift(published);
-        saveJson(KEYS.submissions, state.submissions);
-        saveJson(KEYS.apks, state.apks);
-        if (db) {
-          try {
-            await db.collection("apks").doc(published.id).set(published);
-            await db.collection("submissions").doc(subId).delete();
-          } catch (e) {}
-        }
-        renderAll();
-      }
-
-      async function removeSubmission(subId) {
-        state.submissions = state.submissions.filter((s) => s.id !== subId);
-        saveJson(KEYS.submissions, state.submissions);
-        if (db) {
-          try { await db.collection("submissions").doc(subId).delete(); } catch (e) {}
-        }
+        if (db) { try { await db.collection("apks").doc(id).delete(); } catch (e) {} }
         renderAll();
       }
 
@@ -1567,17 +545,9 @@
         const msg = document.getElementById("adminMsg");
         let logoUrl = document.getElementById("cfgLogoUrl").value.trim() || DEFAULT_CONFIG.logoUrl;
         const logoFile = document.getElementById("cfgLogoFile").files[0];
-        if (logoFile) {
-          logoUrl = await readFileAsDataUrl(logoFile);
-        }
-
-        const links = document.getElementById("cfgLinksText").value
-          .split("
-")
-          .map((line) => line.split("|"))
-          .filter((p) => p.length >= 2 && p[0].trim() && p[1].trim())
-          .map((p) => ({ label: p[0].trim(), url: p[1].trim() }));
-
+        if (logoFile) logoUrl = await readFileAsDataUrl(logoFile);
+        const links = document.getElementById("cfgLinksText").value.split(/?
+/).map((line) => line.split("|")).filter((p) => p.length >= 2 && p[0].trim() && p[1].trim()).map((p) => ({ label: p[0].trim(), url: p[1].trim() }));
         state.config = {
           brandTitle: document.getElementById("cfgBrandTitle").value.trim() || DEFAULT_CONFIG.brandTitle,
           brandSubtitle: document.getElementById("cfgBrandSub").value.trim() || DEFAULT_CONFIG.brandSubtitle,
@@ -1585,13 +555,10 @@
           announcement: document.getElementById("cfgAnn").value.trim() || DEFAULT_CONFIG.announcement,
           links: links.length ? links : DEFAULT_CONFIG.links
         };
-
         saveJson(KEYS.config, state.config);
-        if (db && logoUrl.length < 750000) {
-          try { await db.collection("siteConfig").doc("main").set(state.config, { merge: true }); } catch (err) {}
-        }
+        if (db && logoUrl.length < 750000) { try { await db.collection("siteConfig").doc("main").set(state.config, { merge: true }); } catch (err) {} }
         applyBranding();
-        if (msg) msg.innerHTML = `<div class="alert-box alert-ok">Logo, links & banner updated!</div>`;
+        msg.innerHTML = `<div class="alert-box alert-ok">Logo, links & banner updated!</div>`;
       }
 
       function initFirebase() {
@@ -1601,40 +568,25 @@
           if (!window.firebase.apps.length) window.firebase.initializeApp(FIREBASE_CFG);
           auth = window.firebase.auth();
           db = window.firebase.firestore();
-          const badge = document.getElementById("cloudBadge");
-          if (badge) badge.textContent = "CLOUD LIVE";
-
+          document.getElementById("cloudBadge").textContent = "CLOUD LIVE";
           auth.onAuthStateChanged(async (u) => {
             firebaseUser = u;
             if (u && u.email) {
-              const role = isOwner(u) ? "owner" : "user";
-              const rec = { email: u.email, name: u.displayName || u.email, role, lastLogin: Date.now() };
+              const rec = { email: u.email, name: u.displayName || u.email, role: isOwner(u) ? "owner" : "user", lastLogin: Date.now() };
               const idx = state.users.findIndex((x) => (x.email || "").toLowerCase() === u.email.toLowerCase());
               if (idx >= 0) state.users[idx] = Object.assign({}, state.users[idx], rec);
               else state.users.push(rec);
               saveJson(KEYS.users, state.users);
-              if (db && u.uid) {
-                try { await db.collection("users").doc(u.uid).set(rec, { merge: true }); } catch (e) {}
-              }
+              if (db && u.uid) { try { await db.collection("users").doc(u.uid).set(rec, { merge: true }); } catch (e) {} }
             }
             syncAuthBar();
             renderAll();
           });
-
           db.collection("apks").onSnapshot((snap) => {
-            if (!snap.empty) {
-              state.apks = snap.docs.map((d) => Object.assign({ id: d.id }, d.data()));
-              saveJson(KEYS.apks, state.apks);
-              renderAll();
-            }
+            if (!snap.empty) { state.apks = snap.docs.map((d) => Object.assign({ id: d.id }, d.data())); saveJson(KEYS.apks, state.apks); renderAll(); }
           }, () => {});
-
           db.collection("siteConfig").doc("main").onSnapshot((doc) => {
-            if (doc.exists) {
-              state.config = Object.assign({}, DEFAULT_CONFIG, doc.data());
-              saveJson(KEYS.config, state.config);
-              applyBranding();
-            }
+            if (doc.exists) { state.config = Object.assign({}, DEFAULT_CONFIG, doc.data()); saveJson(KEYS.config, state.config); applyBranding(); }
           }, () => {});
         } catch (e) {}
       }
@@ -1643,54 +595,29 @@
         applyBranding();
         renderStats();
         renderStoreGrid();
-        if (!document.getElementById("adminSection").classList.contains("hidden")) {
-          renderAdminPanel();
-        }
+        if (!document.getElementById("adminSection").classList.contains("hidden")) renderAdminPanel();
       }
 
-      function esc(v) {
-        return String(v == null ? "" : v)
-          .replace(/&/g, "&amp;")
-          .replace(/</g, "&lt;")
-          .replace(/>/g, "&gt;")
-          .replace(/"/g, "&quot;");
-      }
-
-      function escAttr(v) {
-        return esc(v).replace(/'/g, "&#39;");
-      }
+      function esc(v) { return String(v == null ? "" : v).replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;").replace(/"/g, "&quot;"); }
+      function escAttr(v) { return esc(v).replace(/'/g, "&#39;"); }
 
       function boot() {
-        document.getElementById("navStoreBtn").addEventListener("click", () => {
-          openStoreView();
-          window.scrollTo({ top: 0, behavior: "smooth" });
-        });
-        document.getElementById("navSubmitBtn").addEventListener("click", () => {
-          openStoreView();
-          document.getElementById("submitSection").scrollIntoView({ behavior: "smooth", block: "center" });
-        });
-        document.getElementById("navAdminBtn").addEventListener("click", openOwnerDashboard);
+        document.getElementById("navStoreBtn").addEventListener("click", () => { openStoreView(); window.scrollTo({ top: 0, behavior: "smooth" }); });
+        document.getElementById("navUploadBtn").addEventListener("click", () => openOwnerDashboard("upload"));
+        document.getElementById("heroUploadApkBtn").addEventListener("click", () => openOwnerDashboard("upload"));
+        document.getElementById("navAdminBtn").addEventListener("click", () => openOwnerDashboard("upload"));
         document.getElementById("backStoreBtn").addEventListener("click", openStoreView);
-        document.getElementById("heroOwnerAccessBtn").addEventListener("click", openOwnerDashboard);
-        document.getElementById("btnOwnerDirect").addEventListener("click", openOwnerDashboard);
+        document.getElementById("heroOwnerAccessBtn").addEventListener("click", () => openOwnerDashboard("upload"));
+        document.getElementById("btnOwnerDirect").addEventListener("click", () => openOwnerDashboard("upload"));
         document.getElementById("btnGoogleSignIn").addEventListener("click", triggerGoogleSignIn);
         document.getElementById("btnSignOut").addEventListener("click", signOutUser);
         document.getElementById("loginTriggerBtn").addEventListener("click", () => {
           if (getCurrentUser()) signOutUser();
           else document.getElementById("accessSection").scrollIntoView({ behavior: "smooth", block: "center" });
         });
-
-        document.querySelectorAll(".menu-tab").forEach((tab) => {
-          tab.addEventListener("click", () => {
-            activeTab = tab.getAttribute("data-tab") || "upload";
-            renderAdminPanel();
-          });
-        });
-
+        document.querySelectorAll(".menu-tab").forEach((tab) => tab.addEventListener("click", () => { activeTab = tab.getAttribute("data-tab") || "upload"; renderAdminPanel(); }));
         document.getElementById("searchInput").addEventListener("input", renderStoreGrid);
         document.getElementById("sortSelect").addEventListener("change", renderStoreGrid);
-        document.getElementById("communitySubmitForm").addEventListener("submit", handleCommunitySubmit);
-
         syncAuthBar();
         renderAll();
         ensureFirebaseSdk(() => {});
