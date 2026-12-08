@@ -45,7 +45,6 @@
       font-family: inherit;
     }
 
-    /* Topbar */
     header.topbar {
       position: sticky;
       top: 0;
@@ -158,14 +157,12 @@
       color: #ff859b;
     }
 
-    /* Container */
     .container {
       max-width: 1280px;
       margin: 0 auto;
       padding: 20px 18px 60px;
     }
 
-    /* Announcement Banner */
     .announcement {
       background: linear-gradient(90deg, rgba(245, 158, 11, 0.14), rgba(59, 130, 246, 0.15), rgba(0, 229, 153, 0.12));
       border: 1px solid rgba(245, 158, 11, 0.35);
@@ -180,7 +177,6 @@
       flex-wrap: wrap;
     }
 
-    /* Hero */
     .hero {
       display: grid;
       grid-template-columns: 1.35fr 0.85fr;
@@ -249,7 +245,6 @@
       letter-spacing: 0.5px;
     }
 
-    /* Filter Bar */
     .toolbar {
       display: flex;
       gap: 10px;
@@ -302,7 +297,6 @@
       color: #fbbf24;
     }
 
-    /* APK Grid */
     .apk-grid {
       display: grid;
       grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
@@ -386,7 +380,6 @@
       border-top: 1px solid var(--border);
     }
 
-    /* Admin Layout */
     .admin-layout {
       display: grid;
       grid-template-columns: 260px 1fr;
@@ -460,32 +453,33 @@
       margin-bottom: 10px;
     }
 
-    /* Modal */
     .modal-backdrop {
       position: fixed;
       inset: 0;
-      background: rgba(2, 6, 15, 0.82);
+      background: rgba(2, 6, 15, 0.85);
       backdrop-filter: blur(6px);
       display: none;
       align-items: center;
       justify-content: center;
       padding: 16px;
-      z-index: 100;
+      z-index: 9999;
     }
 
     .modal-backdrop.open {
-      display: flex;
+      display: flex !important;
     }
 
     .modal {
       width: 100%;
       max-width: 520px;
       background: var(--panel);
-      border: 1px solid rgba(245, 158, 11, 0.35);
+      border: 1px solid rgba(245, 158, 11, 0.45);
       border-radius: 16px;
       padding: 20px;
       max-height: 90vh;
       overflow-y: auto;
+      position: relative;
+      z-index: 10000;
     }
 
     .modal-head {
@@ -530,10 +524,10 @@
     }
   </style>
 
-  <!-- Firebase Compat SDKs -->
-  <script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-app-compat.js"></script>
-  <script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-auth-compat.js"></script>
-  <script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore-compat.js"></script>
+  <!-- Firebase Compat SDKs (async/non-blocking so UI always renders & clicks work) -->
+  <script defer src="https://www.gstatic.com/firebasejs/10.12.2/firebase-app-compat.js" onload="window.__pfxBootFirebase && window.__pfxBootFirebase()"></script>
+  <script defer src="https://www.gstatic.com/firebasejs/10.12.2/firebase-auth-compat.js" onload="window.__pfxBootFirebase && window.__pfxBootFirebase()"></script>
+  <script defer src="https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore-compat.js" onload="window.__pfxBootFirebase && window.__pfxBootFirebase()"></script>
 </head>
 <body>
   <header class="topbar">
@@ -543,18 +537,18 @@
         <div>
           <div class="brand-title">
             <span>PROFESSOR FX COMMUNITY</span>
-            <span id="cloudStatusBadge" class="cloud-badge local">INITIALIZING...</span>
+            <span id="cloudStatusBadge" class="cloud-badge local">LOCAL / READY</span>
           </div>
           <div class="brand-sub">Official APK Store & ICT / SMC Trading Tools • Mohd Bilal</div>
         </div>
       </div>
 
       <div class="nav-actions">
-        <button class="btn" onclick="switchView('store')">Store</button>
-        <button class="btn" onclick="openSubmitModal()">Submit APK</button>
-        <button id="ownerAdminBtn" class="btn btn-owner hidden" onclick="switchView('admin')">Owner Admin</button>
+        <button id="navStoreBtn" type="button" class="btn">Store</button>
+        <button id="navSubmitBtn" type="button" class="btn">Submit APK</button>
+        <button id="ownerAdminBtn" type="button" class="btn btn-owner hidden">Owner Admin</button>
         <span id="userChip" class="tag hidden"></span>
-        <button id="authBtn" class="btn btn-primary" onclick="openLoginModal()">Sign In</button>
+        <button id="authBtn" type="button" class="btn btn-primary">Sign In</button>
       </div>
     </div>
   </header>
@@ -576,21 +570,21 @@
             Download verified trading tools, risk & lot calculators, MSNR scanners, and journaling apps built for disciplined traders.
           </p>
           <div style="display:flex; gap:10px; flex-wrap:wrap;">
-            <button class="btn btn-primary" onclick="document.getElementById('searchInput').focus()">Browse APKs</button>
-            <button class="btn" onclick="openSubmitModal()">Submit Community APK</button>
-            <button class="btn btn-owner" onclick="openLoginModal()">Owner / Member Sign In</button>
+            <button id="heroBrowseBtn" type="button" class="btn btn-primary">Browse APKs</button>
+            <button id="heroSubmitBtn" type="button" class="btn">Submit Community APK</button>
+            <button id="heroLoginBtn" type="button" class="btn btn-owner">Owner / Member Sign In</button>
           </div>
           <div class="stats-grid">
             <div class="stat-box">
-              <div id="statPublishedCount" class="stat-val gold">0</div>
+              <div id="statPublishedCount" class="stat-val gold">4</div>
               <div class="stat-lbl">Published APKs</div>
             </div>
             <div class="stat-box">
-              <div id="statTotalDownloads" class="stat-val">0</div>
+              <div id="statTotalDownloads" class="stat-val">3,073</div>
               <div class="stat-lbl">Total Downloads</div>
             </div>
             <div class="stat-box">
-              <div id="statUsersCount" class="stat-val gold">0</div>
+              <div id="statUsersCount" class="stat-val gold">1</div>
               <div class="stat-lbl">Registered Users</div>
             </div>
           </div>
@@ -606,8 +600,8 @@
       </div>
 
       <div class="toolbar">
-        <input id="searchInput" type="search" class="search-input" placeholder="Search APKs by name, category, or feature..." oninput="renderStore()" />
-        <select id="sortSelect" class="select-input" onchange="renderStore()">
+        <input id="searchInput" type="search" class="search-input" placeholder="Search APKs by name, category, or feature..." />
+        <select id="sortSelect" class="select-input">
           <option value="downloads">Sort: Most Downloaded</option>
           <option value="newest">Sort: Newest First</option>
           <option value="name">Sort: Name (A–Z)</option>
@@ -625,17 +619,17 @@
           <h2 style="font-size:20px; color:#fbbf24;">PROFESSOR FX OWNER ADMIN DASHBOARD</h2>
           <p style="font-size:12px; color:var(--muted);">Locked Owner Account: md.bilal7055@gmail.com</p>
         </div>
-        <button class="btn" onclick="switchView('store')">← Back to Store</button>
+        <button id="backToStoreBtn" type="button" class="btn">← Back to Store</button>
       </div>
 
       <div class="admin-layout">
         <aside class="panel admin-nav">
-          <button class="admin-nav-btn active" data-tab="overview" onclick="selectAdminTab('overview')">1. Overview & Analytics</button>
-          <button class="admin-nav-btn" data-tab="upload" onclick="selectAdminTab('upload')">2. Upload New APK</button>
-          <button class="admin-nav-btn" data-tab="submissions" onclick="selectAdminTab('submissions')">3. Submission Requests (<span id="pendingCountBadge">0</span>)</button>
-          <button class="admin-nav-btn" data-tab="published" onclick="selectAdminTab('published')">4. Manage Published APKs</button>
-          <button class="admin-nav-btn" data-tab="settings" onclick="selectAdminTab('settings')">5. Announcement & Links</button>
-          <button class="admin-nav-btn" data-tab="cloud" onclick="selectAdminTab('cloud')">6. Cloud & Firebase Setup</button>
+          <button type="button" class="admin-nav-btn active" data-tab="overview">1. Overview & Analytics</button>
+          <button type="button" class="admin-nav-btn" data-tab="upload">2. Upload New APK</button>
+          <button type="button" class="admin-nav-btn" data-tab="submissions">3. Submission Requests (<span id="pendingCountBadge">0</span>)</button>
+          <button type="button" class="admin-nav-btn" data-tab="published">4. Manage Published APKs</button>
+          <button type="button" class="admin-nav-btn" data-tab="settings">5. Announcement & Links</button>
+          <button type="button" class="admin-nav-btn" data-tab="cloud">6. Cloud & Firebase Setup</button>
         </aside>
 
         <div class="panel" id="adminTabContent"></div>
@@ -644,24 +638,24 @@
   </main>
 
   <!-- LOGIN MODAL -->
-  <div id="loginModal" class="modal-backdrop">
+  <div id="loginModal" class="modal-backdrop" role="dialog" aria-modal="true" aria-labelledby="loginModalTitle">
     <div class="modal">
       <div class="modal-head">
-        <h3 style="color:#fbbf24;">Sign In to Professor Fx</h3>
-        <button class="btn" onclick="closeLoginModal()">✕</button>
+        <h3 id="loginModalTitle" style="color:#fbbf24;">Sign In to Professor Fx</h3>
+        <button id="closeLoginModalBtn" type="button" class="btn">✕</button>
       </div>
       <p style="font-size:13px; color:var(--muted); margin-bottom:14px;">
-        Sign in with Google for live cloud sync, or use instant Owner/Member session access if Google Auth/domain is still being configured.
+        Sign in with Google for live cloud sync, or use instant Owner/Member session access.
       </p>
 
       <div style="display:flex; flex-direction:column; gap:10px;">
-        <button class="btn btn-primary" style="width:100%; justify-content:center; padding:11px;" onclick="signInWithGoogleAction()">
+        <button id="googleLoginBtn" type="button" class="btn btn-primary" style="width:100%; justify-content:center; padding:11px;">
           Continue with Google (Live Cloud)
         </button>
-        <button class="btn btn-owner" style="width:100%; justify-content:center; padding:11px;" onclick="localLoginAs('owner')">
+        <button id="instantOwnerLoginBtn" type="button" class="btn btn-owner" style="width:100%; justify-content:center; padding:11px;">
           Instant Owner Access (md.bilal7055@gmail.com)
         </button>
-        <button class="btn" style="width:100%; justify-content:center; padding:11px;" onclick="localLoginAs('user')">
+        <button id="instantMemberLoginBtn" type="button" class="btn" style="width:100%; justify-content:center; padding:11px;">
           Continue as Community Member
         </button>
       </div>
@@ -670,13 +664,13 @@
   </div>
 
   <!-- SUBMIT APK MODAL -->
-  <div id="submitModal" class="modal-backdrop">
+  <div id="submitModal" class="modal-backdrop" role="dialog" aria-modal="true" aria-labelledby="submitModalTitle">
     <div class="modal">
       <div class="modal-head">
-        <h3>Submit APK for Review</h3>
-        <button class="btn" onclick="closeSubmitModal()">✕</button>
+        <h3 id="submitModalTitle">Submit APK for Review</h3>
+        <button id="closeSubmitModalBtn" type="button" class="btn">✕</button>
       </div>
-      <form onsubmit="handleSubmitApk(event)">
+      <form id="submitApkForm">
         <div class="form-grid">
           <div class="field">
             <label>APK Name *</label>
@@ -719,786 +713,938 @@
   </footer>
 
   <script>
-    const IMMUTABLE_OWNER_EMAIL = "md.bilal7055@gmail.com";
+    (function () {
+      const IMMUTABLE_OWNER_EMAIL = "md.bilal7055@gmail.com";
 
-    const DEFAULT_FIREBASE_CONFIG = {
-      apiKey: "AIzaSyBMz9ozm_QQ4UpHmsNPM0ExQUVo_WIBMi0",
-      authDomain: "professor-fx-community-30.firebaseapp.com",
-      projectId: "professor-fx-community-30",
-      storageBucket: "professor-fx-community-30.firebasestorage.app",
-      messagingSenderId: "377486297964",
-      appId: "1:377486297964:web:6f0e83e47c92307ef14149",
-      measurementId: "G-1EKZCG9516"
-    };
+      const DEFAULT_FIREBASE_CONFIG = {
+        apiKey: "AIzaSyBMz9ozm_QQ4UpHmsNPM0ExQUVo_WIBMi0",
+        authDomain: "professor-fx-community-30.firebaseapp.com",
+        projectId: "professor-fx-community-30",
+        storageBucket: "professor-fx-community-30.firebasestorage.app",
+        messagingSenderId: "377486297964",
+        appId: "1:377486297964:web:6f0e83e47c92307ef14149",
+        measurementId: "G-1EKZCG9516"
+      };
 
-    const SEED_APKS = [
-      {
-        id: "apk-pro-terminal",
-        name: "Professor Fx Pro Terminal",
-        version: "v4.2.0",
-        category: "ICT / SMC Tools",
-        size: "18.4 MB",
-        downloads: 1482,
-        createdAt: 1732000000000,
-        description: "Session killzone reference, liquidity checklist, and structured trade execution helper for XAUUSD, EURUSD, and NAS100.",
-        downloadUrl: "#download-pro-terminal"
-      },
-      {
-        id: "apk-risk-guard",
-        name: "FX Prop Firm Risk & Lot Guard",
-        version: "v2.4.1",
-        category: "Risk & Calculators",
-        size: "11.6 MB",
-        downloads: 956,
-        createdAt: 1732500000000,
-        description: "Calculate exact position size for 1% risk rules, stop-loss pip distance, and daily drawdown protection.",
-        downloadUrl: "#download-risk-guard"
-      },
-      {
-        id: "apk-msnr-scanner",
-        name: "MSNR Sniper Zone Scanner",
-        version: "v1.9.0",
-        category: "ICT / SMC Tools",
-        size: "15.2 MB",
-        downloads: 634,
-        createdAt: 1733000000000,
-        description: "Multi-timeframe Key Level, Quasimodo (QM), and SBR/RBS zone workflow companion with 1:3 RR planning.",
-        downloadUrl: "#download-msnr-scanner"
-      },
-      {
-        id: "apk-fx-journal",
-        name: "Professor FX Journal",
-        version: "v1.0.0",
-        category: "Trading Journals",
-        size: "13.8 MB",
-        downloads: 1,
-        createdAt: 1733500000000,
-        description: "Track strategy setups, R-multiples, daily discipline score, and post-session review notes.",
-        downloadUrl: "#download-fx-journal"
+      const SEED_APKS = [
+        {
+          id: "apk-pro-terminal",
+          name: "Professor Fx Pro Terminal",
+          version: "v4.2.0",
+          category: "ICT / SMC Tools",
+          size: "18.4 MB",
+          downloads: 1482,
+          createdAt: 1732000000000,
+          description: "Session killzone reference, liquidity checklist, and structured trade execution helper for XAUUSD, EURUSD, and NAS100.",
+          downloadUrl: "#download-pro-terminal"
+        },
+        {
+          id: "apk-risk-guard",
+          name: "FX Prop Firm Risk & Lot Guard",
+          version: "v2.4.1",
+          category: "Risk & Calculators",
+          size: "11.6 MB",
+          downloads: 956,
+          createdAt: 1732500000000,
+          description: "Calculate exact position size for 1% risk rules, stop-loss pip distance, and daily drawdown protection.",
+          downloadUrl: "#download-risk-guard"
+        },
+        {
+          id: "apk-msnr-scanner",
+          name: "MSNR Sniper Zone Scanner",
+          version: "v1.9.0",
+          category: "ICT / SMC Tools",
+          size: "15.2 MB",
+          downloads: 634,
+          createdAt: 1733000000000,
+          description: "Multi-timeframe Key Level, Quasimodo (QM), and SBR/RBS zone workflow companion with 1:3 RR planning.",
+          downloadUrl: "#download-msnr-scanner"
+        },
+        {
+          id: "apk-fx-journal",
+          name: "Professor FX Journal",
+          version: "v1.0.0",
+          category: "Trading Journals",
+          size: "13.8 MB",
+          downloads: 1,
+          createdAt: 1733500000000,
+          description: "Track strategy setups, R-multiples, daily discipline score, and post-session review notes.",
+          downloadUrl: "#download-fx-journal"
+        }
+      ];
+
+      const DEFAULT_SITE_CONFIG = {
+        announcement: "Professor Fx Community Live — Official APK Store & Smart Money Utilities by Mohd Bilal.",
+        links: [
+          { label: "Telegram Channel", url: "https://t.me/professorfx30" },
+          { label: "Instagram", url: "https://instagram.com/professorfx30" },
+          { label: "Support Email", url: "mailto:md.bilal7055@gmail.com" }
+        ]
+      };
+
+      const STORAGE_KEYS = {
+        apks: "pfx_apks_v6",
+        submissions: "pfx_submissions_v6",
+        siteConfig: "pfx_site_config_v6",
+        users: "pfx_users_v6",
+        customConfig: "pfx_custom_firebase_config_v6",
+        localUser: "pfx_local_user_v6"
+      };
+
+      function cloneFallback(obj) {
+        if (typeof structuredClone === "function") return structuredClone(obj);
+        return JSON.parse(JSON.stringify(obj));
       }
-    ];
 
-    const DEFAULT_SITE_CONFIG = {
-      announcement: "Professor Fx Community Live — Official APK Store & Smart Money Utilities by Mohd Bilal.",
-      links: [
-        { label: "Telegram Channel", url: "https://t.me/professorfx30" },
-        { label: "Instagram", url: "https://instagram.com/professorfx30" },
-        { label: "Support Email", url: "mailto:md.bilal7055@gmail.com" }
-      ]
-    };
-
-    let db = null;
-    let auth = null;
-    let isCloudConnected = false;
-    let activeCategory = "All";
-    let activeAdminTab = "overview";
-    let currentUser = null;
-    let localSessionUser = null;
-
-    const STORAGE_KEYS = {
-      apks: "pfx_apks_v5",
-      submissions: "pfx_submissions_v5",
-      siteConfig: "pfx_site_config_v5",
-      users: "pfx_users_v5",
-      customConfig: "pfx_custom_firebase_config_v5",
-      localUser: "pfx_local_user_v5"
-    };
-
-    function getActiveFirebaseConfig() {
-      try {
-        const saved = localStorage.getItem(STORAGE_KEYS.customConfig);
-        if (saved) {
-          const parsed = JSON.parse(saved);
-          if (parsed && parsed.apiKey && parsed.projectId) return parsed;
+      function safeGetStorage(key) {
+        try {
+          return window.localStorage.getItem(key);
+        } catch (e) {
+          return null;
         }
-      } catch (e) {}
-      return DEFAULT_FIREBASE_CONFIG;
-    }
-
-    function loadLocalData(key, fallback) {
-      try {
-        const raw = localStorage.getItem(key);
-        return raw ? JSON.parse(raw) : structuredClone(fallback);
-      } catch (e) {
-        return structuredClone(fallback);
       }
-    }
 
-    function saveLocalData(key, value) {
-      localStorage.setItem(key, JSON.stringify(value));
-    }
+      function safeSetStorage(key, val) {
+        try {
+          window.localStorage.setItem(key, val);
+        } catch (e) {}
+      }
 
-    let state = {
-      apks: loadLocalData(STORAGE_KEYS.apks, SEED_APKS),
-      submissions: loadLocalData(STORAGE_KEYS.submissions, []),
-      siteConfig: loadLocalData(STORAGE_KEYS.siteConfig, DEFAULT_SITE_CONFIG),
-      users: loadLocalData(STORAGE_KEYS.users, [
-        { email: IMMUTABLE_OWNER_EMAIL, name: "Mohd Bilal", role: "owner" }
-      ])
-    };
+      function safeRemoveStorage(key) {
+        try {
+          window.localStorage.removeItem(key);
+        } catch (e) {}
+      }
 
-    function isOwnerUser(user) {
-      if (!user || !user.email) return false;
-      return user.email.trim().toLowerCase() === IMMUTABLE_OWNER_EMAIL.toLowerCase();
-    }
-
-    function getEffectiveUser() {
-      return currentUser || localSessionUser;
-    }
-
-    function showNotice(msg, isError = false) {
-      const banner = document.getElementById("loginNoticeBanner");
-      if (!banner) return;
-      banner.textContent = msg;
-      banner.className = "status-msg " + (isError ? "err" : "warn");
-      banner.classList.remove("hidden");
-    }
-
-    function initFirebase() {
-      const cfg = getActiveFirebaseConfig();
-      const badge = document.getElementById("cloudStatusBadge");
-      localSessionUser = loadLocalData(STORAGE_KEYS.localUser, null);
-
-      try {
-        if (!cfg || !cfg.apiKey || !cfg.projectId) {
-          throw new Error("Missing Firebase config");
+      function loadLocalData(key, fallback) {
+        try {
+          const raw = safeGetStorage(key);
+          return raw ? JSON.parse(raw) : cloneFallback(fallback);
+        } catch (e) {
+          return cloneFallback(fallback);
         }
-        if (!firebase.apps.length) {
-          firebase.initializeApp(cfg);
+      }
+
+      function saveLocalData(key, value) {
+        safeSetStorage(key, JSON.stringify(value));
+      }
+
+      function getActiveFirebaseConfig() {
+        try {
+          const saved = safeGetStorage(STORAGE_KEYS.customConfig);
+          if (saved) {
+            const parsed = JSON.parse(saved);
+            if (parsed && parsed.apiKey && parsed.projectId) return parsed;
+          }
+        } catch (e) {}
+        return DEFAULT_FIREBASE_CONFIG;
+      }
+
+      let db = null;
+      let auth = null;
+      let firebaseBooted = false;
+      let activeCategory = "All";
+      let activeAdminTab = "overview";
+      let currentUser = null;
+      let localSessionUser = loadLocalData(STORAGE_KEYS.localUser, null);
+
+      let state = {
+        apks: loadLocalData(STORAGE_KEYS.apks, SEED_APKS),
+        submissions: loadLocalData(STORAGE_KEYS.submissions, []),
+        siteConfig: loadLocalData(STORAGE_KEYS.siteConfig, DEFAULT_SITE_CONFIG),
+        users: loadLocalData(STORAGE_KEYS.users, [
+          { email: IMMUTABLE_OWNER_EMAIL, name: "Mohd Bilal", role: "owner" }
+        ])
+      };
+
+      function isOwnerUser(user) {
+        if (!user || !user.email) return false;
+        return String(user.email).trim().toLowerCase() === IMMUTABLE_OWNER_EMAIL.toLowerCase();
+      }
+
+      function getEffectiveUser() {
+        return currentUser || localSessionUser;
+      }
+
+      function showNotice(msg, isError) {
+        const banner = document.getElementById("loginNoticeBanner");
+        if (!banner) return;
+        banner.textContent = msg;
+        banner.className = "status-msg " + (isError ? "err" : "warn");
+        banner.classList.remove("hidden");
+      }
+
+      function openLoginModal() {
+        if (getEffectiveUser()) {
+          signOutNow();
+          return;
         }
-        auth = firebase.auth();
-        db = firebase.firestore();
-        isCloudConnected = true;
+        const statusEl = document.getElementById("loginModalStatus");
+        const modalEl = document.getElementById("loginModal");
+        if (statusEl) statusEl.innerHTML = "";
+        if (modalEl) modalEl.classList.add("open");
+      }
 
-        badge.textContent = "LIVE FIREBASE READY";
-        badge.classList.remove("local");
+      function closeLoginModal() {
+        const modalEl = document.getElementById("loginModal");
+        if (modalEl) modalEl.classList.remove("open");
+      }
 
-        auth.getRedirectResult().catch((err) => {
-          if (err && err.code) {
-            showNotice("Google Sign-In redirect error (" + err.code + "): Enable Google Auth & add domain in Firebase Console, or use Instant Owner Access.", true);
+      function openSubmitModal() {
+        const statusEl = document.getElementById("submitStatus");
+        const modalEl = document.getElementById("submitModal");
+        if (statusEl) statusEl.innerHTML = "";
+        if (modalEl) modalEl.classList.add("open");
+      }
+
+      function closeSubmitModal() {
+        const modalEl = document.getElementById("submitModal");
+        if (modalEl) modalEl.classList.remove("open");
+      }
+
+      async function signInWithGoogleAction() {
+        const statusBox = document.getElementById("loginModalStatus");
+        if (!window.firebase || !window.firebase.auth) {
+          if (statusBox) {
+            statusBox.innerHTML = `<div class="status-msg err">Firebase SDK is still loading or blocked. Use Instant Owner Access below.</div>`;
           }
-        });
-
-        auth.onAuthStateChanged(async (user) => {
-          currentUser = user;
-          if (user) {
-            await syncUserRecord(user);
+          return;
+        }
+        if (!auth) {
+          bootFirebase();
+        }
+        if (!auth) {
+          if (statusBox) {
+            statusBox.innerHTML = `<div class="status-msg err">Auth unavailable in this browser context. Use Instant Owner Access below.</div>`;
           }
-          updateAuthUI();
-          renderAll();
-        });
+          return;
+        }
+        const provider = new window.firebase.auth.GoogleAuthProvider();
+        try {
+          await auth.signInWithPopup(provider);
+          closeLoginModal();
+        } catch (err) {
+          const code = (err && err.code) || "";
+          if (code === "auth/popup-blocked" || code === "auth/operation-not-supported-in-this-environment") {
+            try {
+              await auth.signInWithRedirect(provider);
+              return;
+            } catch (redirErr) {
+              if (statusBox) {
+                statusBox.innerHTML = `<div class="status-msg err">Google login error: ${escapeHtml(redirErr.message)}</div>`;
+              }
+            }
+          } else if (statusBox) {
+            statusBox.innerHTML = `<div class="status-msg err">Google login error (${escapeHtml(code)}): ${escapeHtml(err.message)}. You can use Instant Owner Access below right away.</div>`;
+          }
+        }
+      }
 
-        attachFirestoreListeners();
-      } catch (err) {
-        isCloudConnected = false;
-        badge.textContent = "LOCAL SESSION MODE";
-        badge.classList.add("local");
+      function localLoginAs(roleType) {
+        if (roleType === "owner") {
+          localSessionUser = {
+            email: IMMUTABLE_OWNER_EMAIL,
+            displayName: "Mohd Bilal",
+            role: "owner"
+          };
+        } else {
+          localSessionUser = {
+            email: "member@professorfx.local",
+            displayName: "Community Trader",
+            role: "user"
+          };
+        }
+        saveLocalData(STORAGE_KEYS.localUser, localSessionUser);
+        closeLoginModal();
         updateAuthUI();
         renderAll();
       }
-    }
 
-    function attachFirestoreListeners() {
-      if (!db) return;
-
-      db.collection("apks").onSnapshot((snap) => {
-        if (!snap.empty) {
-          state.apks = snap.docs.map((d) => ({ id: d.id, ...d.data() }));
-          saveLocalData(STORAGE_KEYS.apks, state.apks);
+      async function signOutNow() {
+        if (auth && currentUser) {
+          try { await auth.signOut(); } catch (e) {}
         }
+        currentUser = null;
+        localSessionUser = null;
+        safeRemoveStorage(STORAGE_KEYS.localUser);
+        const adminView = document.getElementById("adminView");
+        if (adminView && !adminView.classList.contains("hidden")) {
+          switchView("store");
+        }
+        updateAuthUI();
         renderAll();
-      }, () => {});
-
-      db.collection("submissions").onSnapshot((snap) => {
-        state.submissions = snap.docs.map((d) => ({ id: d.id, ...d.data() }));
-        saveLocalData(STORAGE_KEYS.submissions, state.submissions);
-        renderAll();
-      }, () => {});
-
-      db.collection("siteConfig").doc("main").onSnapshot((doc) => {
-        if (doc.exists) {
-          state.siteConfig = { ...DEFAULT_SITE_CONFIG, ...doc.data() };
-          saveLocalData(STORAGE_KEYS.siteConfig, state.siteConfig);
-          renderAll();
-        }
-      }, () => {});
-
-      db.collection("users").onSnapshot((snap) => {
-        if (!snap.empty) {
-          state.users = snap.docs.map((d) => ({ id: d.id, ...d.data() }));
-          saveLocalData(STORAGE_KEYS.users, state.users);
-          renderAll();
-        }
-      }, () => {});
-    }
-
-    async function syncUserRecord(user) {
-      const role = isOwnerUser(user) ? "owner" : "user";
-      const record = {
-        uid: user.uid,
-        email: user.email,
-        name: user.displayName || user.email.split("@")[0],
-        role,
-        lastLogin: Date.now()
-      };
-
-      const idx = state.users.findIndex((u) => u.email?.toLowerCase() === user.email?.toLowerCase());
-      if (idx >= 0) state.users[idx] = { ...state.users[idx], ...record };
-      else state.users.push(record);
-      saveLocalData(STORAGE_KEYS.users, state.users);
-
-      if (db && user.uid) {
-        try {
-          await db.collection("users").doc(user.uid).set(record, { merge: true });
-        } catch (e) {}
       }
-    }
 
-    function openLoginModal() {
-      if (getEffectiveUser()) {
-        signOutNow();
-        return;
-      }
-      document.getElementById("loginModalStatus").innerHTML = "";
-      document.getElementById("loginModal").classList.add("open");
-    }
+      function updateAuthUI() {
+        const user = getEffectiveUser();
+        const authBtn = document.getElementById("authBtn");
+        const userChip = document.getElementById("userChip");
+        const ownerAdminBtn = document.getElementById("ownerAdminBtn");
 
-    function closeLoginModal() {
-      document.getElementById("loginModal").classList.remove("open");
-    }
+        if (!authBtn) return;
 
-    async function signInWithGoogleAction() {
-      const statusBox = document.getElementById("loginModalStatus");
-      if (!auth) {
-        statusBox.innerHTML = `<div class="status-msg err">Firebase Auth not initialized. Use Instant Owner Access below.</div>`;
-        return;
-      }
-      const provider = new firebase.auth.GoogleAuthProvider();
-      try {
-        await auth.signInWithPopup(provider);
-        closeLoginModal();
-      } catch (err) {
-        if (err.code === "auth/popup-blocked" || err.code === "auth/operation-not-supported-in-this-environment") {
-          try {
-            await auth.signInWithRedirect(provider);
-            return;
-          } catch (redirErr) {
-            statusBox.innerHTML = `<div class="status-msg err">Google login error: ${escapeHtml(redirErr.message)}</div>`;
+        if (user) {
+          authBtn.textContent = "Sign Out";
+          authBtn.classList.remove("btn-primary");
+          authBtn.classList.add("btn-danger");
+
+          if (userChip) {
+            userChip.textContent = user.email;
+            userChip.classList.remove("hidden");
+          }
+          if (ownerAdminBtn) {
+            if (isOwnerUser(user)) ownerAdminBtn.classList.remove("hidden");
+            else ownerAdminBtn.classList.add("hidden");
           }
         } else {
-          statusBox.innerHTML = `<div class="status-msg err">Google login error (${escapeHtml(err.code || "")}): ${escapeHtml(err.message)}. Check Firebase Console → Auth → Google & Authorized Domains, or click Instant Owner Access below.</div>`;
+          authBtn.textContent = "Sign In";
+          authBtn.classList.add("btn-primary");
+          authBtn.classList.remove("btn-danger");
+
+          if (userChip) userChip.classList.add("hidden");
+          if (ownerAdminBtn) ownerAdminBtn.classList.add("hidden");
         }
       }
-    }
 
-    function localLoginAs(roleType) {
-      if (roleType === "owner") {
-        localSessionUser = {
-          email: IMMUTABLE_OWNER_EMAIL,
-          displayName: "Mohd Bilal",
-          role: "owner"
-        };
-      } else {
-        localSessionUser = {
-          email: "member@professorfx.local",
-          displayName: "Community Trader",
-          role: "user"
-        };
-      }
-      saveLocalData(STORAGE_KEYS.localUser, localSessionUser);
-      closeLoginModal();
-      updateAuthUI();
-      renderAll();
-    }
+      function switchView(viewName) {
+        const storeView = document.getElementById("storeView");
+        const adminView = document.getElementById("adminView");
+        if (!storeView || !adminView) return;
 
-    async function signOutNow() {
-      if (auth && currentUser) {
-        try { await auth.signOut(); } catch (e) {}
-      }
-      currentUser = null;
-      localSessionUser = null;
-      localStorage.removeItem(STORAGE_KEYS.localUser);
-      if (!document.getElementById("adminView").classList.contains("hidden")) {
-        switchView("store");
-      }
-      updateAuthUI();
-      renderAll();
-    }
-
-    function updateAuthUI() {
-      const user = getEffectiveUser();
-      const authBtn = document.getElementById("authBtn");
-      const userChip = document.getElementById("userChip");
-      const ownerAdminBtn = document.getElementById("ownerAdminBtn");
-
-      if (user) {
-        authBtn.textContent = "Sign Out";
-        authBtn.classList.remove("btn-primary");
-        authBtn.classList.add("btn-danger");
-
-        userChip.textContent = user.email;
-        userChip.classList.remove("hidden");
-
-        if (isOwnerUser(user)) {
-          ownerAdminBtn.classList.remove("hidden");
+        if (viewName === "admin") {
+          if (!isOwnerUser(getEffectiveUser())) {
+            openLoginModal();
+            return;
+          }
+          storeView.classList.add("hidden");
+          adminView.classList.remove("hidden");
+          renderAdmin();
         } else {
-          ownerAdminBtn.classList.add("hidden");
+          adminView.classList.add("hidden");
+          storeView.classList.remove("hidden");
+          renderStore();
         }
-      } else {
-        authBtn.textContent = "Sign In";
-        authBtn.classList.add("btn-primary");
-        authBtn.classList.remove("btn-danger");
-
-        userChip.classList.add("hidden");
-        ownerAdminBtn.classList.add("hidden");
       }
-    }
 
-    function switchView(viewName) {
-      const storeView = document.getElementById("storeView");
-      const adminView = document.getElementById("adminView");
+      function renderAll() {
+        const ann = document.getElementById("announcementText");
+        if (ann && state.siteConfig && state.siteConfig.announcement) {
+          ann.textContent = state.siteConfig.announcement;
+        }
 
-      if (viewName === "admin") {
-        if (!isOwnerUser(getEffectiveUser())) {
-          openLoginModal();
+        const linksBox = document.getElementById("socialLinksList");
+        if (linksBox) {
+          const links = (state.siteConfig && state.siteConfig.links) || DEFAULT_SITE_CONFIG.links;
+          linksBox.innerHTML = links.map((l) => `
+            <a class="btn" href="${escapeHtml(l.url)}" target="_blank" rel="noopener noreferrer">
+              🔗 ${escapeHtml(l.label)}
+            </a>
+          `).join("");
+        }
+
+        const totalDownloads = state.apks.reduce((sum, a) => sum + (Number(a.downloads) || 0), 0);
+        const pubEl = document.getElementById("statPublishedCount");
+        const dlEl = document.getElementById("statTotalDownloads");
+        const usrEl = document.getElementById("statUsersCount");
+        const pendEl = document.getElementById("pendingCountBadge");
+
+        if (pubEl) pubEl.textContent = String(state.apks.length);
+        if (dlEl) dlEl.textContent = totalDownloads.toLocaleString();
+        if (usrEl) usrEl.textContent = String(Math.max(state.users.length, 1));
+        if (pendEl) pendEl.textContent = String(state.submissions.length);
+
+        renderStore();
+        const adminView = document.getElementById("adminView");
+        if (adminView && !adminView.classList.contains("hidden")) {
+          renderAdmin();
+        }
+      }
+
+      function renderStore() {
+        const searchEl = document.getElementById("searchInput");
+        const sortEl = document.getElementById("sortSelect");
+        const pillsEl = document.getElementById("categoryPills");
+        const grid = document.getElementById("apkGrid");
+        if (!grid || !pillsEl) return;
+
+        const q = (searchEl ? searchEl.value : "").trim().toLowerCase();
+        const sortBy = sortEl ? sortEl.value : "downloads";
+
+        const categories = ["All", ...new Set(state.apks.map((a) => a.category).filter(Boolean))];
+        pillsEl.innerHTML = categories.map((cat) => `
+          <button type="button" class="pill ${activeCategory === cat ? "active" : ""}" data-cat="${escapeAttr(cat)}">
+            ${escapeHtml(cat)}
+          </button>
+        `).join("");
+
+        pillsEl.querySelectorAll(".pill").forEach((btn) => {
+          btn.addEventListener("click", () => {
+            activeCategory = btn.getAttribute("data-cat") || "All";
+            renderStore();
+          });
+        });
+
+        const list = state.apks.filter((apk) => {
+          const matchesCat = activeCategory === "All" || apk.category === activeCategory;
+          const matchesQuery = !q ||
+            (apk.name || "").toLowerCase().includes(q) ||
+            (apk.category || "").toLowerCase().includes(q) ||
+            (apk.description || "").toLowerCase().includes(q);
+          return matchesCat && matchesQuery;
+        });
+
+        if (sortBy === "downloads") {
+          list.sort((a, b) => (Number(b.downloads) || 0) - (Number(a.downloads) || 0));
+        } else if (sortBy === "newest") {
+          list.sort((a, b) => (Number(b.createdAt) || 0) - (Number(a.createdAt) || 0));
+        } else if (sortBy === "name") {
+          list.sort((a, b) => (a.name || "").localeCompare(b.name || ""));
+        }
+
+        if (!list.length) {
+          grid.innerHTML = `<div class="panel"><p style="color:var(--muted);">No matching APKs found.</p></div>`;
           return;
         }
-        storeView.classList.add("hidden");
-        adminView.classList.remove("hidden");
-        renderAdmin();
-      } else {
-        adminView.classList.add("hidden");
-        storeView.classList.remove("hidden");
-        renderStore();
-      }
-    }
 
-    function renderAll() {
-      const ann = document.getElementById("announcementText");
-      if (ann && state.siteConfig?.announcement) {
-        ann.textContent = state.siteConfig.announcement;
-      }
-
-      const linksBox = document.getElementById("socialLinksList");
-      if (linksBox) {
-        const links = state.siteConfig?.links || DEFAULT_SITE_CONFIG.links;
-        linksBox.innerHTML = links.map((l) => `
-          <a class="btn" href="${escapeHtml(l.url)}" target="_blank" rel="noopener noreferrer">
-            🔗 ${escapeHtml(l.label)}
-          </a>
-        `).join("");
-      }
-
-      const totalDownloads = state.apks.reduce((sum, a) => sum + (Number(a.downloads) || 0), 0);
-      document.getElementById("statPublishedCount").textContent = String(state.apks.length);
-      document.getElementById("statTotalDownloads").textContent = totalDownloads.toLocaleString();
-      document.getElementById("statUsersCount").textContent = String(Math.max(state.users.length, 1));
-      document.getElementById("pendingCountBadge").textContent = String(state.submissions.length);
-
-      renderStore();
-      if (!document.getElementById("adminView").classList.contains("hidden")) {
-        renderAdmin();
-      }
-    }
-
-    function renderStore() {
-      const q = (document.getElementById("searchInput")?.value || "").trim().toLowerCase();
-      const sortBy = document.getElementById("sortSelect")?.value || "downloads";
-
-      const categories = ["All", ...new Set(state.apks.map((a) => a.category).filter(Boolean))];
-      const pillsEl = document.getElementById("categoryPills");
-      pillsEl.innerHTML = categories.map((cat) => `
-        <button class="pill ${activeCategory === cat ? "active" : ""}" onclick="setCategory('${escapeJs(cat)}')">
-          ${escapeHtml(cat)}
-        </button>
-      `).join("");
-
-      let list = state.apks.filter((apk) => {
-        const matchesCat = activeCategory === "All" || apk.category === activeCategory;
-        const matchesQuery = !q ||
-          (apk.name || "").toLowerCase().includes(q) ||
-          (apk.category || "").toLowerCase().includes(q) ||
-          (apk.description || "").toLowerCase().includes(q);
-        return matchesCat && matchesQuery;
-      });
-
-      if (sortBy === "downloads") {
-        list.sort((a, b) => (Number(b.downloads) || 0) - (Number(a.downloads) || 0));
-      } else if (sortBy === "newest") {
-        list.sort((a, b) => (Number(b.createdAt) || 0) - (Number(a.createdAt) || 0));
-      } else if (sortBy === "name") {
-        list.sort((a, b) => (a.name || "").localeCompare(b.name || ""));
-      }
-
-      const grid = document.getElementById("apkGrid");
-      if (!list.length) {
-        grid.innerHTML = `<div class="panel"><p style="color:var(--muted);">No matching APKs found.</p></div>`;
-        return;
-      }
-
-      grid.innerHTML = list.map((apk) => {
-        const initial = (apk.name || "A").charAt(0).toUpperCase();
-        return `
-          <article class="apk-card">
-            <div>
-              <div class="apk-head">
-                <div class="apk-icon">${escapeHtml(initial)}</div>
-                <div>
-                  <div class="apk-title">${escapeHtml(apk.name)}</div>
-                  <div class="apk-meta">${escapeHtml(apk.version || "v1.0")} • ${escapeHtml(apk.size || "12 MB")}</div>
+        grid.innerHTML = list.map((apk) => {
+          const initial = (apk.name || "A").charAt(0).toUpperCase();
+          return `
+            <article class="apk-card">
+              <div>
+                <div class="apk-head">
+                  <div class="apk-icon">${escapeHtml(initial)}</div>
+                  <div>
+                    <div class="apk-title">${escapeHtml(apk.name)}</div>
+                    <div class="apk-meta">${escapeHtml(apk.version || "v1.0")} • ${escapeHtml(apk.size || "12 MB")}</div>
+                  </div>
+                </div>
+                <p class="apk-desc" style="margin-top:12px;">${escapeHtml(apk.description || "")}</p>
+              </div>
+              <div>
+                <div class="apk-tags" style="margin-bottom:12px;">
+                  <span class="tag">${escapeHtml(apk.category || "Trading Tool")}</span>
+                  <span class="tag">📥 ${(Number(apk.downloads) || 0).toLocaleString()} downloads</span>
+                </div>
+                <div class="apk-footer">
+                  <span class="apk-meta">Verified Release</span>
+                  <button type="button" class="btn btn-primary" data-dl="${escapeAttr(apk.id)}">Download APK</button>
                 </div>
               </div>
-              <p class="apk-desc" style="margin-top:12px;">${escapeHtml(apk.description || "")}</p>
-            </div>
-            <div>
-              <div class="apk-tags" style="margin-bottom:12px;">
-                <span class="tag">${escapeHtml(apk.category || "Trading Tool")}</span>
-                <span class="tag">📥 ${(Number(apk.downloads) || 0).toLocaleString()} downloads</span>
+            </article>
+          `;
+        }).join("");
+
+        grid.querySelectorAll("button[data-dl]").forEach((btn) => {
+          btn.addEventListener("click", () => {
+            const id = btn.getAttribute("data-dl");
+            if (id) downloadApk(id);
+          });
+        });
+      }
+
+      async function downloadApk(apkId) {
+        const apk = state.apks.find((a) => a.id === apkId);
+        if (!apk) return;
+
+        apk.downloads = (Number(apk.downloads) || 0) + 1;
+        saveLocalData(STORAGE_KEYS.apks, state.apks);
+        renderAll();
+
+        if (db) {
+          try {
+            await db.collection("apks").doc(apk.id).set({ downloads: apk.downloads }, { merge: true });
+          } catch (e) {}
+        }
+
+        if (apk.downloadUrl && apk.downloadUrl.startsWith("http")) {
+          window.open(apk.downloadUrl, "_blank", "noopener,noreferrer");
+        } else {
+          showNotice("Started download for " + apk.name + " (" + (apk.version || "latest") + ").", false);
+        }
+      }
+
+      async function handleSubmitApk(e) {
+        e.preventDefault();
+        const statusEl = document.getElementById("submitStatus");
+        const submission = {
+          id: "sub-" + Date.now(),
+          name: document.getElementById("subName").value.trim(),
+          version: document.getElementById("subVersion").value.trim(),
+          category: document.getElementById("subCategory").value,
+          size: document.getElementById("subSize").value.trim() || "12.0 MB",
+          downloadUrl: document.getElementById("subUrl").value.trim(),
+          description: document.getElementById("subDesc").value.trim(),
+          submittedBy: (getEffectiveUser() && getEffectiveUser().email) || "guest",
+          createdAt: Date.now()
+        };
+
+        state.submissions.unshift(submission);
+        saveLocalData(STORAGE_KEYS.submissions, state.submissions);
+
+        if (db) {
+          try { await db.collection("submissions").doc(submission.id).set(submission); } catch (err) {}
+        }
+
+        e.target.reset();
+        if (statusEl) {
+          statusEl.innerHTML = `<div class="status-msg">Submitted! Owner will review this APK in the Admin Dashboard.</div>`;
+        }
+        renderAll();
+      }
+
+      function renderAdmin() {
+        if (!isOwnerUser(getEffectiveUser())) return;
+        const box = document.getElementById("adminTabContent");
+        if (!box) return;
+        const totalDownloads = state.apks.reduce((sum, a) => sum + (Number(a.downloads) || 0), 0);
+
+        if (activeAdminTab === "overview") {
+          box.innerHTML = `
+            <h3 style="margin-bottom:12px;">Overview & Analytics</h3>
+            <div class="stats-grid">
+              <div class="stat-box">
+                <div class="stat-val gold">${state.apks.length}</div>
+                <div class="stat-lbl">Published APKs</div>
               </div>
-              <div class="apk-footer">
-                <span class="apk-meta">Verified Release</span>
-                <button class="btn btn-primary" onclick="downloadApk('${escapeJs(apk.id)}')">Download APK</button>
+              <div class="stat-box">
+                <div class="stat-val">${totalDownloads.toLocaleString()}</div>
+                <div class="stat-lbl">Total Downloads</div>
+              </div>
+              <div class="stat-box">
+                <div class="stat-val gold">${state.submissions.length}</div>
+                <div class="stat-lbl">Pending Reviews</div>
               </div>
             </div>
-          </article>
-        `;
-      }).join("");
-    }
+          `;
+        } else if (activeAdminTab === "upload") {
+          box.innerHTML = `
+            <h3 style="margin-bottom:12px;">Upload / Publish New APK</h3>
+            <form id="adminAddApkForm">
+              <div class="form-grid">
+                <div class="field">
+                  <label>APK Name *</label>
+                  <input id="admApkName" class="text-input" required placeholder="e.g. ICT Killzone Pro" />
+                </div>
+                <div class="field">
+                  <label>Version *</label>
+                  <input id="admApkVer" class="text-input" required placeholder="e.g. v1.0.0" />
+                </div>
+                <div class="field">
+                  <label>Category *</label>
+                  <select id="admApkCat" class="select-input">
+                    <option value="ICT / SMC Tools">ICT / SMC Tools</option>
+                    <option value="Risk & Calculators">Risk & Calculators</option>
+                    <option value="Trading Journals">Trading Journals</option>
+                    <option value="Market Utilities">Market Utilities</option>
+                  </select>
+                </div>
+                <div class="field">
+                  <label>Size</label>
+                  <input id="admApkSize" class="text-input" placeholder="e.g. 14.5 MB" />
+                </div>
+              </div>
+              <div class="field" style="margin-bottom:12px;">
+                <label>Download URL *</label>
+                <input id="admApkUrl" type="url" class="text-input" required placeholder="https://..." />
+              </div>
+              <div class="field" style="margin-bottom:14px;">
+                <label>Description *</label>
+                <textarea id="admApkDesc" rows="3" class="textarea-input" required></textarea>
+              </div>
+              <button type="submit" class="btn btn-primary">Publish APK to Store</button>
+              <div id="adminActionMsg"></div>
+            </form>
+          `;
+          const form = document.getElementById("adminAddApkForm");
+          if (form) form.addEventListener("submit", handleAdminAddApk);
+        } else if (activeAdminTab === "submissions") {
+          if (!state.submissions.length) {
+            box.innerHTML = `<h3>Submission Requests</h3><p style="color:var(--muted); margin-top:8px;">No pending APK submissions.</p>`;
+            return;
+          }
+          box.innerHTML = `<h3 style="margin-bottom:12px;">Pending APK Submissions</h3>` + state.submissions.map((sub) => `
+            <div class="list-item">
+              <div>
+                <strong>${escapeHtml(sub.name)}</strong> <span class="tag">${escapeHtml(sub.version)}</span>
+                <div class="apk-meta">${escapeHtml(sub.category)} • By ${escapeHtml(sub.submittedBy || "user")}</div>
+                <div class="apk-meta">${escapeHtml(sub.description)}</div>
+              </div>
+              <div style="display:flex; gap:8px;">
+                <button type="button" class="btn btn-primary" data-approve="${escapeAttr(sub.id)}">Approve & Publish</button>
+                <button type="button" class="btn btn-danger" data-reject="${escapeAttr(sub.id)}">Reject</button>
+              </div>
+            </div>
+          `).join("");
+          box.querySelectorAll("button[data-approve]").forEach((btn) => {
+            btn.addEventListener("click", () => approveSubmission(btn.getAttribute("data-approve")));
+          });
+          box.querySelectorAll("button[data-reject]").forEach((btn) => {
+            btn.addEventListener("click", () => rejectSubmission(btn.getAttribute("data-reject")));
+          });
+        } else if (activeAdminTab === "published") {
+          box.innerHTML = `<h3 style="margin-bottom:12px;">Published APKs (${state.apks.length})</h3>` + state.apks.map((apk) => `
+            <div class="list-item">
+              <div>
+                <strong>${escapeHtml(apk.name)}</strong> <span class="tag">${escapeHtml(apk.version)}</span>
+                <div class="apk-meta">${escapeHtml(apk.category)} • 📥 ${Number(apk.downloads) || 0} downloads</div>
+              </div>
+              <button type="button" class="btn btn-danger" data-del="${escapeAttr(apk.id)}">Delete</button>
+            </div>
+          `).join("");
+          box.querySelectorAll("button[data-del]").forEach((btn) => {
+            btn.addEventListener("click", () => deleteApk(btn.getAttribute("data-del")));
+          });
+        } else if (activeAdminTab === "settings") {
+          const linksText = ((state.siteConfig && state.siteConfig.links) || [])
+            .map((l) => `${l.label} | ${l.url}`)
+            .join("
+");
+          box.innerHTML = `
+            <h3 style="margin-bottom:12px;">Announcement & Community Links</h3>
+            <form id="siteConfigForm">
+              <div class="field" style="margin-bottom:12px;">
+                <label>Top Announcement Banner</label>
+                <input id="cfgAnnouncement" class="text-input" value="${escapeAttr((state.siteConfig && state.siteConfig.announcement) || "")}" />
+              </div>
+              <div class="field" style="margin-bottom:14px;">
+                <label>Links (one per line: Label | URL)</label>
+                <textarea id="cfgLinks" rows="4" class="textarea-input">${escapeHtml(linksText)}</textarea>
+              </div>
+              <button type="submit" class="btn btn-primary">Save Settings</button>
+              <div id="adminActionMsg"></div>
+            </form>
+          `;
+          const form = document.getElementById("siteConfigForm");
+          if (form) form.addEventListener("submit", handleSaveSiteConfig);
+        } else if (activeAdminTab === "cloud") {
+          const activeCfg = getActiveFirebaseConfig();
+          box.innerHTML = `
+            <h3 style="margin-bottom:8px;">Cloud & Firebase Configuration</h3>
+            <p style="font-size:13px; color:var(--muted); margin-bottom:12px;">
+              Project: <strong>professor-fx-community-30</strong>
+            </p>
+            <div class="field" style="margin-bottom:12px;">
+              <label>Firebase Web Config JSON / Object</label>
+              <textarea id="firebaseConfigInput" rows="10" class="textarea-input">${escapeHtml(JSON.stringify(activeCfg, null, 2))}</textarea>
+            </div>
+            <div style="display:flex; gap:10px; flex-wrap:wrap;">
+              <button id="saveFbCfgBtn" type="button" class="btn btn-primary">Save & Reconnect Firebase</button>
+              <button id="resetFbCfgBtn" type="button" class="btn">Reset to Project Config</button>
+            </div>
+            <div id="adminActionMsg"></div>
+          `;
+          const saveBtn = document.getElementById("saveFbCfgBtn");
+          const resetBtn = document.getElementById("resetFbCfgBtn");
+          if (saveBtn) saveBtn.addEventListener("click", saveCustomFirebaseConfig);
+          if (resetBtn) resetBtn.addEventListener("click", resetDefaultFirebaseConfig);
+        }
+      }
 
-    function setCategory(cat) {
-      activeCategory = cat;
-      renderStore();
-    }
+      async function handleAdminAddApk(e) {
+        e.preventDefault();
+        const newApk = {
+          id: "apk-" + Date.now(),
+          name: document.getElementById("admApkName").value.trim(),
+          version: document.getElementById("admApkVer").value.trim(),
+          category: document.getElementById("admApkCat").value,
+          size: document.getElementById("admApkSize").value.trim() || "12.0 MB",
+          downloadUrl: document.getElementById("admApkUrl").value.trim(),
+          description: document.getElementById("admApkDesc").value.trim(),
+          downloads: 0,
+          createdAt: Date.now()
+        };
 
-    async function downloadApk(apkId) {
-      const apk = state.apks.find((a) => a.id === apkId);
-      if (!apk) return;
+        state.apks.unshift(newApk);
+        saveLocalData(STORAGE_KEYS.apks, state.apks);
+        if (db) {
+          try { await db.collection("apks").doc(newApk.id).set(newApk); } catch (err) {}
+        }
+        e.target.reset();
+        const msgEl = document.getElementById("adminActionMsg");
+        if (msgEl) msgEl.innerHTML = `<div class="status-msg">APK published successfully!</div>`;
+        renderAll();
+      }
 
-      apk.downloads = (Number(apk.downloads) || 0) + 1;
-      saveLocalData(STORAGE_KEYS.apks, state.apks);
-      renderAll();
+      async function approveSubmission(subId) {
+        const idx = state.submissions.findIndex((s) => s.id === subId);
+        if (idx < 0) return;
+        const sub = state.submissions[idx];
 
-      if (db) {
+        const publishedApk = {
+          id: "apk-" + Date.now(),
+          name: sub.name,
+          version: sub.version,
+          category: sub.category,
+          size: sub.size || "12.0 MB",
+          downloadUrl: sub.downloadUrl,
+          description: sub.description,
+          downloads: 0,
+          createdAt: Date.now()
+        };
+
+        state.submissions.splice(idx, 1);
+        state.apks.unshift(publishedApk);
+        saveLocalData(STORAGE_KEYS.submissions, state.submissions);
+        saveLocalData(STORAGE_KEYS.apks, state.apks);
+
+        if (db) {
+          try {
+            await db.collection("apks").doc(publishedApk.id).set(publishedApk);
+            await db.collection("submissions").doc(subId).delete();
+          } catch (err) {}
+        }
+        renderAll();
+      }
+
+      async function rejectSubmission(subId) {
+        state.submissions = state.submissions.filter((s) => s.id !== subId);
+        saveLocalData(STORAGE_KEYS.submissions, state.submissions);
+        if (db) {
+          try { await db.collection("submissions").doc(subId).delete(); } catch (err) {}
+        }
+        renderAll();
+      }
+
+      async function deleteApk(apkId) {
+        state.apks = state.apks.filter((a) => a.id !== apkId);
+        saveLocalData(STORAGE_KEYS.apks, state.apks);
+        if (db) {
+          try { await db.collection("apks").doc(apkId).delete(); } catch (err) {}
+        }
+        renderAll();
+      }
+
+      async function handleSaveSiteConfig(e) {
+        e.preventDefault();
+        const announcement = document.getElementById("cfgAnnouncement").value.trim();
+        const rawLines = document.getElementById("cfgLinks").value.split("
+");
+        const links = rawLines
+          .map((line) => line.split("|"))
+          .filter((parts) => parts.length >= 2 && parts[0].trim() && parts[1].trim())
+          .map((parts) => ({ label: parts[0].trim(), url: parts[1].trim() }));
+
+        state.siteConfig = { announcement, links };
+        saveLocalData(STORAGE_KEYS.siteConfig, state.siteConfig);
+
+        if (db) {
+          try { await db.collection("siteConfig").doc("main").set(state.siteConfig, { merge: true }); } catch (err) {}
+        }
+        const msgEl = document.getElementById("adminActionMsg");
+        if (msgEl) msgEl.innerHTML = `<div class="status-msg">Settings saved!</div>`;
+        renderAll();
+      }
+
+      function saveCustomFirebaseConfig() {
+        const raw = document.getElementById("firebaseConfigInput").value.trim();
+        const msgEl = document.getElementById("adminActionMsg");
         try {
-          await db.collection("apks").doc(apk.id).set({ downloads: apk.downloads }, { merge: true });
+          const cleaned = raw
+            .replace(/const\s+firebaseConfig\s*=\s*/, "")
+            .replace(/;\s*$/, "");
+          const parsed = new Function("return (" + cleaned + ");")();
+          if (!parsed || !parsed.apiKey || !parsed.projectId) {
+            throw new Error("Config must contain apiKey and projectId");
+          }
+          safeSetStorage(STORAGE_KEYS.customConfig, JSON.stringify(parsed));
+          if (msgEl) msgEl.innerHTML = `<div class="status-msg">Saved! Reloading to connect Live Cloud...</div>`;
+          setTimeout(() => location.reload(), 600);
+        } catch (err) {
+          if (msgEl) msgEl.innerHTML = `<div class="status-msg err">Invalid config: ${escapeHtml(err.message)}</div>`;
+        }
+      }
+
+      function resetDefaultFirebaseConfig() {
+        safeRemoveStorage(STORAGE_KEYS.customConfig);
+        location.reload();
+      }
+
+      async function syncUserRecord(user) {
+        if (!user || !user.email) return;
+        const role = isOwnerUser(user) ? "owner" : "user";
+        const record = {
+          uid: user.uid,
+          email: user.email,
+          name: user.displayName || user.email.split("@")[0],
+          role,
+          lastLogin: Date.now()
+        };
+
+        const idx = state.users.findIndex((u) => (u.email || "").toLowerCase() === user.email.toLowerCase());
+        if (idx >= 0) state.users[idx] = Object.assign({}, state.users[idx], record);
+        else state.users.push(record);
+        saveLocalData(STORAGE_KEYS.users, state.users);
+
+        if (db && user.uid) {
+          try {
+            await db.collection("users").doc(user.uid).set(record, { merge: true });
+          } catch (e) {}
+        }
+      }
+
+      function attachFirestoreListeners() {
+        if (!db) return;
+        try {
+          db.collection("apks").onSnapshot((snap) => {
+            if (!snap.empty) {
+              state.apks = snap.docs.map((d) => Object.assign({ id: d.id }, d.data()));
+              saveLocalData(STORAGE_KEYS.apks, state.apks);
+            }
+            renderAll();
+          }, () => {});
+
+          db.collection("submissions").onSnapshot((snap) => {
+            state.submissions = snap.docs.map((d) => Object.assign({ id: d.id }, d.data()));
+            saveLocalData(STORAGE_KEYS.submissions, state.submissions);
+            renderAll();
+          }, () => {});
+
+          db.collection("siteConfig").doc("main").onSnapshot((doc) => {
+            if (doc.exists) {
+              state.siteConfig = Object.assign({}, DEFAULT_SITE_CONFIG, doc.data());
+              saveLocalData(STORAGE_KEYS.siteConfig, state.siteConfig);
+              renderAll();
+            }
+          }, () => {});
+
+          db.collection("users").onSnapshot((snap) => {
+            if (!snap.empty) {
+              state.users = snap.docs.map((d) => Object.assign({ id: d.id }, d.data()));
+              saveLocalData(STORAGE_KEYS.users, state.users);
+              renderAll();
+            }
+          }, () => {});
         } catch (e) {}
       }
 
-      if (apk.downloadUrl && apk.downloadUrl.startsWith("http")) {
-        window.open(apk.downloadUrl, "_blank", "noopener,noreferrer");
-      } else {
-        alert("Downloading " + apk.name + " (" + (apk.version || "latest") + ")...");
-      }
-    }
-
-    function openSubmitModal() {
-      document.getElementById("submitStatus").innerHTML = "";
-      document.getElementById("submitModal").classList.add("open");
-    }
-
-    function closeSubmitModal() {
-      document.getElementById("submitModal").classList.remove("open");
-    }
-
-    async function handleSubmitApk(e) {
-      e.preventDefault();
-      const statusEl = document.getElementById("submitStatus");
-      const submission = {
-        id: "sub-" + Date.now(),
-        name: document.getElementById("subName").value.trim(),
-        version: document.getElementById("subVersion").value.trim(),
-        category: document.getElementById("subCategory").value,
-        size: document.getElementById("subSize").value.trim() || "12.0 MB",
-        downloadUrl: document.getElementById("subUrl").value.trim(),
-        description: document.getElementById("subDesc").value.trim(),
-        submittedBy: getEffectiveUser()?.email || "guest",
-        createdAt: Date.now()
-      };
-
-      state.submissions.unshift(submission);
-      saveLocalData(STORAGE_KEYS.submissions, state.submissions);
-
-      if (db) {
-        try { await db.collection("submissions").doc(submission.id).set(submission); } catch (err) {}
-      }
-
-      e.target.reset();
-      statusEl.innerHTML = `<div class="status-msg">Submitted! Owner will review this APK in the Admin Dashboard.</div>`;
-      renderAll();
-    }
-
-    function selectAdminTab(tab) {
-      activeAdminTab = tab;
-      document.querySelectorAll(".admin-nav-btn").forEach((btn) => {
-        btn.classList.toggle("active", btn.dataset.tab === tab);
-      });
-      renderAdmin();
-    }
-
-    function renderAdmin() {
-      if (!isOwnerUser(getEffectiveUser())) return;
-      const box = document.getElementById("adminTabContent");
-      const totalDownloads = state.apks.reduce((sum, a) => sum + (Number(a.downloads) || 0), 0);
-
-      if (activeAdminTab === "overview") {
-        box.innerHTML = `
-          <h3 style="margin-bottom:12px;">Overview & Analytics</h3>
-          <div class="stats-grid">
-            <div class="stat-box">
-              <div class="stat-val gold">${state.apks.length}</div>
-              <div class="stat-lbl">Published APKs</div>
-            </div>
-            <div class="stat-box">
-              <div class="stat-val">${totalDownloads.toLocaleString()}</div>
-              <div class="stat-lbl">Total Downloads</div>
-            </div>
-            <div class="stat-box">
-              <div class="stat-val gold">${state.submissions.length}</div>
-              <div class="stat-lbl">Pending Reviews</div>
-            </div>
-          </div>
-        `;
-      } else if (activeAdminTab === "upload") {
-        box.innerHTML = `
-          <h3 style="margin-bottom:12px;">Upload / Publish New APK</h3>
-          <form onsubmit="handleAdminAddApk(event)">
-            <div class="form-grid">
-              <div class="field">
-                <label>APK Name *</label>
-                <input id="admApkName" class="text-input" required placeholder="e.g. ICT Killzone Pro" />
-              </div>
-              <div class="field">
-                <label>Version *</label>
-                <input id="admApkVer" class="text-input" required placeholder="e.g. v1.0.0" />
-              </div>
-              <div class="field">
-                <label>Category *</label>
-                <select id="admApkCat" class="select-input">
-                  <option value="ICT / SMC Tools">ICT / SMC Tools</option>
-                  <option value="Risk & Calculators">Risk & Calculators</option>
-                  <option value="Trading Journals">Trading Journals</option>
-                  <option value="Market Utilities">Market Utilities</option>
-                </select>
-              </div>
-              <div class="field">
-                <label>Size</label>
-                <input id="admApkSize" class="text-input" placeholder="e.g. 14.5 MB" />
-              </div>
-            </div>
-            <div class="field" style="margin-bottom:12px;">
-              <label>Download URL *</label>
-              <input id="admApkUrl" type="url" class="text-input" required placeholder="https://..." />
-            </div>
-            <div class="field" style="margin-bottom:14px;">
-              <label>Description *</label>
-              <textarea id="admApkDesc" rows="3" class="textarea-input" required></textarea>
-            </div>
-            <button type="submit" class="btn btn-primary">Publish APK to Store</button>
-            <div id="adminActionMsg"></div>
-          </form>
-        `;
-      } else if (activeAdminTab === "submissions") {
-        if (!state.submissions.length) {
-          box.innerHTML = `<h3>Submission Requests</h3><p style="color:var(--muted); margin-top:8px;">No pending APK submissions.</p>`;
+      function bootFirebase() {
+        if (firebaseBooted) return;
+        const badge = document.getElementById("cloudStatusBadge");
+        if (!window.firebase || !window.firebase.auth || !window.firebase.firestore) {
+          if (badge) {
+            badge.textContent = "LOCAL / READY";
+            badge.classList.add("local");
+          }
           return;
         }
-        box.innerHTML = `<h3 style="margin-bottom:12px;">Pending APK Submissions</h3>` + state.submissions.map((sub) => `
-          <div class="list-item">
-            <div>
-              <strong>${escapeHtml(sub.name)}</strong> <span class="tag">${escapeHtml(sub.version)}</span>
-              <div class="apk-meta">${escapeHtml(sub.category)} • By ${escapeHtml(sub.submittedBy || "user")}</div>
-              <div class="apk-meta">${escapeHtml(sub.description)}</div>
-            </div>
-            <div style="display:flex; gap:8px;">
-              <button class="btn btn-primary" onclick="approveSubmission('${escapeJs(sub.id)}')">Approve & Publish</button>
-              <button class="btn btn-danger" onclick="rejectSubmission('${escapeJs(sub.id)}')">Reject</button>
-            </div>
-          </div>
-        `).join("");
-      } else if (activeAdminTab === "published") {
-        box.innerHTML = `<h3 style="margin-bottom:12px;">Published APKs (${state.apks.length})</h3>` + state.apks.map((apk) => `
-          <div class="list-item">
-            <div>
-              <strong>${escapeHtml(apk.name)}</strong> <span class="tag">${escapeHtml(apk.version)}</span>
-              <div class="apk-meta">${escapeHtml(apk.category)} • 📥 ${Number(apk.downloads) || 0} downloads</div>
-            </div>
-            <button class="btn btn-danger" onclick="deleteApk('${escapeJs(apk.id)}')">Delete</button>
-          </div>
-        `).join("");
-      } else if (activeAdminTab === "settings") {
-        const linksText = (state.siteConfig?.links || [])
-          .map((l) => `${l.label} | ${l.url}`)
-          .join("\n");
-        box.innerHTML = `
-          <h3 style="margin-bottom:12px;">Announcement & Community Links</h3>
-          <form onsubmit="handleSaveSiteConfig(event)">
-            <div class="field" style="margin-bottom:12px;">
-              <label>Top Announcement Banner</label>
-              <input id="cfgAnnouncement" class="text-input" value="${escapeAttr(state.siteConfig?.announcement || "")}" />
-            </div>
-            <div class="field" style="margin-bottom:14px;">
-              <label>Links (one per line: Label | URL)</label>
-              <textarea id="cfgLinks" rows="4" class="textarea-input">${escapeHtml(linksText)}</textarea>
-            </div>
-            <button type="submit" class="btn btn-primary">Save Settings</button>
-            <div id="adminActionMsg"></div>
-          </form>
-        `;
-      } else if (activeAdminTab === "cloud") {
-        const activeCfg = getActiveFirebaseConfig();
-        box.innerHTML = `
-          <h3 style="margin-bottom:8px;">Cloud & Firebase Configuration</h3>
-          <p style="font-size:13px; color:var(--muted); margin-bottom:12px;">
-            Project: <strong>professor-fx-community-30</strong>
-          </p>
-          <div class="field" style="margin-bottom:12px;">
-            <label>Firebase Web Config JSON / Object</label>
-            <textarea id="firebaseConfigInput" rows="10" class="textarea-input">${escapeHtml(JSON.stringify(activeCfg, null, 2))}</textarea>
-          </div>
-          <div style="display:flex; gap:10px; flex-wrap:wrap;">
-            <button class="btn btn-primary" onclick="saveCustomFirebaseConfig()">Save & Reconnect Firebase</button>
-            <button class="btn" onclick="resetDefaultFirebaseConfig()">Reset to Project Config</button>
-          </div>
-          <div id="adminActionMsg"></div>
-        `;
-      }
-    }
-
-    async function handleAdminAddApk(e) {
-      e.preventDefault();
-      const newApk = {
-        id: "apk-" + Date.now(),
-        name: document.getElementById("admApkName").value.trim(),
-        version: document.getElementById("admApkVer").value.trim(),
-        category: document.getElementById("admApkCat").value,
-        size: document.getElementById("admApkSize").value.trim() || "12.0 MB",
-        downloadUrl: document.getElementById("admApkUrl").value.trim(),
-        description: document.getElementById("admApkDesc").value.trim(),
-        downloads: 0,
-        createdAt: Date.now()
-      };
-
-      state.apks.unshift(newApk);
-      saveLocalData(STORAGE_KEYS.apks, state.apks);
-      if (db) {
-        try { await db.collection("apks").doc(newApk.id).set(newApk); } catch (err) {}
-      }
-      e.target.reset();
-      document.getElementById("adminActionMsg").innerHTML = `<div class="status-msg">APK published successfully!</div>`;
-      renderAll();
-    }
-
-    async function approveSubmission(subId) {
-      const idx = state.submissions.findIndex((s) => s.id === subId);
-      if (idx < 0) return;
-      const sub = state.submissions[idx];
-
-      const publishedApk = {
-        id: "apk-" + Date.now(),
-        name: sub.name,
-        version: sub.version,
-        category: sub.category,
-        size: sub.size || "12.0 MB",
-        downloadUrl: sub.downloadUrl,
-        description: sub.description,
-        downloads: 0,
-        createdAt: Date.now()
-      };
-
-      state.submissions.splice(idx, 1);
-      state.apks.unshift(publishedApk);
-      saveLocalData(STORAGE_KEYS.submissions, state.submissions);
-      saveLocalData(STORAGE_KEYS.apks, state.apks);
-
-      if (db) {
+        firebaseBooted = true;
+        const cfg = getActiveFirebaseConfig();
         try {
-          await db.collection("apks").doc(publishedApk.id).set(publishedApk);
-          await db.collection("submissions").doc(subId).delete();
-        } catch (err) {}
-      }
-      renderAll();
-    }
-
-    async function rejectSubmission(subId) {
-      state.submissions = state.submissions.filter((s) => s.id !== subId);
-      saveLocalData(STORAGE_KEYS.submissions, state.submissions);
-      if (db) {
-        try { await db.collection("submissions").doc(subId).delete(); } catch (err) {}
-      }
-      renderAll();
-    }
-
-    async function deleteApk(apkId) {
-      if (!confirm("Delete this APK from the store?")) return;
-      state.apks = state.apks.filter((a) => a.id !== apkId);
-      saveLocalData(STORAGE_KEYS.apks, state.apks);
-      if (db) {
-        try { await db.collection("apks").doc(apkId).delete(); } catch (err) {}
-      }
-      renderAll();
-    }
-
-    async function handleSaveSiteConfig(e) {
-      e.preventDefault();
-      const announcement = document.getElementById("cfgAnnouncement").value.trim();
-      const rawLines = document.getElementById("cfgLinks").value.split("\n");
-      const links = rawLines
-        .map((line) => line.split("|"))
-        .filter((parts) => parts.length >= 2 && parts[0].trim() && parts[1].trim())
-        .map((parts) => ({ label: parts[0].trim(), url: parts[1].trim() }));
-
-      state.siteConfig = { announcement, links };
-      saveLocalData(STORAGE_KEYS.siteConfig, state.siteConfig);
-
-      if (db) {
-        try { await db.collection("siteConfig").doc("main").set(state.siteConfig, { merge: true }); } catch (err) {}
-      }
-      document.getElementById("adminActionMsg").innerHTML = `<div class="status-msg">Settings saved!</div>`;
-      renderAll();
-    }
-
-    function saveCustomFirebaseConfig() {
-      const raw = document.getElementById("firebaseConfigInput").value.trim();
-      const msgEl = document.getElementById("adminActionMsg");
-      try {
-        const cleaned = raw
-          .replace(/const\s+firebaseConfig\s*=\s*/, "")
-          .replace(/;\s*$/, "");
-        const parsed = new Function("return (" + cleaned + ");")();
-        if (!parsed || !parsed.apiKey || !parsed.projectId) {
-          throw new Error("Config must contain apiKey and projectId");
+          if (!window.firebase.apps.length) {
+            window.firebase.initializeApp(cfg);
+          }
+          auth = window.firebase.auth();
+          db = window.firebase.firestore();
+          if (badge) {
+            badge.textContent = "CLOUD CONNECTED";
+            badge.classList.remove("local");
+          }
+          auth.getRedirectResult().catch((err) => {
+            if (err && err.code) {
+              showNotice("Google redirect note (" + err.code + "): Use Instant Owner Access or check Firebase Console.", true);
+            }
+          });
+          auth.onAuthStateChanged(async (user) => {
+            currentUser = user;
+            if (user) {
+              await syncUserRecord(user);
+            }
+            updateAuthUI();
+            renderAll();
+          });
+          attachFirestoreListeners();
+        } catch (e) {
+          if (badge) {
+            badge.textContent = "LOCAL / READY";
+            badge.classList.add("local");
+          }
         }
-        localStorage.setItem(STORAGE_KEYS.customConfig, JSON.stringify(parsed));
-        msgEl.innerHTML = `<div class="status-msg">Saved! Reloading to connect Live Cloud...</div>`;
-        setTimeout(() => location.reload(), 600);
-      } catch (err) {
-        msgEl.innerHTML = `<div class="status-msg err">Invalid config: ${escapeHtml(err.message)}</div>`;
       }
-    }
 
-    function resetDefaultFirebaseConfig() {
-      localStorage.removeItem(STORAGE_KEYS.customConfig);
-      location.reload();
-    }
+      window.__pfxBootFirebase = bootFirebase;
 
-    function escapeHtml(str) {
-      return String(str ?? "")
-        .replace(/&/g, "&amp;")
-        .replace(/</g, "&lt;")
-        .replace(/>/g, "&gt;")
-        .replace(/"/g, "&quot;");
-    }
+      function escapeHtml(str) {
+        return String(str == null ? "" : str)
+          .replace(/&/g, "&amp;")
+          .replace(/</g, "&lt;")
+          .replace(/>/g, "&gt;")
+          .replace(/"/g, "&quot;");
+      }
 
-    function escapeAttr(str) {
-      return escapeHtml(str).replace(/'/g, "&#39;");
-    }
+      function escapeAttr(str) {
+        return escapeHtml(str).replace(/'/g, "&#39;");
+      }
 
-    function escapeJs(str) {
-      return String(str ?? "").replace(/\/g, "\\").replace(/'/g, "\'");
-    }
+      function bindEvents() {
+        const mapClicks = [
+          ["navStoreBtn", () => switchView("store")],
+          ["navSubmitBtn", openSubmitModal],
+          ["ownerAdminBtn", () => switchView("admin")],
+          ["authBtn", openLoginModal],
+          ["heroBrowseBtn", () => {
+            const s = document.getElementById("searchInput");
+            if (s) s.focus();
+          }],
+          ["heroSubmitBtn", openSubmitModal],
+          ["heroLoginBtn", openLoginModal],
+          ["backToStoreBtn", () => switchView("store")],
+          ["closeLoginModalBtn", closeLoginModal],
+          ["googleLoginBtn", signInWithGoogleAction],
+          ["instantOwnerLoginBtn", () => localLoginAs("owner")],
+          ["instantMemberLoginBtn", () => localLoginAs("user")],
+          ["closeSubmitModalBtn", closeSubmitModal]
+        ];
 
-    initFirebase();
-    renderAll();
+        mapClicks.forEach(([id, fn]) => {
+          const el = document.getElementById(id);
+          if (el) el.addEventListener("click", fn);
+        });
+
+        document.querySelectorAll(".admin-nav-btn").forEach((btn) => {
+          btn.addEventListener("click", () => {
+            activeAdminTab = btn.getAttribute("data-tab") || "overview";
+            document.querySelectorAll(".admin-nav-btn").forEach((b) => {
+              b.classList.toggle("active", b === btn);
+            });
+            renderAdmin();
+          });
+        });
+
+        const searchEl = document.getElementById("searchInput");
+        const sortEl = document.getElementById("sortSelect");
+        const subForm = document.getElementById("submitApkForm");
+
+        if (searchEl) searchEl.addEventListener("input", renderStore);
+        if (sortEl) sortEl.addEventListener("change", renderStore);
+        if (subForm) subForm.addEventListener("submit", handleSubmitApk);
+
+        const loginModal = document.getElementById("loginModal");
+        const submitModal = document.getElementById("submitModal");
+        if (loginModal) {
+          loginModal.addEventListener("click", (e) => {
+            if (e.target === loginModal) closeLoginModal();
+          });
+        }
+        if (submitModal) {
+          submitModal.addEventListener("click", (e) => {
+            if (e.target === submitModal) closeSubmitModal();
+          });
+        }
+      }
+
+      function init() {
+        bindEvents();
+        updateAuthUI();
+        renderAll();
+        bootFirebase();
+      }
+
+      if (document.readyState === "loading") {
+        document.addEventListener("DOMContentLoaded", init);
+      } else {
+        init();
+      }
+    })();
   </script>
 </body>
 </html>
