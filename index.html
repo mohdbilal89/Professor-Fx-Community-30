@@ -551,7 +551,7 @@
         <a href="#directSubmitBox" id="navSubmitBtn" class="btn">Submit APK</a>
         <a href="#adminView" id="ownerAdminBtn" class="btn btn-owner hidden">Owner Admin</a>
         <span id="userChip" class="tag hidden"></span>
-        <a href="#directAccessBox" id="authBtn" class="btn btn-primary">Sign In</a>
+        <a href="#adminView" id="authBtn" class="btn btn-primary" onclick="if(window.__pfxOwnerLogin){window.__pfxOwnerLogin();return false;}">Sign In</a>
       </div>
     </div>
   </header>
@@ -575,15 +575,15 @@
           <div style="display:flex; gap:10px; flex-wrap:wrap;">
             <a href="#catalogSection" id="heroBrowseBtn" class="btn btn-primary">Browse APKs</a>
             <a href="#directSubmitBox" id="heroSubmitBtn" class="btn">Submit Community APK</a>
-            <a href="#directAccessBox" id="heroLoginBtn" class="btn btn-owner">Owner / Member Sign In</a>
+            <a href="#adminView" id="heroLoginBtn" class="btn btn-owner" onclick="if(window.__pfxOwnerLogin){window.__pfxOwnerLogin();return false;}">Owner / Member Sign In</a>
           </div>
           <div class="stats-grid">
             <div class="stat-box">
-              <div id="statPublishedCount" class="stat-val gold">4</div>
+              <div id="statPublishedCount" class="stat-val gold">0</div>
               <div class="stat-lbl">Published APKs</div>
             </div>
             <div class="stat-box">
-              <div id="statTotalDownloads" class="stat-val">3,073</div>
+              <div id="statTotalDownloads" class="stat-val">0</div>
               <div class="stat-lbl">Total Downloads</div>
             </div>
             <div class="stat-box">
@@ -612,7 +612,7 @@
           Tap below to enter the Owner Admin Dashboard immediately, continue as a Community Member, or sign in with Google.
         </p>
         <div style="display:flex; gap:10px; flex-wrap:wrap;">
-          <button id="instantOwnerLoginBtn" type="button" class="btn btn-owner">Open Owner Admin (md.bilal7055@gmail.com)</button>
+          <button id="instantOwnerLoginBtn" type="button" class="btn btn-owner" onclick="window.__pfxOwnerLogin && window.__pfxOwnerLogin()">Open Owner Admin (md.bilal7055@gmail.com)</button>
           <button id="instantMemberLoginBtn" type="button" class="btn">Member Access</button>
           <button id="googleLoginBtn" type="button" class="btn btn-primary">Google Sign-In</button>
           <button id="directSignOutBtn" type="button" class="btn btn-danger hidden">Sign Out</button>
@@ -718,52 +718,7 @@
         measurementId: "G-1EKZCG9516"
       };
 
-      const SEED_APKS = [
-        {
-          id: "apk-pro-terminal",
-          name: "Professor Fx Pro Terminal",
-          version: "v4.2.0",
-          category: "ICT / SMC Tools",
-          size: "18.4 MB",
-          downloads: 1482,
-          createdAt: 1732000000000,
-          description: "Session killzone reference, liquidity checklist, and structured trade execution helper for XAUUSD, EURUSD, and NAS100.",
-          downloadUrl: "#download-pro-terminal"
-        },
-        {
-          id: "apk-risk-guard",
-          name: "FX Prop Firm Risk & Lot Guard",
-          version: "v2.4.1",
-          category: "Risk & Calculators",
-          size: "11.6 MB",
-          downloads: 956,
-          createdAt: 1732500000000,
-          description: "Calculate exact position size for 1% risk rules, stop-loss pip distance, and daily drawdown protection.",
-          downloadUrl: "#download-risk-guard"
-        },
-        {
-          id: "apk-msnr-scanner",
-          name: "MSNR Sniper Zone Scanner",
-          version: "v1.9.0",
-          category: "ICT / SMC Tools",
-          size: "15.2 MB",
-          downloads: 634,
-          createdAt: 1733000000000,
-          description: "Multi-timeframe Key Level, Quasimodo (QM), and SBR/RBS zone workflow companion with 1:3 RR planning.",
-          downloadUrl: "#download-msnr-scanner"
-        },
-        {
-          id: "apk-fx-journal",
-          name: "Professor FX Journal",
-          version: "v1.0.0",
-          category: "Trading Journals",
-          size: "13.8 MB",
-          downloads: 1,
-          createdAt: 1733500000000,
-          description: "Track strategy setups, R-multiples, daily discipline score, and post-session review notes.",
-          downloadUrl: "#download-fx-journal"
-        }
-      ];
+      const SEED_APKS = [];
 
       const DEFAULT_SITE_CONFIG = {
         announcement: "Professor Fx Community Live — Official APK Store & Smart Money Utilities by Mohd Bilal.",
@@ -870,17 +825,8 @@
         banner.classList.remove("hidden");
       }
 
-      function focusAccessSection() {
-        if (getEffectiveUser()) {
-          if (isOwnerUser(getEffectiveUser())) {
-            switchView("admin");
-          }
-          return;
-        }
-        const box = document.getElementById("directAccessBox");
-        if (box) {
-          box.scrollIntoView({ behavior: "smooth", block: "center" });
-        }
+            function focusAccessSection() {
+        localLoginAs("owner");
       }
 
       function loadFirebaseSdkIfNeeded(cb) {
@@ -970,7 +916,12 @@
         updateAuthUI();
         renderAll();
         if (roleType === "owner") {
-          switchView("admin");
+          const storeView = document.getElementById("storeView");
+          const adminView = document.getElementById("adminView");
+          if (storeView) storeView.classList.add("hidden");
+          if (adminView) adminView.classList.remove("hidden");
+          renderAdmin();
+          window.scrollTo(0, 0);
         }
       }
 
@@ -1641,8 +1592,9 @@
         if (heroLoginBtn) {
           heroLoginBtn.addEventListener("click", (e) => {
             e.preventDefault();
-            focusAccessSection();
+            localLoginAs("owner");
           });
+        });
         }
         if (backToStoreBtn) {
           backToStoreBtn.addEventListener("click", () => switchView("store"));
@@ -1679,7 +1631,14 @@
         if (subForm) subForm.addEventListener("submit", handleSubmitApk);
       }
 
+      window.__pfxOwnerLogin = function () { localLoginAs("owner"); };
       function init() {
+        // Ensure zero fake seed APKs when no real APKs are published
+        const cleanedApks = (state.apks || []).filter((a) => !String(a.id || "").startsWith("apk-pro-terminal") && !String(a.id || "").startsWith("apk-risk-guard") && !String(a.id || "").startsWith("apk-msnr-scanner") && !String(a.id || "").startsWith("apk-fx-journal"));
+        if (cleanedApks.length !== (state.apks || []).length) {
+          state.apks = cleanedApks;
+          saveLocalData(STORAGE_KEYS.apks, state.apks);
+        }
         bindEvents();
         updateAuthUI();
         renderAll();
